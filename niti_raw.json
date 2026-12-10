@@ -14,5 +14,33 @@
     "fetched_at": "2026-12-10T07:13:11.199591+07:00",
     "ai_relevance_score": 9,
     "raw_text": "Prakiraan Cuaca BMKG untuk Kel. Yudanagara, Kec. Cihideung, Kota Tasikmalaya: [{\"datetime\": \"2026-12-10T00:00:00Z\", \"t\": 24, \"tcc\": 36, \"tp\": 0, \"weather\": 1, \"weather_desc\": \"Cerah\", \"weather_desc_en\": \"Sunny\", \"wd_deg\": 6, \"wd\": \"N\", \"wd_to\": \"S\", \"ws\": 2.5, \"hu\": 92, \"vs\": null, \"vs_text\": null, \"time_index\": \"10-11\", \"analysis_date\": \"2026-12-09T12:00:00\", \"image\": \"https://api-apps.bmkg.go.id/storage/icon/cuaca/cerah-am.svg\", \"utc_datetime\": \"2026-12-10 00:00:00\", \"local_datetime\": \"2026-12-10 07:00:00\"}, {\"datetime\": \"2026-12-10T03:00:00Z\", \"t\": 30, \"tcc\": 29, \"tp\": 0.1, \"weather\": 1, \"weather_desc\": \"Cerah\", \"weather_desc_en\": \"Sunny\", \"wd_deg\": 100, \"wd\": \"E\", \"wd_to\": \"W\", \"ws\": 6.2, \"hu\": 65, \"vs\": null, \"vs_text\": null, \"time_index\": \"13-14\", \"analysis_date\": \"2026-12-09T12:00:00\", \"image\": \"https://api-apps.bmkg.go.id/storage/icon/cuaca/cerah-am.svg\", \"utc_datetime\": \"2026-12-10 03:00:00\", \"local_datetime\": \"2026-12-10 10:00:00\"}, {\"datetime\": \"2026-12-10T06:00:00Z\", \"t\": 29, \"tcc\": 60, \"tp\": 0.5, \"weather\": 1, \"weather_desc\": \"Cerah\", \"weather_desc_en\": \"Sunny\", \"wd_deg\": 107, \"wd\": \"E\", \"wd_to\": \"W\", \"ws\": 10.2, \"hu\": 72, \"vs\": null, \"vs_text\": null, \"time_index\": \"16-17\", \"analysis_date\": \"2026-12-09T12:00:00\", \"image\": \"https://api-apps.bmkg.go.id/storage/icon/cuaca/cerah-am.svg\", \"utc_datetime\": \"2026-12-10 06:00:00\", \"local_datetime\": \"2026-12-10 13:00:00\"}]"
+  },
+  {
+    "content_hash": "d8ef931e76e4f382e8f894cb353af9a5",
+    "source_name": "BMKG (10 Kec)",
+    "source_url": "https://www.bmkg.go.id/",
+    "fetched_at": "2026-12-10T07:21:06.440834+07:00",
+    "raw_text": "Prakiraan Cuaca BMKG 10 Kecamatan Kota Tasikmalaya:\n- Kec. Cihideung: 07:00: Cerah (24C), 10:00: Cerah (30C), 13:00: Cerah (29C)\n- Kec. Cipedes: 08:00: Cerah (26C), 11:00: Cerah (30C), 14:00: Hujan Ringan (27C)\n- Kec. Tawang: 08:00: Cerah (26C), 11:00: Cerah (30C), 14:00: Hujan Ringan (27C)\n- Kec. Indihiang: 07:00: Cerah (24C), 10:00: Cerah (29C), 13:00: Cerah Berawan (28C)\n- Kec. Kawalu: 08:00: Cerah (27C), 11:00: Cerah (31C), 14:00: Hujan Ringan (28C)\n- Kec. Cibeureum: 08:00: Cerah (26C), 11:00: Cerah (31C), 14:00: Hujan Ringan (27C)\n- Kec. Tamansari: 08:00: Cerah (27C), 11:00: Cerah (31C), 14:00: Hujan Ringan (27C)\n- Kec. Mangkubumi: 08:00: Cerah (26C), 11:00: Cerah (31C), 14:00: Hujan Ringan (27C)\n- Kec. Bungursari: 08:00: Cerah (26C), 11:00: Cerah (30C), 14:00: Hujan Ringan (27C)\n- Kec. Purbaratu: 08:00: Cerah (26C), 11:00: Cerah (30C), 14:00: Hujan Ringan (27C)"
+  },
+  {
+    "content_hash": "c1d6d8d9162b32731372846e5222ea07",
+    "source_name": "Portal Pemkot Tasik",
+    "source_url": "https://portal.tasikmalayakota.go.id/",
+    "fetched_at": "2026-12-10T07:21:06.440834+07:00",
+    "raw_text": "Title: Kota Tasikmalaya | Website Resmi Kota Tasikmalaya\n\nURL Source: https://portal.tasikmalayakota.go.id/\n\nMarkdown Content:\n![Image 1](https://portal.tasikmalayakota.go.id/assets/uploads/VIMAN_2.jpg)\n\n###### Viman Alfarizi Ramadhan, ST., MBA\n\n**Wali Kota Tasikmalaya**\n\n![Image 2](https://portal.tasikmalayakota.go.id/assets/uploads/DIKI.jpg)\n\n###### Rd. Diky Candra Negara\n\n**Wakil Wali Kota Tasikmalaya**\n\n### Berita Seputar Tasikmalaya\n\nBerita dan artikel seputar Kota Tasikmalaya yang dirangkum dalam sebuah portal berita\n\n![Image 3](https://portal.tasikmalayakota.go.id/assets/uploads/9XQTg_1796795195_bpkad.jpg)\n\n![Image 4](https://portal.tasikmalayakota.go.id/assets/uploads/no-image.png)Humas Kominfo[](https://portal.tasikmalayakota.go.id/index.php/q/berita_detail/2296)\n\n![Image 5](https://portal.tasikmalayakota.go.id/assets/uploads/7oyC0_1796617684_anak-tk.jpg)\n\n![Image 6](https://portal.tasikmalayakota.go.id/assets/uploads/no-image.png)Humas Kominfo[](https://portal.tasikmalayakota"
+  },
+  {
+    "content_hash": "fc102a2182b1e8b3eaf2c935df9fa00a",
+    "source_name": "Diskominfo Tasik",
+    "source_url": "https://diskominfo.tasikmalayakota.go.id/",
+    "fetched_at": "2026-12-10T07:21:06.440834+07:00",
+    "raw_text": "Title: Diskominfo Kota Tasikmalaya\n\nURL Source: https://diskominfo.tasikmalayakota.go.id/\n\nMarkdown Content:\n![Image 1: Logo Diskominfo](https://diskominfo.tasikmalayakota.go.id/asset/small-logo.png)Hai Hai Haiiii\n\n$|\n\n## Mewujudkan Tasikmalaya Cerdas dan Terintegrasi\n\nDinas Komunikasi dan Informatika Kota Tasikmalaya berkomitmen mendorong transformasi digital daerah melalui layanan informasi publik yang transparan, sistem pemerintahan berbasis teknologi, dan pemberdayaan masyarakat di era digital.\n\n15+\n\nLayanan Digital\n\n500+\n\nData Terbuka\n\n1000+\n\nInformasi Publik\n\n24/7\n\nAkses Online\n\n## Berita Terkini\n\nDapatkan informasi terbaru seputar kegiatan, program, dan inovasi digital Pemerintah Kota Tasikmalaya\n\n## Artikel Terkini\n\nWawasan dan informasi mendalam seputar teknologi, transformasi digital, dan kebijakan publik Kota Tasikmalaya\n\n## Galeri Kegiatan\n\nDokumentasi berbagai kegiatan, event, workshop, dan program yang telah dilaksanakan oleh Diskominfo Kota Tasikmalaya\n\nTidak ada gambar "
+  },
+  {
+    "content_hash": "b67e27aa214484287a3b51ac9a200969",
+    "source_name": "DKP3 Pangan Tasik",
+    "source_url": "https://dkp3.tasikmalayakota.go.id/",
+    "fetched_at": "2026-12-10T07:21:06.440834+07:00",
+    "raw_text": "Title: Home\n\nURL Source: https://dkp3.tasikmalayakota.go.id/\n\nMarkdown Content:\n[![Image 5: cropped-Group-1253-11](https://dkp3.tasikmalayakota.go.id/wp-content/uploads/2023/09/cropped-cropped-Group-1253-11-1.png)](https://dkp3.tasikmalayakota.go.id/ \"Dinas Ketahanan Pangan Pertanian & Perikanan\")[![Image 6: cropped-Group-1253-11](https://dkp3.tasikmalayakota.go.id/wp-content/uploads/2023/09/cropped-Group-1253-11-1.png)](https://dkp3.tasikmalayakota.go.id/ \"Dinas Ketahanan Pangan Pertanian & Perikanan\")\n### [Dinas Ketahanan Pangan Pertanian & Perikanan](https://dkp3.tasikmalayakota.go.id/ \"Dinas Ketahanan Pangan Pertanian & Perikanan\")\n\nDinas Ketahanan Pangan Pertanian & Perikanan\n\n*   [Beranda](https://dkp3.tasikmalayakota.go.id/)\n*   [Tentang](https://dkp3.tasikmalayakota.go.id/#)\n    *   [Visi & Misi](https://dkp3.tasikmalayakota.go.id/home-house/)\n    *   [Struktur Organisasi](https://dkp3.tasikmalayakota.go.id/struktur-organisasi/)\n    *   [Tugas Pokok & Rincian Tugas](https://dkp"
   }
 ]
