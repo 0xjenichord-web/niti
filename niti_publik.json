@@ -1,5 +1,47 @@
 [
   {
+    "id": 1796944579334,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Diskominfo Tasik (Skor 95)",
+    "kategori": "Layanan Publik",
+    "kecamatan": "Semua",
+    "judul": "Akses Tasikhub: Urus Dokumen & Bayar Pajak Online",
+    "ringkasan": "Sekarang bisa urus SKCK, cek tagihan PBB, dan bayar retribusi pasar lewat aplikasi Tasikhub tanpa perlu antre di kantor. Ada juga akses cepat ke layanan darurat 112 untuk keadaan mendesak.",
+    "batasWaktu": "2026-12-18",
+    "expires_at": "2026-12-18T06:16:19+07:00",
+    "cocokUntuk": "Warga yang butuh urus dokumen, bayar pajak, atau lapor darurat",
+    "panduanAI": [
+      "Download aplikasi Tasikhub di Play Store/App Store",
+      "Daftar akun menggunakan NIK dan email aktif",
+      "Cek menu 'Administrasi' untuk urus surat pengantar/SKCK",
+      "Gunakan menu 'Pajak' untuk cek tagihan PBB real-time"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
+    "waKontak": "",
+    "urgency_score": 6
+  },
+  {
+    "id": 1796944579333,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Siap-siap Hujan Ringan Siang Ini di Seluruh Kota Tasik",
+    "ringkasan": "Pagi ini cerah berawan, tapi mulai jam 12 siang semua kecamatan diprediksi hujan ringan. Suhu siang hari sekitar 30°C, jadi bawa payung atau jas hujan ya biar nggak basah kuyup.",
+    "batasWaktu": "2026-12-11",
+    "expires_at": "2026-12-11T14:16:19+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, ojol, dan pedagang kaki lima",
+    "panduanAI": [
+      "Bawa payung atau jas hujan saat keluar rumah",
+      "Hati-hati jalan licin saat berkendara di jam makan siang"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "waKontak": "",
+    "urgency_score": 6
+  },
+  {
     "id": 1796862066442,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Diskominfo Tasik (Skor 95)",
@@ -19,48 +61,5 @@
     "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
     "waKontak": "",
     "urgency_score": 5
-  },
-  {
-    "id": 1796861591200,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • BMKG (Skor 98)",
-    "kategori": "Cuaca & Jalan",
-    "kecamatan": "Cihideung",
-    "judul": "Cuaca Cihideung Hari Ini: Cerah Sepanjang Siang",
-    "ringkasan": "Cuaca di Cihideung diprediksi cerah sepanjang hari dengan suhu nyaman sekitar 24-30°C. Angin bertiup dari timur ke barat dengan kecepatan sedang, cocok untuk beraktivitas di luar.",
-    "batasWaktu": "2026-12-10",
-    "expires_at": "2026-12-10T13:13:11+07:00",
-    "cocokUntuk": "Warga yang ingin beraktivitas di luar rumah atau merencanakan perjalanan hari ini.",
-    "panduanAI": [
-      "Siapkan pelindung diri dari sinar matahari jika beraktivitas siang hari.",
-      "Cek kondisi jalan, meski cerah, tetap hati-hati saat berkendara."
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://www.bmkg.go.id/",
-    "waKontak": "",
-    "urgency_score": 5
-  },
-  {
-    "id": 1796861591199,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • BMKG (Skor 98)",
-    "kategori": "Cuaca & Jalan",
-    "kecamatan": "Tawang",
-    "judul": "Cuaca Tawang Hari Ini: Cerah Pagi, Hujan Ringan Sore",
-    "ringkasan": "Pembaruan data cuaca: Suhu pagi 24-27°C, siang panas 30-31°C. Hujan ringan diprediksi pukul 14:00 di 8 kecamatan (kecuali Cihideung dan Indihiang).",
-    "batasWaktu": "2026-12-10",
-    "expires_at": "2026-12-10T15:21:06+07:00",
-    "cocokUntuk": "Warga Tawang yang berencana beraktivitas di luar rumah",
-    "panduanAI": [
-      "Cek prakiraan sebelum berangkat kerja/sekolah",
-      "Siapkan jas hujan atau payung untuk aktivitas sore",
-      "Hati-hati jalan licin saat hujan turun"
-    ],
-    "catatanWarga": [
-      "[10 Des] Pembaruan: Detail suhu dan area hujan diperjelas (8 kecamatan, kecuali Cihideung & Indihiang)."
-    ],
-    "linkResmi": "https://www.bmkg.go.id/",
-    "waKontak": "",
-    "urgency_score": 6
   }
 ]
