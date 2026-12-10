@@ -12,7 +12,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 80px; }
-    header { background: linear-gradient(135deg, #0f766e, #0d9488); color: white; padding: 20px 16px 24px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    header { background: linear-gradient(135deg, #0f766e, #0d9488); color: white; padding: 18px 16px 20px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
     .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .brand h1 { font-size: 1.25rem; font-weight: 700; }
@@ -24,7 +24,17 @@
     .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; }
     .chip { padding: 6px 14px; border-radius: 99px; border: 1px solid var(--border); background: white; font-size: 0.82rem; cursor: pointer; white-space: nowrap; color: var(--muted); font-weight: 600; }
     .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
-    .wa-banner { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px 14px; margin: 16px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.85rem; }
+
+    /* Kotak Tanya NITI AI Utama */
+    .ask-hero {
+      background: white; border: 1px solid #99f6e4; border-radius: 14px;
+      padding: 14px; margin: 14px 0; box-shadow: 0 2px 8px rgba(15,118,110,0.06);
+    }
+    .ask-hero label { font-size: 0.86rem; font-weight: 700; color: var(--primary-dark); display: block; margin-bottom: 8px; }
+    .ask-hero-row { display: flex; gap: 8px; }
+    .ai-reply { margin-top: 10px; padding: 11px; background: #f0fdfa; border-left: 3px solid var(--primary); font-size: 0.87rem; border-radius: 6px; display: none; white-space: pre-line; }
+
+    .wa-banner { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px 14px; margin: 12px 0 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.85rem; }
     .wa-banner a { background: #16a34a; color: white; text-decoration: none; padding: 7px 12px; border-radius: 8px; font-weight: 600; white-space: nowrap; font-size: 0.8rem; }
     .cards-grid { display: flex; flex-direction: column; gap: 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
@@ -51,8 +61,6 @@
     .btn-primary { background: var(--primary); color: white; }
     .btn-wa { background: #16a34a; color: white; }
     .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
-    .ai-ask-box { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
-    .ai-reply { margin-top: 8px; padding: 10px; background: #f0fdfa; border-left: 3px solid var(--primary); font-size: 0.85rem; border-radius: 6px; display: none; }
   </style>
 </head>
 <body>
@@ -72,7 +80,7 @@
 <div class="container">
   <div class="controls">
     <div class="search-row">
-      <input type="text" id="searchInput" placeholder="Cari info (contoh: bordir, loker, hujan, KTP)..." oninput="renderCards()" />
+      <input type="text" id="searchInput" placeholder="Filter kata kunci kartu..." oninput="renderCards()" />
       <select id="kecamatanSelect" style="max-width: 170px;" onchange="renderCards()">
         <option value="Semua">Semua Kec.</option>
         <option value="Cihideung">Cihideung</option>
@@ -93,7 +101,18 @@
       <button class="chip" onclick="pilihKategori('Loker', this)">💼 Loker & Jasa</button>
       <button class="chip" onclick="pilihKategori('Layanan Publik', this)">🪪 Layanan Publik</button>
       <button class="chip" onclick="pilihKategori('Cuaca & Jalan', this)">🌧️ Cuaca & Jalan</button>
+      <button class="chip" onclick="pilihKategori('Harga Pangan', this)">🌶️ Pangan</button>
     </div>
+  </div>
+
+  <!-- Kotak Tanya NITI AI Utama (Terhubung ke Prompt 3 + Demand Gap) -->
+  <div class="ask-hero">
+    <label>🤖 Tanya NITI AI (Contoh: "Bagaimana cuaca Kawalu?" atau "Ada program pangan murah?")</label>
+    <div class="ask-hero-row">
+      <input type="text" id="tanyaGlobalInput" placeholder="Ketik pertanyaan Anda tentang Kota Tasikmalaya..." />
+      <button class="btn btn-primary" onclick="tanyaNitiAI('tanyaGlobalInput', 'jawabanGlobalAI')">Tanya</button>
+    </div>
+    <div class="ai-reply" id="jawabanGlobalAI"></div>
   </div>
 
   <div class="wa-banner">
@@ -119,7 +138,7 @@
     <button class="modal-close" onclick="tutupModal('laporModal')">&times;</button>
     <h3 style="margin-bottom: 10px;">📢 Bagikan Info ke Warga</h3>
     <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
-      Punya info loker, jasa, kondisi jalan, atau harga pasar? Tulis di sini, NITI akan merapikannya agar sampai ke warga yang membutuhkan.
+      Punya info loker, jasa, kondisi jalan, atau harga pasar? Kirim ke sini agar disaring NITI dan dibagikan ke warga Tasikmalaya yang membutuhkan.
     </p>
     <form onsubmit="kirimInfoWarga(event)" style="display: flex; flex-direction: column; gap: 10px;">
       <select id="inputKategori" required>
@@ -127,6 +146,7 @@
         <option value="UMKM">🧵 Info UMKM / Bahan Baku</option>
         <option value="Cuaca & Jalan">🌧️ Kondisi Jalan / Cuaca</option>
         <option value="Layanan Publik">🪪 Info Layanan / Antrean</option>
+        <option value="Harga Pangan">🌶️ Info Harga Pasar / Pangan</option>
       </select>
       <select id="inputKecamatan" required>
         <option value="Kawalu">Kec. Kawalu</option>
@@ -142,43 +162,29 @@
         <option value="Semua">Seluruh Kota Tasikmalaya</option>
       </select>
       <input type="text" id="inputJudul" placeholder="Judul singkat (misal: Butuh 2 penjahit mukena)" required />
-      <textarea id="inputIsi" rows="3" placeholder="Jelaskan detailnya & kontak/lokasi jika ada..." required></textarea>
+      <textarea id="inputIsi" rows="3" placeholder="Jelaskan detailnya & lokasi..." required></textarea>
       <input type="text" id="inputKontak" placeholder="Nomor WA (opsional, misal: 628123456789)" />
-      <button type="submit" class="btn btn-primary" style="justify-content: center;">Kirim Info Sekarang</button>
+      <button type="submit" id="btnKirimLapor" class="btn btn-primary" style="justify-content: center;">Kirim Info Sekarang</button>
     </form>
   </div>
 </div>
 
 <script>
-  let dataInfo = [
-    {
-      id: 1,
-      sumberTipe: "resmi",
-      sumberLabel: "🔵 Data Resmi • NITI Demo",
-      kategori: "UMKM",
-      kecamatan: "Semua",
-      judul: "Menunggu data pertama dari niti_publik.json",
-      ringkasan: "Ini adalah kartu contoh. Jalankan workflow NITI Auto Kurasi di GitHub Actions untuk mengisi data asli Kota Tasikmalaya.",
-      batasWaktu: "Hari ini",
-      cocokUntuk: "Pengelola & warga Kota Tasikmalaya",
-      panduanAI: ["Pastikan GROQ_API_KEY sudah dimasukkan di GitHub Secrets.", "Jalankan menu Actions -> NITI Auto Kurasi -> Run workflow."],
-      catatanWarga: [],
-      linkResmi: "https://opendata.tasikmalayakota.go.id/",
-      waKontak: ""
-    }
-  ];
+  // Tempel URL Web App Google Apps Script Anda di sini nanti untuk mengaktifkan Crowdsourcing & Tanya AI penuh:
+  const APPS_SCRIPT_URL = "";
 
-  fetch('niti_publik.json')
+  let dataInfo = [];
+  let kategoriAktif = "Semua";
+
+  fetch('niti_publik.json?v=' + Date.now())
     .then(r => { if (!r.ok) throw new Error('Belum ada niti_publik.json'); return r.json(); })
     .then(dataDariAI => {
-      if (Array.isArray(dataDariAI) && dataDariAI.length > 0) {
+      if (Array.isArray(dataDariAI)) {
         dataInfo = dataDariAI;
         renderCards();
       }
     })
-    .catch(() => console.log('Memakai data contoh bawaan sementara.'));
-
-  let kategoriAktif = "Semua";
+    .catch(() => renderCards());
 
   function escapeHTML(str) {
     const div = document.createElement("div");
@@ -206,7 +212,7 @@
     });
 
     if (filtered.length === 0) {
-      container.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">Belum ada info yang cocok.</div>`;
+      container.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">Belum ada info yang cocok di filter ini. Coba tanyakan ke NITI AI di atas atau bagikan info baru!</div>`;
       return;
     }
 
@@ -233,7 +239,7 @@
     const panduanHtml = (item.panduanAI || []).map(p => `<li>${escapeHTML(p)}</li>`).join("");
     const catatanHtml = (item.catatanWarga || []).length
       ? item.catatanWarga.map(c => `<p style="margin-bottom:4px;">💬 ${escapeHTML(c)}</p>`).join("")
-      : `<p style="color:#64748b;">Belum ada catatan warga.</p>`;
+      : `<p style="color:#64748b;">Belum ada catatan/update warga.</p>`;
 
     let tombolAksi = "";
     if (item.linkResmi) {
@@ -243,7 +249,7 @@
       const pesanWA = encodeURIComponent(`Halo, saya lihat info "${item.judul}" di NITI. Apakah masih tersedia?`);
       tombolAksi += `<a href="https://wa.me/${escapeHTML(item.waKontak)}?text=${pesanWA}" target="_blank" rel="noopener" class="btn btn-wa">Hubungi via WhatsApp 💬</a>`;
     }
-    tombolAksi += `<button class="btn btn-outline" onclick="alert('Fitur update laporan warga siap disambungkan ke Google Sheets / Telegram!')">Update Info Warga 📸</button>`;
+    tombolAksi += `<button class="btn btn-outline" onclick="bukaUpdateWarga(${item.id})">Update Kondisi Warga 📸</button>`;
 
     document.getElementById("detailContent").innerHTML = `
       <span class="badge ${item.sumberTipe === 'resmi' ? 'badge-resmi' : 'badge-warga'}">${escapeHTML(item.sumberLabel)}</span>
@@ -255,57 +261,123 @@
         <ul class="checklist">${panduanHtml}</ul>
       </div>
       <div class="section-box">
-        <h4>🗣️ Catatan Sesama Warga</h4>
+        <h4>🗣️ Catatan & Pembaruan Warga</h4>
         ${catatanHtml}
       </div>
       <div class="action-buttons">${tombolAksi}</div>
-      <div class="ai-ask-box">
+      <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
         <label style="font-size:0.83rem; font-weight:700; display:block; margin-bottom:6px;">🤖 Tanya NITI AI seputar info ini:</label>
         <div style="display:flex; gap:6px;">
-          <input type="text" id="pertanyaanAI" placeholder="Ketik pertanyaan Anda..." />
-          <button class="btn btn-primary" onclick="simulasiTanyaAI(${item.id})">Tanya</button>
+          <input type="text" id="pertanyaanModalAI" placeholder="Ketik pertanyaan..." />
+          <button class="btn btn-primary" onclick="tanyaNitiAI('pertanyaanModalAI', 'jawabanModalAI', ${item.id})">Tanya</button>
         </div>
-        <div class="ai-reply" id="jawabanAI"></div>
+        <div class="ai-reply" id="jawabanModalAI"></div>
       </div>
     `;
     document.getElementById("detailModal").classList.add("open");
   }
 
-  function simulasiTanyaAI(id) {
+  function bukaUpdateWarga(id) {
     const item = dataInfo.find(x => x.id === id);
-    const q = document.getElementById("pertanyaanAI").value.trim();
-    const box = document.getElementById("jawabanAI");
-    if (!q || !item) return;
+    if (!item) return;
+    tutupModal("detailModal");
+    bukaModalLapor();
+    document.getElementById("inputKategori").value = item.kategori;
+    document.getElementById("inputKecamatan").value = item.kecamatan;
+    document.getElementById("inputJudul").value = "Update: " + item.judul;
+  }
+
+  async function tanyaNitiAI(inputId, replyId, fokusId = null) {
+    const q = document.getElementById(inputId).value.trim();
+    const box = document.getElementById(replyId);
+    const kec = document.getElementById("kecamatanSelect").value;
+    if (!q) return;
+
     box.style.display = "block";
-    box.textContent = `🤖 NITI AI: Untuk pertanyaan "${q}" terkait "${item.judul}", nantinya NITI menjawab otomatis berdasarkan dokumen resmi & Perda Kota Tasikmalaya di database.`;
+    box.textContent = "⏳ NITI sedang membaca data Kota Tasikmalaya...";
+
+    // Cari maksimal 5 info relevan dari data lokal sebagai konteks AI
+    let konteks = [];
+    if (fokusId) {
+      const f = dataInfo.find(x => x.id === fokusId);
+      if (f) konteks.push(f);
+    }
+    const kata = q.toLowerCase().split(/\s+/).filter(k => k.length > 2);
+    const cocok = dataInfo.filter(x => {
+      const gab = (x.judul + " " + x.ringkasan + " " + x.kecamatan + " " + x.kategori).toLowerCase();
+      return kata.some(k => gab.includes(k));
+    }).slice(0, 4);
+    konteks = [...new Map([...konteks, ...cocok].map(x => [x.id, x])).values()];
+
+    // Jika APPS_SCRIPT_URL sudah dipasang, panggil Prompt 3 asli (Groq + Demand Gap Logger)
+    if (APPS_SCRIPT_URL) {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "tanya_ai",
+            pertanyaan: q,
+            kecamatan: kec,
+            konteks: konteks.map(k => ({ judul: k.judul, kec: k.kecamatan, ringkasan: k.ringkasan, panduan: k.panduanAI }))
+          })
+        });
+        const data = await res.json();
+        box.textContent = "🤖 NITI: " + (data.jawaban_warga || "Maaf, terjadi gangguan sementara.");
+        return;
+      } catch (e) {
+        console.log("Fallback ke pencocokan lokal:", e);
+      }
+    }
+
+    // Fallback cepat sebelum APPS_SCRIPT_URL dipasang
+    if (konteks.length > 0) {
+      box.textContent = "🤖 NITI (Pencarian Cepat): Ditemukan info terkait:\n" +
+        konteks.map(k => `• [${k.kecamatan}] ${k.judul} — ${k.ringkasan}`).join("\n");
+    } else {
+      box.textContent = `🤖 NITI: Data untuk "${q}" belum tersedia di papan saat ini. Pasang APPS_SCRIPT_URL agar NITI otomatis mencatat celah info ini untuk ditambahkan!`;
+    }
   }
 
   function bukaModalLapor() { document.getElementById("laporModal").classList.add("open"); }
   function tutupModal(id) { document.getElementById(id).classList.remove("open"); }
 
-  function kirimInfoWarga(e) {
+  async function kirimInfoWarga(e) {
     e.preventDefault();
-    dataInfo.unshift({
-      id: Date.now(),
-      sumberTipe: "warga",
-      sumberLabel: "🟠 Laporan Warga • Baru Masuk",
+    const btn = document.getElementById("btnKirimLapor");
+    const payload = {
+      action: "lapor_warga",
       kategori: document.getElementById("inputKategori").value,
       kecamatan: document.getElementById("inputKecamatan").value,
       judul: document.getElementById("inputJudul").value,
-      ringkasan: document.getElementById("inputIsi").value,
-      batasWaktu: "Baru saja",
-      cocokUntuk: `Warga sekitar ${document.getElementById("inputKecamatan").value}`,
-      panduanAI: ["Info ini baru dikirim warga dan siap diverifikasi ulang."],
-      catatanWarga: [],
-      linkResmi: "",
-      waKontak: document.getElementById("inputKontak").value.replace(/[^0-9]/g, "")
-    });
+      isi: document.getElementById("inputIsi").value,
+      wa: document.getElementById("inputKontak").value.replace(/[^0-9]/g, "")
+    };
+
+    if (APPS_SCRIPT_URL) {
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+      try {
+        await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        alert("✅ Info Anda masuk antrean kurasi NITI di Google Sheets dan akan segera diproses oleh AI!");
+      } catch (err) {
+        alert("Gagal mengirim ke server, coba lagi nanti.");
+      }
+      btn.disabled = false;
+      btn.textContent = "Kirim Info Sekarang";
+    } else {
+      // Tampilkan sementara di layar jika APPS_SCRIPT_URL belum dipasang
+      dataInfo.unshift({
+        id: Date.now(), sumberTipe: "warga", sumberLabel: "🟠 Laporan Warga (Lokal)",
+        kategori: payload.kategori, kecamatan: payload.kecamatan, judul: payload.judul,
+        ringkasan: payload.isi, batasWaktu: "Baru saja", cocokUntuk: `Warga ${payload.kecamatan}`,
+        panduanAI: ["Pasang APPS_SCRIPT_URL agar kiriman warga tersimpan ke Google Sheets."],
+        catatanWarga: [], linkResmi: "", waKontak: payload.wa
+      });
+      renderCards();
+    }
     tutupModal("laporModal");
     e.target.reset();
-    renderCards();
   }
-
-  renderCards();
 </script>
 </body>
 </html>
