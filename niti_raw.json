@@ -1,0 +1,18 @@
+[
+  {
+    "content_hash": "dfc0f30ea1489f59e9c0e8ca02fca91a",
+    "source_name": "BMKG",
+    "source_url": "https://www.bmkg.go.id/",
+    "fetched_at": "2026-12-10T07:13:11.199591+07:00",
+    "ai_relevance_score": 9,
+    "raw_text": "Prakiraan Cuaca BMKG untuk Kel. Tawangsari, Kec. Tawang, Kota Tasikmalaya: [{\"datetime\": \"2026-12-10T01:00:00Z\", \"t\": 26, \"tcc\": 42, \"tp\": 0.1, \"weather\": 1, \"weather_desc\": \"Cerah\", \"weather_desc_en\": \"Sunny\", \"wd_deg\": 6, \"wd\": \"N\", \"wd_to\": \"S\", \"ws\": 2.5, \"hu\": 83, \"vs\": null, \"vs_text\": null, \"time_index\": \"11-12\", \"analysis_date\": \"2026-12-09T12:00:00\", \"image\": \"https://api-apps.bmkg.go.id/storage/icon/cuaca/cerah-am.svg\", \"utc_datetime\": \"2026-12-10 01:00:00\", \"local_datetime\": \"2026-12-10 08:00:00\"}, {\"datetime\": \"2026-12-10T04:00:00Z\", \"t\": 30, \"tcc\": 19, \"tp\": 0.5, \"weather\": 1, \"weather_desc\": \"Cerah\", \"weather_desc_en\": \"Sunny\", \"wd_deg\": 100, \"wd\": \"E\", \"wd_to\": \"W\", \"ws\": 6.2, \"hu\": 61, \"vs\": null, \"vs_text\": null, \"time_index\": \"14-15\", \"analysis_date\": \"2026-12-09T12:00:00\", \"image\": \"https://api-apps.bmkg.go.id/storage/icon/cuaca/cerah-am.svg\", \"utc_datetime\": \"2026-12-10 04:00:00\", \"local_datetime\": \"2026-12-10 11:00:00\"}, {\"datetime\": \"2026-12-10T07:00:00Z\", \"t\": 27, \"tcc\": 88, \"tp\": 1.3, \"weather\": 61, \"weather_desc\": \"Hujan Ringan\", \"weather_desc_en\": \"Light Rain\", \"wd_deg\": 107, \"wd\": \"E\", \"wd_to\": \"W\", \"ws\": 10.2, \"hu\": 78, \"vs\": null, \"vs_text\": null, \"time_index\": \"17-18\", \"analysis_date\": \"2026-12-09T12:00:00\", \"image\": \"https://api-apps.bmkg.go.id/storage/icon/cuaca/hujan ringan-am.svg\", \"utc_datetime\": \"2026-12-10 07:00:00\", \"local_datetime\": \"2026-12-10 14:00:00\"}]"
+  },
+  {
+    "content_hash": "fc0eabab40b29a21013d2367d9ae6bbb",
+    "source_name": "BMKG",
+    "source_url": "https://www.bmkg.go.id/",
+    "fetched_at": "2026-12-10T07:13:11.199591+07:00",
+    "ai_relevance_score": 9,
+    "raw_text": "Prakiraan Cuaca BMKG untuk Kel. Yudanagara, Kec. Cihideung, Kota Tasikmalaya: [{\"datetime\": \"2026-12-10T00:00:00Z\", \"t\": 24, \"tcc\": 36, \"tp\": 0, \"weather\": 1, \"weather_desc\": \"Cerah\", \"weather_desc_en\": \"Sunny\", \"wd_deg\": 6, \"wd\": \"N\", \"wd_to\": \"S\", \"ws\": 2.5, \"hu\": 92, \"vs\": null, \"vs_text\": null, \"time_index\": \"10-11\", \"analysis_date\": \"2026-12-09T12:00:00\", \"image\": \"https://api-apps.bmkg.go.id/storage/icon/cuaca/cerah-am.svg\", \"utc_datetime\": \"2026-12-10 00:00:00\", \"local_datetime\": \"2026-12-10 07:00:00\"}, {\"datetime\": \"2026-12-10T03:00:00Z\", \"t\": 30, \"tcc\": 29, \"tp\": 0.1, \"weather\": 1, \"weather_desc\": \"Cerah\", \"weather_desc_en\": \"Sunny\", \"wd_deg\": 100, \"wd\": \"E\", \"wd_to\": \"W\", \"ws\": 6.2, \"hu\": 65, \"vs\": null, \"vs_text\": null, \"time_index\": \"13-14\", \"analysis_date\": \"2026-12-09T12:00:00\", \"image\": \"https://api-apps.bmkg.go.id/storage/icon/cuaca/cerah-am.svg\", \"utc_datetime\": \"2026-12-10 03:00:00\", \"local_datetime\": \"2026-12-10 10:00:00\"}, {\"datetime\": \"2026-12-10T06:00:00Z\", \"t\": 29, \"tcc\": 60, \"tp\": 0.5, \"weather\": 1, \"weather_desc\": \"Cerah\", \"weather_desc_en\": \"Sunny\", \"wd_deg\": 107, \"wd\": \"E\", \"wd_to\": \"W\", \"ws\": 10.2, \"hu\": 72, \"vs\": null, \"vs_text\": null, \"time_index\": \"16-17\", \"analysis_date\": \"2026-12-09T12:00:00\", \"image\": \"https://api-apps.bmkg.go.id/storage/icon/cuaca/cerah-am.svg\", \"utc_datetime\": \"2026-12-10 06:00:00\", \"local_datetime\": \"2026-12-10 13:00:00\"}]"
+  }
+]
