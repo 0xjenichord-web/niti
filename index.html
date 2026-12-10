@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NITI — Cermat Membaca Informasi Kota Tasikmalaya</title>
+  <style>
+    :root {
+      --bg: #f4f6f9; --card: #ffffff; --primary: #0f766e; --primary-dark: #115e59;
+      --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+      --blue-bg: #dbeafe; --blue-text: #1d4ed8; --orange-bg: #ffedd5; --orange-text: #c2410c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 80px; }
+    header { background: linear-gradient(135deg, #0f766e, #0d9488); color: white; padding: 20px 16px 24px; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; }
+    .brand p { font-size: 0.82rem; opacity: 0.9; }
+    .btn-lapor { background: #facc15; color: #1e293b; border: none; padding: 9px 14px; border-radius: 99px; font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+    .controls { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .search-row { display: flex; gap: 8px; }
+    input[type="text"], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.92rem; background: white; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; }
+    .chip { padding: 6px 14px; border-radius: 99px; border: 1px solid var(--border); background: white; font-size: 0.82rem; cursor: pointer; white-space: nowrap; color: var(--muted); font-weight: 600; }
+    .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .wa-banner { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px 14px; margin: 16px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.85rem; }
+    .wa-banner a { background: #16a34a; color: white; text-decoration: none; padding: 7px 12px; border-radius: 8px; font-weight: 600; white-space: nowrap; font-size: 0.8rem; }
+    .cards-grid { display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+    .badge-resmi { background: var(--blue-bg); color: var(--blue-text); }
+    .badge-warga { background: var(--orange-bg); color: var(--orange-text); }
+    .card-loc { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .card h2 { font-size: 1.02rem; margin-bottom: 6px; color: #0f172a; }
+    .card p { font-size: 0.88rem; color: #475569; margin-bottom: 10px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--primary); font-weight: 600; border-top: 1px dashed var(--border); padding-top: 8px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 50; align-items: flex-end; justify-content: center; padding: 12px; }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+    .modal { background: white; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 20px; position: relative; }
+    .modal-close { position: absolute; top: 14px; right: 14px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+    .section-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 12px 0; font-size: 0.88rem; }
+    .section-box h4 { font-size: 0.85rem; margin-bottom: 6px; color: var(--primary-dark); }
+    .checklist { padding-left: 18px; }
+    .checklist li { margin-bottom: 4px; }
+    .action-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn { padding: 10px 14px; border-radius: 10px; border: none; font-weight: 600; font-size: 0.86rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-wa { background: #16a34a; color: white; }
+    .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
+    .ai-ask-box { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .ai-reply { margin-top: 8px; padding: 10px; background: #f0fdfa; border-left: 3px solid var(--primary); font-size: 0.85rem; border-radius: 6px; display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="brand">
+        <h1>🧭 NITI</h1>
+        <p>Cermat Membaca Informasi Kota Tasikmalaya</p>
+      </div>
+      <button class="btn-lapor" onclick="bukaModalLapor()">+ Bagikan Info</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Cari info (contoh: bordir, loker, hujan, KTP)..." oninput="renderCards()" />
+      <select id="kecamatanSelect" style="max-width: 170px;" onchange="renderCards()">
+        <option value="Semua">Semua Kec.</option>
+        <option value="Cihideung">Cihideung</option>
+        <option value="Cipedes">Cipedes</option>
+        <option value="Tawang">Tawang</option>
+        <option value="Indihiang">Indihiang</option>
+        <option value="Kawalu">Kawalu</option>
+        <option value="Cibeureum">Cibeureum</option>
+        <option value="Tamansari">Tamansari</option>
+        <option value="Mangkubumi">Mangkubumi</option>
+        <option value="Bungursari">Bungursari</option>
+        <option value="Purbaratu">Purbaratu</option>
+      </select>
+    </div>
+    <div class="chips" id="categoryChips">
+      <button class="chip active" onclick="pilihKategori('Semua', this)">Semua</button>
+      <button class="chip" onclick="pilihKategori('UMKM', this)">🧵 UMKM</button>
+      <button class="chip" onclick="pilihKategori('Loker', this)">💼 Loker & Jasa</button>
+      <button class="chip" onclick="pilihKategori('Layanan Publik', this)">🪪 Layanan Publik</button>
+      <button class="chip" onclick="pilihKategori('Cuaca & Jalan', this)">🌧️ Cuaca & Jalan</button>
+    </div>
+  </div>
+
+  <div class="wa-banner">
+    <div>
+      <strong>Ingin info penting tanpa buka web tiap hari?</strong><br />
+      Terima ringkasan pagi NITI langsung di WhatsApp (Gratis).
+    </div>
+    <a href="#" onclick="alert('Tautkan ke link Saluran WhatsApp NITI Anda!')">Ikuti Saluran WA</a>
+  </div>
+
+  <div class="cards-grid" id="cardsContainer"></div>
+</div>
+
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal">
+    <button class="modal-close" onclick="tutupModal('detailModal')">&times;</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="laporModal">
+  <div class="modal">
+    <button class="modal-close" onclick="tutupModal('laporModal')">&times;</button>
+    <h3 style="margin-bottom: 10px;">📢 Bagikan Info ke Warga</h3>
+    <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
+      Punya info loker, jasa, kondisi jalan, atau harga pasar? Tulis di sini, NITI akan merapikannya agar sampai ke warga yang membutuhkan.
+    </p>
+    <form onsubmit="kirimInfoWarga(event)" style="display: flex; flex-direction: column; gap: 10px;">
+      <select id="inputKategori" required>
+        <option value="Loker">💼 Loker & Peluang Jasa</option>
+        <option value="UMKM">🧵 Info UMKM / Bahan Baku</option>
+        <option value="Cuaca & Jalan">🌧️ Kondisi Jalan / Cuaca</option>
+        <option value="Layanan Publik">🪪 Info Layanan / Antrean</option>
+      </select>
+      <select id="inputKecamatan" required>
+        <option value="Kawalu">Kec. Kawalu</option>
+        <option value="Cihideung">Kec. Cihideung</option>
+        <option value="Tawang">Kec. Tawang</option>
+        <option value="Tamansari">Kec. Tamansari</option>
+        <option value="Indihiang">Kec. Indihiang</option>
+        <option value="Mangkubumi">Kec. Mangkubumi</option>
+        <option value="Cipedes">Kec. Cipedes</option>
+        <option value="Cibeureum">Kec. Cibeureum</option>
+        <option value="Bungursari">Kec. Bungursari</option>
+        <option value="Purbaratu">Kec. Purbaratu</option>
+        <option value="Semua">Seluruh Kota Tasikmalaya</option>
+      </select>
+      <input type="text" id="inputJudul" placeholder="Judul singkat (misal: Butuh 2 penjahit mukena)" required />
+      <textarea id="inputIsi" rows="3" placeholder="Jelaskan detailnya & kontak/lokasi jika ada..." required></textarea>
+      <input type="text" id="inputKontak" placeholder="Nomor WA (opsional, misal: 628123456789)" />
+      <button type="submit" class="btn btn-primary" style="justify-content: center;">Kirim Info Sekarang</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  let dataInfo = [
+    {
+      id: 1,
+      sumberTipe: "resmi",
+      sumberLabel: "🔵 Data Resmi • NITI Demo",
+      kategori: "UMKM",
+      kecamatan: "Semua",
+      judul: "Menunggu data pertama dari niti_publik.json",
+      ringkasan: "Ini adalah kartu contoh. Jalankan workflow NITI Auto Kurasi di GitHub Actions untuk mengisi data asli Kota Tasikmalaya.",
+      batasWaktu: "Hari ini",
+      cocokUntuk: "Pengelola & warga Kota Tasikmalaya",
+      panduanAI: ["Pastikan GROQ_API_KEY sudah dimasukkan di GitHub Secrets.", "Jalankan menu Actions -> NITI Auto Kurasi -> Run workflow."],
+      catatanWarga: [],
+      linkResmi: "https://opendata.tasikmalayakota.go.id/",
+      waKontak: ""
+    }
+  ];
+
+  fetch('niti_publik.json')
+    .then(r => { if (!r.ok) throw new Error('Belum ada niti_publik.json'); return r.json(); })
+    .then(dataDariAI => {
+      if (Array.isArray(dataDariAI) && dataDariAI.length > 0) {
+        dataInfo = dataDariAI;
+        renderCards();
+      }
+    })
+    .catch(() => console.log('Memakai data contoh bawaan sementara.'));
+
+  let kategoriAktif = "Semua";
+
+  function escapeHTML(str) {
+    const div = document.createElement("div");
+    div.textContent = str || "";
+    return div.innerHTML;
+  }
+
+  function pilihKategori(kat, el) {
+    kategoriAktif = kat;
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+    renderCards();
+  }
+
+  function renderCards() {
+    const keyword = document.getElementById("searchInput").value.toLowerCase();
+    const kec = document.getElementById("kecamatanSelect").value;
+    const container = document.getElementById("cardsContainer");
+
+    const filtered = dataInfo.filter(item => {
+      const matchKat = kategoriAktif === "Semua" || item.kategori === kategoriAktif;
+      const matchKec = kec === "Semua" || item.kecamatan === kec || item.kecamatan === "Semua";
+      const matchKey = (item.judul || "").toLowerCase().includes(keyword) || (item.ringkasan || "").toLowerCase().includes(keyword);
+      return matchKat && matchKec && matchKey;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">Belum ada info yang cocok.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(item => `
+      <div class="card" onclick="bukaDetail(${item.id})">
+        <div class="card-meta">
+          <span class="badge ${item.sumberTipe === 'resmi' ? 'badge-resmi' : 'badge-warga'}">${escapeHTML(item.sumberLabel)}</span>
+          <span class="card-loc">📍 ${escapeHTML(item.kecamatan)} • ⏳ ${escapeHTML(item.batasWaktu)}</span>
+        </div>
+        <h2>${escapeHTML(item.judul)}</h2>
+        <p>${escapeHTML(item.ringkasan)}</p>
+        <div class="card-footer">
+          <span>👥 ${escapeHTML(item.cocokUntuk)}</span>
+          <span>Lihat Detail →</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function bukaDetail(id) {
+    const item = dataInfo.find(x => x.id === id);
+    if (!item) return;
+
+    const panduanHtml = (item.panduanAI || []).map(p => `<li>${escapeHTML(p)}</li>`).join("");
+    const catatanHtml = (item.catatanWarga || []).length
+      ? item.catatanWarga.map(c => `<p style="margin-bottom:4px;">💬 ${escapeHTML(c)}</p>`).join("")
+      : `<p style="color:#64748b;">Belum ada catatan warga.</p>`;
+
+    let tombolAksi = "";
+    if (item.linkResmi) {
+      tombolAksi += `<a href="${escapeHTML(item.linkResmi)}" target="_blank" rel="noopener" class="btn btn-primary">Buka Sumber Resmi ↗️</a>`;
+    }
+    if (item.waKontak) {
+      const pesanWA = encodeURIComponent(`Halo, saya lihat info "${item.judul}" di NITI. Apakah masih tersedia?`);
+      tombolAksi += `<a href="https://wa.me/${escapeHTML(item.waKontak)}?text=${pesanWA}" target="_blank" rel="noopener" class="btn btn-wa">Hubungi via WhatsApp 💬</a>`;
+    }
+    tombolAksi += `<button class="btn btn-outline" onclick="alert('Fitur update laporan warga siap disambungkan ke Google Sheets / Telegram!')">Update Info Warga 📸</button>`;
+
+    document.getElementById("detailContent").innerHTML = `
+      <span class="badge ${item.sumberTipe === 'resmi' ? 'badge-resmi' : 'badge-warga'}">${escapeHTML(item.sumberLabel)}</span>
+      <h2 style="margin: 10px 0 6px;">${escapeHTML(item.judul)}</h2>
+      <p style="font-size:0.82rem; color:#64748b; margin-bottom:10px;">📍 Area: ${escapeHTML(item.kecamatan)} | ⏳ Berlaku: ${escapeHTML(item.batasWaktu)}</p>
+      <p style="font-size:0.93rem;">${escapeHTML(item.ringkasan)}</p>
+      <div class="section-box">
+        <h4>📋 Panduan Cepat & Syarat (Ringkasan NITI)</h4>
+        <ul class="checklist">${panduanHtml}</ul>
+      </div>
+      <div class="section-box">
+        <h4>🗣️ Catatan Sesama Warga</h4>
+        ${catatanHtml}
+      </div>
+      <div class="action-buttons">${tombolAksi}</div>
+      <div class="ai-ask-box">
+        <label style="font-size:0.83rem; font-weight:700; display:block; margin-bottom:6px;">🤖 Tanya NITI AI seputar info ini:</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="pertanyaanAI" placeholder="Ketik pertanyaan Anda..." />
+          <button class="btn btn-primary" onclick="simulasiTanyaAI(${item.id})">Tanya</button>
+        </div>
+        <div class="ai-reply" id="jawabanAI"></div>
+      </div>
+    `;
+    document.getElementById("detailModal").classList.add("open");
+  }
+
+  function simulasiTanyaAI(id) {
+    const item = dataInfo.find(x => x.id === id);
+    const q = document.getElementById("pertanyaanAI").value.trim();
+    const box = document.getElementById("jawabanAI");
+    if (!q || !item) return;
+    box.style.display = "block";
+    box.textContent = `🤖 NITI AI: Untuk pertanyaan "${q}" terkait "${item.judul}", nantinya NITI menjawab otomatis berdasarkan dokumen resmi & Perda Kota Tasikmalaya di database.`;
+  }
+
+  function bukaModalLapor() { document.getElementById("laporModal").classList.add("open"); }
+  function tutupModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  function kirimInfoWarga(e) {
+    e.preventDefault();
+    dataInfo.unshift({
+      id: Date.now(),
+      sumberTipe: "warga",
+      sumberLabel: "🟠 Laporan Warga • Baru Masuk",
+      kategori: document.getElementById("inputKategori").value,
+      kecamatan: document.getElementById("inputKecamatan").value,
+      judul: document.getElementById("inputJudul").value,
+      ringkasan: document.getElementById("inputIsi").value,
+      batasWaktu: "Baru saja",
+      cocokUntuk: `Warga sekitar ${document.getElementById("inputKecamatan").value}`,
+      panduanAI: ["Info ini baru dikirim warga dan siap diverifikasi ulang."],
+      catatanWarga: [],
+      linkResmi: "",
+      waKontak: document.getElementById("inputKontak").value.replace(/[^0-9]/g, "")
+    });
+    tutupModal("laporModal");
+    e.target.reset();
+    renderCards();
+  }
+
+  renderCards();
+</script>
+</body>
+</html>
