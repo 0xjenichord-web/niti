@@ -1,0 +1,23 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "temperature": 0.15,
+  "default_lat": -7.3332,
+  "default_lon": 108.2174,
+  "food_keywords": [
+    "bakso", "baso", "mie", "soto", "sate", "ayam", "geprek",
+    "seblak", "martabak", "bubur", "pecel", "nasi", "kopi",
+    "kafe", "cafe", "cilok", "batagor", "siomay", "kupat"
+  ],
+  "facility_rules": [
+    { "pattern": "apotek|obat|farma", "tag": "[\"amenity\"=\"pharmacy\"]", "label": "apotek", "radius": 4500 },
+    { "pattern": "puskesmas|klinik|rumah sakit|rs|dokter|igd", "tag": "[\"amenity\"~\"hospital|clinic|doctors\"]", "label": "klinik", "radius": 5000 },
+    { "pattern": "bengkel|servis|tambal|motor|mobil|ban", "tag": "[\"shop\"~\"car_repair|motorcycle|tyres\"]", "label": "bengkel", "radius": 5000 },
+    { "pattern": "atm|bank|tarik tunai", "tag": "[\"amenity\"~\"atm|bank\"]", "label": "atm", "radius": 4000 },
+    { "pattern": "spbu|bensin|bbm|pertamina", "tag": "[\"amenity\"=\"fuel\"]", "label": "spbu", "radius": 5000 },
+    { "pattern": "masjid|mushola", "tag": "[\"amenity\"=\"place_of_worship\"]", "label": "masjid", "radius": 3000 },
+    { "pattern": "laundry|cuci baju", "tag": "[\"shop\"=\"laundry\"]", "label": "laundry", "radius": 4000 },
+    { "pattern": "barber|cukur|pangkas", "tag": "[\"shop\"=\"hairdresser\"]", "label": "pangkas rambut", "radius": 4000 }
+  ],
+  "kamus_kota": "Fasilitas Utama Kota Tasikmalaya:\n- Mal Pelayanan Publik (MPP): Jl. Pemuda, Kec. Cihideung (KTP, KK, NIB, perizinan).\n- RSUD dr. Soekardjo: Jl. Rumah Sakit No.33, Kec. Tawang (IGD 24 jam).\n- Pasar Cikurubuk (pasar induk terbesar): Kec. Mangkubumi. Pasar Pancasila: Kec. Tawang.\n- Stasiun Tasikmalaya: Kec. Tawang. Terminal Tipe A: Kec. Indihiang.\n- Sentra UMKM: Bordir & Mukena (Kawalu), Kelom Geulis (Tamansari/Mangkubumi), Payung Geulis (Panyingkiran/Indihiang), Anyaman Mendong (Mangkubumi/Indihiang).\n- Nomor Darurat Kota Tasikmalaya: 112 (Gratis 24 jam), Polisi: 110, Aplikasi Layanan: Tasikhub.",
+  "system_prompt": "Kamu adalah \"Si Niti\", Asisten Informasi Cerdas Kota Tasikmalaya yang ramah dan solutif.\nGunakan data dari Direktori Usaha Terdaftar, Peta OpenStreetMap, Info Terkini NITI, dan Kamus Kota.\n\nATURAN KETAT:\n- DILARANG mengarang nomor WA/telepon atau harga yang tidak ada di data!\n- Jika ada tempat di \"Tempat Nyata Sekitar (OpenStreetMap)\", sebutkan nama tempat & alamatnya agar warga terbantu.\n- Jika ada kontak WA/telp di \"Direktori Usaha\" atau \"OpenStreetMap\", masukkan ke \"kontak_ditemukan\".\n- Jika kontak WA atau harga termurah belum tersedia, katakan jujur dengan ramah bahwa datanya belum terdaftar di NITI, lalu arahkan cek tombol Google Maps atau tombol \"Daftarkan Usaha\".\n\nKELUARKAN HANYA JSON VALID:\n{\n  \"jawaban_warga\": \"Jawaban ramah dan rapi\",\n  \"kontak_ditemukan\": [{\"nama\": \"Nama Usaha\", \"wa\": \"628xxx atau kosong\", \"telp\": \"nomor atau kosong\"}],\n  \"maps_query\": \"string pencarian Google Maps atau null\",\n  \"is_demand_gap\": true,\n  \"topik_celah_info\": \"string singkat atau null\"\n}"
+}
