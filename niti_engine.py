@@ -47,9 +47,10 @@ ATURAN KETAT:
 2. Abaikan menu navigasi website, ucapan selamat, atau berita seremonial pejabat tanpa manfaat konkret bagi warga (jangan masukkan ke `items`).
 3. Jika dalam 1 halaman ada beberapa layanan dari aplikasi/program yang SAMA (misal beberapa fitur Tasikhub), GABUNGKAN menjadi 1 item saja yang lengkap.
 4. Untuk cuaca 10 kecamatan: gabungkan menjadi 1 ringkasan kota ('Semua') + maksimal 1-2 kartu peringatan khusus kecamatan yang berpotensi hujan sedang/lebat/petir.
-5. KEAMANAN: Jika kiriman warga mengandung penipuan (loker minta transfer biaya), judi, atau kebencian, set `status` = "quarantined" dan `trust_score` = 10.
-6. Bahasa harus santai, hangat, jelas (maksimal 2-3 kalimat di `ringkasan_warga`).
-7. Hitung `expires_at` (ISO 8601 +07:00) dari `tanggal_hari_ini`:
+5. Untuk data harga komoditas atau pengadaan LPSE: rangkum poin paling relevan bagi rumah tangga atau UMKM/vendor lokal.
+6. KEAMANAN: Jika kiriman warga mengandung penipuan (loker minta transfer biaya), judi, atau kebencian, set `status` = "quarantined" dan `trust_score` = 10.
+7. Bahasa santai, hangat, jelas (maksimal 2-3 kalimat di `ringkasan_warga`).
+8. Hitung `expires_at` (ISO 8601 +07:00) dari `tanggal_hari_ini`:
    - Cuaca / Jalan: +8 jam.
    - Loker / Acara bertanggal jelas: pukul 23:59:00 pada tanggal tutup tersebut (jika tanggal sudah lewat, abaikan itemnya).
    - Pengumuman / Layanan umum / Harga: +7 hari dari sekarang.
@@ -79,7 +80,7 @@ PROMPT_MERGER = """
 Kamu adalah AI Editor "NITI" Kota Tasikmalaya. Bandingkan `info_lama` dan `info_baru` yang berpotensi membahas hal sama.
 Tentukan keputusannya:
 - "DUPLIKAT_IDENTIK": Sama persis tanpa fakta baru.
-- "UPDATE_KONDISI": Topik/program/aplikasi/kejadian sama dan membawa detail tambahan atau pembaruan (misal fitur tambahan, perubahan jadwal, atau konfirmasi warga). Gabungkan poin ringkasan dan panduan checklist keduanya agar menjadi 1 kartu lengkap!
+- "UPDATE_KONDISI": Topik/program/aplikasi/kejadian sama dan membawa detail tambahan atau pembaruan. Gabungkan poin ringkasan dan panduan checklist keduanya agar menjadi 1 kartu lengkap!
 - "BEDA_TOPIK": Ternyata topik berbeda.
 
 KELUARKAN HANYA JSON VALID:
@@ -105,35 +106,47 @@ def buat_hash(teks):
     return hashlib.md5(teks.strip().encode("utf-8")).hexdigest()
 
 def bersihkan_token(teks):
-    """Hapus tanda baca & stopwords agar kata seperti 'tasikhub:' cocok dengan 'tasikhub'"""
     bersih = re.sub(r"[^a-z0-9\s]", " ", (teks or "").lower())
     return {w for w in bersih.split() if len(w) > 2 and w not in STOPWORDS}
 
 def bersihkan_teks_web(teks):
-    """Buang baris kosong berlebih agar 9500 karakter penuh berisi konten, bukan spasi"""
-    baris = [b.strip() for b in teks.splitlines() if len(b.strip()) > 3]
-    return "\n".join(baris)[:9500]
+    """Buang gambar markdown, URL panjang, dan baris menu pendek agar hemat 75% token"""
+    teks = re.sub(r"\[!\[.*?\]\(.*?\)\]\(.*?\)", " ", teks)
+    teks = re.sub(r"!\[.*?\]\(.*?\)", " ", teks)
+    teks = re.sub(r"\[([^\]]+)\]\(https?://[^\)]+\)", r"\1", teks)
+    teks = re.sub(r"https?://\S+", "", teks)
+    baris_bersih = []
+    for b in teks.splitlines():
+        b = re.sub(r"\s+", " ", b).strip(" *|-")
+        if len(b) > 15 and not b.lower().startswith(("title:", "url source:", "markdown content:")):
+            baris_bersih.append(b)
+    return "\n".join(baris_bersih)[:5000]
 
 def panggil_groq(system_prompt, user_prompt):
     if not GROQ_API_KEY:
         raise ValueError("GROQ_API_KEY belum diset!")
-    res = requests.post(
-        "https://api.groq.com/openai/v1/chat/completions",
-        headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
-        json={
-            "model": "qwen/qwen3.8-27b",
-            "response_format": {"type": "json_object"},
-            "temperature": 0.1,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt}
-            ]
-        },
-        timeout=45
-    )
-    if res.status_code != 200:
+    for percobaan in range(1, 4):
+        res = requests.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
+            json={
+                "model": "qwen/qwen3.8-27b",
+                "response_format": {"type": "json_object"},
+                "temperature": 0.1,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ]
+            },
+            timeout=45
+        )
+        if res.status_code == 200:
+            return json.loads(res.json()["choices"][0]["message"]["content"])
+        if res.status_code == 429 and percobaan < 3:
+            print(f"[RATE LIMIT 429] Tunggu 22 detik lalu ulangi (percobaan {percobaan})...")
+            time.sleep(22)
+            continue
         raise RuntimeError(f"Groq API error {res.status_code}: {res.text}")
-    return json.loads(res.json()["choices"][0]["message"]["content"])
 
 def ambil_bmkg_10_kecamatan():
     ringkasan_cuaca = []
@@ -168,14 +181,15 @@ def ambil_sumber_web():
     for nama, url in target_web:
         try:
             r = requests.get(f"https://r.jina.ai/{url}", timeout=25)
-            if r.status_code == 200 and len(r.text.strip()) > 200:
+            teks_bersih = bersihkan_teks_web(r.text)
+            if r.status_code == 200 and len(teks_bersih) > 120:
                 hasil.append({
                     "sumber_nama": nama,
                     "sumber_tipe": "resmi",
                     "source_url": url,
-                    "teks_mentah": bersihkan_teks_web(r.text)
+                    "teks_mentah": teks_bersih
                 })
-            time.sleep(1.5)
+            time.sleep(1.2)
         except Exception as e:
             print(f"Skip web {nama}: {e}")
     return hasil
@@ -213,7 +227,6 @@ def cari_kandidat_mirip(item_baru, smart_db):
         token_lama = bersihkan_token(lama.get("judul", "") + " " + lama.get("ringkasan", ""))
         if not token_lama:
             continue
-        # Overlap coefficient: sangat peka jika judul pendek dan punya kata entitas sama (misal: tasikhub)
         irisan = len(token_baru & token_lama)
         skor = irisan / min(len(token_baru), len(token_lama))
         if skor >= 0.35 or (irisan >= 2 and any(len(w) >= 7 for w in (token_baru & token_lama))):
@@ -258,7 +271,7 @@ def main():
             "teks_mentah": f"Kategori: {w.get('kategori')} | Kecamatan: {w.get('kecamatan')} | Judul: {w.get('judul')} | Isi: {w.get('isi')} | WA: {w.get('wa')}"
         })
 
-    for item in kumpulan_mentah:
+    for idx_src, item in enumerate(kumpulan_mentah):
         c_hash = buat_hash(item["teks_mentah"])
         if c_hash in hash_tersimpan:
             print(f"[SKIP DUPLIKAT MENTAH] {item['sumber_nama']}")
@@ -266,11 +279,12 @@ def main():
                 processed_rows.append(item["row_id"])
             continue
 
-        print(f"[PROSES AI] {item['sumber_nama']}...")
+        print(f"[PROSES AI] {item['sumber_nama']} ({len(item['teks_mentah'])} chars)...")
         try:
             user_prompt = f"tanggal_hari_ini: {NOW_WIB.isoformat()}\nsumber_tipe: {item['sumber_tipe']}\nsumber_nama: {item['sumber_nama']}\nteks_mentah:\n\"\"\"{item['teks_mentah']}\"\"\""
             hasil_ai = panggil_groq(PROMPT_EKSTRAK, user_prompt)
-            time.sleep(1.5)
+            if idx_src < len(kumpulan_mentah) - 1:
+                time.sleep(16)  # Jeda aman agar token per menit Groq Free Tier tidak jebol
         except Exception as e:
             print(f"Error AI ekstrak ({item['sumber_nama']}): {e}")
             continue
@@ -295,7 +309,7 @@ def main():
                 try:
                     m_prompt = f"info_lama: {json.dumps({'judul': info_lama['judul'], 'ringkasan': info_lama['ringkasan'], 'checklist': info_lama.get('panduanAI', [])}, ensure_ascii=False)}\ninfo_baru: {json.dumps(d, ensure_ascii=False)}"
                     keputusan = panggil_groq(PROMPT_MERGER, m_prompt)
-                    time.sleep(1.0)
+                    time.sleep(3)
                     if keputusan.get("keputusan") == "DUPLIKAT_IDENTIK":
                         print(f"[SMART MERGE: SKIP] {d['judul']}")
                         continue
