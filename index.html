@@ -1,20 +1,35 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NITI — Cermat Membaca Informasi Kota Tasikmalaya</title>
+  <title>NITI — Asisten Informasi Cerdas Kota Tasikmalaya</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Terapkan tema secepat mungkin sebelum render agar tidak berkedip
+    (function () {
+      const saved = localStorage.getItem('niti_theme') || 'system';
+      const dark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme-pref', saved);
+    })();
+  </script>
   <style>
-    :root {
-      --bg: #f8fafc;
+    :root, [data-theme="light"] {
+      --bg: #f6f8fb;
+      --bg-mesh: radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.12), transparent 36%),
+                 radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.10), transparent 34%);
       --surface: #ffffff;
       --surface-soft: #f1f5f9;
+      --surface-glass: rgba(255, 255, 255, 0.85);
       --primary: #0d9488;
       --primary-dark: #0f766e;
+      --primary-soft: #ccfbf1;
+      --primary-ink: #0f766e;
       --accent: #f59e0b;
+      --accent-soft: #fef3c7;
       --text: #0f172a;
       --text-secondary: #475569;
       --muted: #64748b;
@@ -23,8 +38,41 @@
       --resmi-text: #1d4ed8;
       --warga-bg: #fff7ed;
       --warga-text: #c2410c;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --bento-ai: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%);
+      --bento-weather: linear-gradient(145deg, #eff6ff 0%, #ffffff 100%);
+      --bento-stats: linear-gradient(145deg, #fffbeb 0%, #ffffff 100%);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.09);
+      --dock-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --bg-mesh: radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.14), transparent 38%),
+                 radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.10), transparent 35%);
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --surface-glass: rgba(17, 24, 39, 0.82);
+      --primary: #14b8a6;
+      --primary-dark: #2dd4bf;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-ink: #5eead4;
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.15);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --resmi-bg: rgba(59, 130, 246, 0.16);
+      --resmi-text: #93c5fd;
+      --warga-bg: rgba(249, 115, 22, 0.16);
+      --warga-text: #fdba74;
+      --bento-ai: linear-gradient(145deg, #111827 0%, #0f292a 100%);
+      --bento-weather: linear-gradient(145deg, #111827 0%, #132238 100%);
+      --bento-stats: linear-gradient(145deg, #111827 0%, #272013 100%);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 32px -8px rgba(0, 0, 0, 0.55);
+      --dock-bg: rgba(17, 24, 39, 0.86);
     }
 
     * {
@@ -35,198 +83,357 @@
     }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 72px;
+      padding-bottom: 108px;
+      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+    .icon-svg { width: 16px; height: 16px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .icon-lg { width: 20px; height: 20px; }
 
     /* Navbar */
     header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 20;
+      position: sticky; top: 0; z-index: 30;
     }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; gap: 12px; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
       color: white; display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.28);
     }
-    .brand-text h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); line-height: 1.1; }
-    .brand-text p { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
-    .btn-lapor {
-      background: var(--primary); color: white; border: none; padding: 9px 16px;
-      border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
-      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25); white-space: nowrap;
-    }
-    .btn-lapor:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .brand-text h1 { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand-text p { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
 
-    /* Hero Ask AI */
-    .hero-panel {
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
-      border-radius: 20px; padding: 22px 20px; margin: 18px 0 16px;
-      color: white; box-shadow: var(--shadow-md);
-    }
-    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .hero-title h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
-    .hero-title p { font-size: 0.86rem; opacity: 0.92; }
-    .live-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255,255,255,0.25);
-      padding: 5px 11px; border-radius: 99px; font-size: 0.75rem; font-weight: 600;
-    }
-    .live-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
 
-    .ask-box {
-      background: white; border-radius: 14px; padding: 6px;
-      display: flex; gap: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    /* 3-Mode Theme Switcher */
+    .theme-switch {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      padding: 3px; border-radius: 99px;
     }
-    .ask-box input { border: none; outline: none; flex: 1; padding: 10px 12px; font-size: 0.92rem; color: var(--text); background: transparent; }
-    .ask-box button {
-      background: #0f172a; color: white; border: none; padding: 10px 18px;
-      border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
+    .theme-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 9px; border-radius: 99px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.72rem; font-weight: 700; transition: all 0.2s;
     }
-    .ask-box button:hover { background: #1e293b; }
+    .theme-btn span.t-label { display: none; }
+    @media (min-width: 640px) { .theme-btn span.t-label { display: inline; } }
+    .theme-btn.active {
+      background: var(--surface); color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
 
-    .quick-prompts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    .quick-label { font-size: 0.74rem; opacity: 0.85; font-weight: 600; }
-    .quick-btn {
-      background: rgba(255,255,255,0.16); color: white; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 99px; padding: 4px 11px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    .btn-top-cta {
+      background: var(--primary); color: #ffffff; border: none; padding: 8px 14px;
+      border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      display: none; align-items: center; gap: 6px; transition: transform 0.15s;
     }
-    .quick-btn:hover { background: rgba(255,255,255,0.28); }
+    @media (min-width: 640px) { .btn-top-cta { display: inline-flex; } }
+    .btn-top-cta:hover { transform: translateY(-1px); }
+
+    /* BENTO GRID HERO */
+    .bento-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 18px 0 18px;
+    }
+    @media (min-width: 760px) {
+      .bento-hero {
+        grid-template-columns: 1.65fr 1fr;
+        grid-template-rows: auto auto;
+      }
+      .bento-ai { grid-row: 1 / 3; }
+    }
+
+    .bento-card {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bento-ai { background: var(--bento-ai); display: flex; flex-direction: column; justify-content: space-between; }
+    .bento-weather { background: var(--bento-weather); cursor: pointer; }
+    .bento-weather:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .bento-stats { background: var(--bento-stats); display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* Mascot & Speech Bubble */
+    .mascot-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .mascot-wrap {
+      width: 62px; height: 62px; flex-shrink: 0;
+      animation: floatMascot 3.4s ease-in-out infinite;
+    }
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .mascot-eye { transform-origin: center; animation: blinkEye 4.2s infinite; }
+    @keyframes blinkEye {
+      0%, 46%, 50%, 100% { transform: scaleY(1); }
+      48% { transform: scaleY(0.1); }
+    }
+    .speech-bubble {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px 16px 16px 4px; padding: 10px 14px;
+      box-shadow: var(--shadow-sm); flex: 1;
+    }
+    .speech-tag {
+      font-size: 0.7rem; font-weight: 800; color: var(--primary-ink);
+      text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 5px; margin-bottom: 2px;
+    }
+    .speech-text { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+
+    /* AI Capsule Input */
+    .ask-capsule {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 15px; padding: 5px 5px 5px 14px;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: var(--shadow-sm); transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .ask-capsule:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .ask-capsule input {
+      border: none; outline: none; flex: 1; font-size: 0.92rem;
+      background: transparent; color: var(--text); min-width: 0;
+    }
+    .ask-capsule input::placeholder { color: var(--muted); }
+    .ask-btn {
+      background: var(--primary); color: white; border: none;
+      padding: 10px 16px; border-radius: 11px; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.15s, background 0.15s; white-space: nowrap;
+    }
+    .ask-btn:hover { background: var(--primary-dark); transform: scale(1.02); }
+
+    .quick-prompts { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+    .quick-pill {
+      background: var(--surface); color: var(--text-secondary);
+      border: 1px solid var(--border); border-radius: 99px;
+      padding: 5px 11px; font-size: 0.75rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.18s;
+    }
+    .quick-pill:hover {
+      border-color: var(--primary); color: var(--primary-ink);
+      transform: translateY(-1px);
+    }
 
     .ai-reply {
-      margin-top: 12px; padding: 14px 16px; background: white; color: var(--text);
-      border-left: 4px solid var(--accent); font-size: 0.88rem; border-radius: 12px;
+      margin-top: 12px; padding: 14px 16px; background: var(--surface);
+      border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 14px; font-size: 0.88rem; color: var(--text);
       display: none; white-space: pre-line; box-shadow: var(--shadow-sm);
     }
 
-    /* Filter Toolbar */
-    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-    .search-filter-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .search-wrap { flex: 1; min-width: 210px; }
-    .search-wrap input {
-      width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 11px;
-      font-size: 0.9rem; background: white; outline: none;
+    /* Bento Mini Cards */
+    .mini-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 0.76rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
     }
-    .search-wrap input:focus, .kec-select:focus { border-color: var(--primary); }
-    .kec-select {
-      padding: 10px 14px; border: 1px solid var(--border); border-radius: 11px;
-      font-size: 0.88rem; background: white; font-weight: 600; color: var(--text); min-width: 175px; cursor: pointer; outline: none;
+    .duotone-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
     }
+    .dt-blue { background: var(--resmi-bg); color: var(--resmi-text); }
+    .dt-amber { background: var(--accent-soft); color: var(--accent); }
+    .dt-teal { background: var(--primary-soft); color: var(--primary-ink); }
+    .dt-orange { background: var(--warga-bg); color: var(--warga-text); }
 
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+    .weather-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .weather-desc { font-size: 0.81rem; color: var(--text-secondary); line-height: 1.45; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .stat-lbl { font-size: 0.69rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    /* Toolbar & Chips */
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-box {
+      flex: 1; min-width: 210px; display: flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0 12px;
+    }
+    .search-box:focus-within { border-color: var(--primary); }
+    .search-box input {
+      border: none; outline: none; background: transparent; width: 100%;
+      padding: 10px 0; font-size: 0.89rem; color: var(--text);
+    }
+    .kec-wrap {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0 12px;
+    }
+    .kec-wrap select {
+      border: none; outline: none; background: transparent; color: var(--text);
+      font-size: 0.86rem; font-weight: 600; padding: 10px 4px; cursor: pointer;
+    }
+    .kec-wrap select option { background: var(--surface); color: var(--text); }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
-      padding: 7px 14px; border-radius: 99px; border: 1px solid var(--border);
-      background: white; font-size: 0.82rem; cursor: pointer; white-space: nowrap;
+      padding: 7px 13px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 0.8rem; cursor: pointer; white-space: nowrap;
       color: var(--text-secondary); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
     }
-    .chip:hover { border-color: var(--primary); color: var(--primary-dark); }
-    .chip.active { background: #0f172a; color: white; border-color: #0f172a; }
+    .chip:hover { border-color: var(--primary); color: var(--primary-ink); transform: translateY(-1px); }
+    .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-    /* Strip Bagikan Organik */
-    .share-strip {
-      background: white; border: 1px solid #cbd5e1; border-radius: 14px;
-      padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between;
-      align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-sm);
+    /* Cards Feed */
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; gap: 10px; flex-wrap: wrap;
     }
-    .share-info { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
-    .share-icon {
-      width: 36px; height: 36px; border-radius: 10px; background: #fef3c7;
-      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
+    .section-header h2 { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .btn-share-summary {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s;
     }
-    .share-actions-top { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-share-top {
-      background: #0f172a; color: white; border: none; padding: 8px 14px;
-      border-radius: 9px; font-weight: 700; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
-    }
-    .btn-share-top:hover { background: #1e293b; }
+    .btn-share-summary:hover { border-color: var(--primary); color: var(--primary-ink); }
 
-    /* Cards Grid */
     .cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 700px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
 
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; cursor: pointer; transition: all 0.2s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s, border-color 0.2s;
       display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm);
     }
-    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .badge { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
-    .badge-resmi { background: var(--resmi-bg); color: var(--resmi-text); }
-    .badge-warga { background: var(--warga-bg); color: var(--warga-text); }
-    .card-loc { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-    .card-cat { font-size: 0.74rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
-    .card h3 { font-size: 1.03rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 8px; }
-    .card p { font-size: 0.87rem; color: var(--text-secondary); margin-bottom: 14px; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .card-cat-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.73rem; font-weight: 700; color: var(--primary-ink);
+      background: var(--primary-soft); padding: 4px 10px; border-radius: 99px;
+    }
+    .source-pill {
+      font-size: 0.7rem; font-weight: 700; padding: 4px 9px; border-radius: 99px;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pill-resmi { background: var(--resmi-bg); color: var(--resmi-text); }
+    .pill-warga { background: var(--warga-bg); color: var(--warga-text); }
+
+    .card h3 { font-size: 1.02rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 8px; }
+    .card p { font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 12px; }
+
+    .card-meta-row {
+      display: flex; align-items: center; gap: 12px; font-size: 0.75rem;
+      color: var(--muted); font-weight: 600; margin-bottom: 12px;
+    }
+    .card-meta-item { display: inline-flex; align-items: center; gap: 4px; }
 
     .card-footer {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      font-size: 0.77rem; border-top: 1px solid var(--surface-soft); padding-top: 10px;
+      border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.76rem;
     }
-    .card-target { color: var(--muted); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .card-footer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .btn-mini-share {
+    .card-target {
+      color: var(--muted); font-weight: 500; display: inline-flex; align-items: center; gap: 5px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .card-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-icon-mini {
       background: var(--surface-soft); color: var(--text); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      padding: 5px 9px; border-radius: 8px; font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
-    .btn-mini-share:hover { background: var(--border); }
-    .card-cta { color: var(--primary-dark); font-weight: 700; white-space: nowrap; }
+    .btn-icon-mini:hover { background: var(--border); }
+    .link-detail { color: var(--primary-ink); font-weight: 700; display: inline-flex; align-items: center; gap: 3px; }
+
+    /* Floating App Dock */
+    .app-dock-wrap {
+      position: fixed; bottom: 16px; left: 0; right: 0;
+      display: flex; justify-content: center; z-index: 40; pointer-events: none; padding: 0 12px;
+    }
+    .app-dock {
+      pointer-events: auto;
+      background: var(--dock-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px;
+      display: flex; align-items: center; gap: 4px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+    }
+    .dock-item {
+      border: none; background: transparent; color: var(--text-secondary);
+      padding: 8px 14px; border-radius: 99px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 700; transition: all 0.18s;
+    }
+    .dock-item:hover { background: var(--surface-soft); color: var(--text); }
+    .dock-item.dock-primary { background: var(--primary); color: white; }
+    .dock-item.dock-primary:hover { background: var(--primary-dark); }
+    .dock-label { display: none; }
+    @media (min-width: 480px) { .dock-label { display: inline; } }
 
     /* Modal */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px); z-index: 50; align-items: flex-end; justify-content: center;
+      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(5px); z-index: 60; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
     .modal {
-      background: white; width: 100%; max-width: 620px; max-height: 90vh;
-      overflow-y: auto; border-radius: 20px 20px 0 0; padding: 24px 20px; position: relative;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      background: var(--surface); color: var(--text); width: 100%; max-width: 620px; max-height: 90vh;
+      overflow-y: auto; border-radius: 22px 22px 0 0; padding: 24px 20px; position: relative;
+      border: 1px solid var(--border); box-shadow: 0 25px 50px rgba(0,0,0,0.35);
     }
-    @media (min-width: 640px) { .modal { border-radius: 20px; padding: 26px; } }
+    @media (min-width: 640px) { .modal { border-radius: 22px; padding: 26px; } }
     .modal-close {
-      position: absolute; top: 16px; right: 16px; background: var(--surface-soft); border: none;
+      position: absolute; top: 16px; right: 16px; background: var(--surface-soft); border: 1px solid var(--border);
       width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--text-secondary);
     }
-    .modal-close:hover { background: var(--border); }
 
-    .section-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 14px 0; font-size: 0.88rem; }
-    .section-box h4 { font-size: 0.84rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
-    .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .section-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin: 14px 0; font-size: 0.87rem; }
+    .section-box h4 { font-size: 0.83rem; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 7px; }
     .checklist li { display: flex; align-items: flex-start; gap: 8px; color: var(--text-secondary); }
-    .checklist li::before { content: "✓"; color: var(--primary); font-weight: 800; flex-shrink: 0; }
+    .checklist li span.chk-ico { color: var(--primary); margin-top: 2px; flex-shrink: 0; }
 
     .action-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .btn {
-      padding: 10px 15px; border-radius: 10px; border: none; font-weight: 700;
-      font-size: 0.85rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 15px; border-radius: 11px; border: none; font-weight: 700;
+      font-size: 0.84rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-primary { background: var(--primary); color: white; }
-    .btn-primary:hover { background: var(--primary-dark); }
     .btn-wa { background: #16a34a; color: white; }
     .btn-tg { background: #0284c7; color: white; }
-    .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 
     .form-field { display: flex; flex-direction: column; gap: 5px; }
-    .form-field label { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); }
+    .form-field label { font-size: 0.79rem; font-weight: 700; color: var(--text-secondary); }
     .form-field input, .form-field select, .form-field textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.9rem; outline: none;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 0.9rem; outline: none; background: var(--surface-soft); color: var(--text);
     }
-
     .share-preview {
       background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px; font-size: 0.83rem; white-space: pre-line; color: var(--text-secondary);
@@ -239,86 +446,144 @@
 <header>
   <div class="container nav-inner">
     <div class="brand">
-      <div class="brand-logo">🧭</div>
+      <div class="brand-badge" id="brandLogo"></div>
       <div class="brand-text">
         <h1>NITI</h1>
         <p>Kota Tasikmalaya</p>
       </div>
     </div>
-    <button class="btn-lapor" onclick="bukaModalLapor()">+ Bagikan Info</button>
+
+    <div class="nav-right">
+      <!-- 3 Mode Tema: Sistem, Terang, Malam -->
+      <div class="theme-switch" role="group" aria-label="Pilih mode tampilan">
+        <button class="theme-btn" id="btnThemeSystem" onclick="setTheme('system')" title="Ikuti Default Sistem"></button>
+        <button class="theme-btn" id="btnThemeLight" onclick="setTheme('light')" title="Mode Terang"></button>
+        <button class="theme-btn" id="btnThemeDark" onclick="setTheme('dark')" title="Mode Malam"></button>
+      </div>
+      <button class="btn-top-cta" onclick="bukaModalLapor()" id="btnTopLapor"></button>
+    </div>
   </div>
 </header>
 
 <main class="container">
-  <!-- Hero & Tanya AI -->
-  <section class="hero-panel">
-    <div class="hero-top">
-      <div class="hero-title">
-        <h2>Info Penting Kota, Ringkas & Terverifikasi</h2>
-        <p>Tanya langsung atau telusuri kabar terkini se-10 kecamatan Tasikmalaya.</p>
+  <!-- BENTO GRID HERO -->
+  <section class="bento-hero">
+    <!-- Bento 1: Maskot Lucu + Tanya NITI AI -->
+    <div class="bento-card bento-ai">
+      <div>
+        <div class="mascot-row">
+          <!-- Maskot SVG "Si Niti" -->
+          <div class="mascot-wrap" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="62" height="62" fill="none">
+              <line x1="40" y1="6" x2="40" y2="16" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="40" cy="6" r="4" fill="#f59e0b"/>
+              <rect x="12" y="16" width="56" height="52" rx="22" fill="#0d9488"/>
+              <path d="M14 29 C28 21, 52 21, 66 29" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="20" y="31" width="40" height="24" rx="12" fill="#0f172a"/>
+              <circle class="mascot-eye" cx="31" cy="43" r="3.8" fill="#5eead4"/>
+              <circle class="mascot-eye" cx="49" cy="43" r="3.8" fill="#5eead4"/>
+              <path d="M35 50 Q40 53.5 45 50" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="23" cy="48" r="2.2" fill="#fb7185" opacity="0.7"/>
+              <circle cx="57" cy="48" r="2.2" fill="#fb7185" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="speech-bubble">
+            <div class="speech-tag" id="speechTag"></div>
+            <div class="speech-text" id="speechText">Halo! Aku NITI, siap bantu cek info Kota Tasikmalaya.</div>
+          </div>
+        </div>
+
+        <div class="ask-capsule">
+          <span id="askIconSlot" style="color: var(--primary); display:flex;"></span>
+          <input type="text" id="tanyaGlobalInput" placeholder="Tanya apa saja seputar Kota Tasikmalaya..." onkeydown="if(event.key==='Enter') tanyaNitiAI('tanyaGlobalInput', 'jawabanGlobalAI')" />
+          <button class="ask-btn" onclick="tanyaNitiAI('tanyaGlobalInput', 'jawabanGlobalAI')" id="btnAskAI"></button>
+        </div>
+
+        <div class="quick-prompts" id="quickPromptsBox"></div>
       </div>
-      <div class="live-pill">
-        <span class="live-dot"></span>
-        <span id="liveStatsText">Memuat info...</span>
+
+      <div class="ai-reply" id="jawabanGlobalAI"></div>
+    </div>
+
+    <!-- Bento 2: Cuaca Hari Ini -->
+    <div class="bento-card bento-weather" id="weatherWidget" onclick="filterKeCuaca()">
+      <div class="mini-head">
+        <span>Cuaca Tasikmalaya</span>
+        <div class="duotone-icon dt-blue" id="weatherIconSlot"></div>
+      </div>
+      <div class="weather-title" id="weatherWidgetTitle">Memuat prakiraan BMKG...</div>
+      <p class="weather-desc" id="weatherWidgetDesc">Data 10 kecamatan disaring otomatis.</p>
+    </div>
+
+    <!-- Bento 3: Statistik Ringkas -->
+    <div class="bento-card bento-stats">
+      <div class="mini-head">
+        <span>Denyut Info Aktif</span>
+        <div class="duotone-icon dt-amber" id="statsIconSlot"></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-lbl">Total Info</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statResmi">0</div>
+          <div class="stat-lbl">Data Resmi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statWarga">0</div>
+          <div class="stat-lbl">Info Warga</div>
+        </div>
       </div>
     </div>
-
-    <div class="ask-box">
-      <input type="text" id="tanyaGlobalInput" placeholder="Tanya apa saja seputar Kota Tasikmalaya..." onkeydown="if(event.key==='Enter') tanyaNitiAI('tanyaGlobalInput', 'jawabanGlobalAI')" />
-      <button onclick="tanyaNitiAI('tanyaGlobalInput', 'jawabanGlobalAI')">Tanya AI</button>
-    </div>
-
-    <div class="quick-prompts">
-      <span class="quick-label">Coba tanya:</span>
-      <button class="quick-btn" onclick="isiDanTanya('Bagaimana cuaca hari ini di Tasikmalaya?')">🌧️ Cuaca hari ini</button>
-      <button class="quick-btn" onclick="isiDanTanya('Ada pelatihan atau peluang UMKM apa saja?')">🧵 Peluang UMKM</button>
-      <button class="quick-btn" onclick="isiDanTanya('Info pangan murah atau harga sembako?')">🌶️ Pangan murah</button>
-      <button class="quick-btn" onclick="isiDanTanya('Bagaimana cara lapor keluhan layanan publik?')">🪪 Lapor layanan</button>
-    </div>
-
-    <div class="ai-reply" id="jawabanGlobalAI"></div>
   </section>
 
-  <!-- Pencarian & Filter -->
+  <!-- Filter & Pencarian -->
   <section class="toolbar">
-    <div class="search-filter-row">
-      <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="🔍 Filter kartu (contoh: UMKM, pangan, hujan, pasar)..." oninput="renderCards()" />
+    <div class="filter-bar">
+      <div class="search-box">
+        <span id="searchIconSlot" style="color:var(--muted); display:flex;"></span>
+        <input type="text" id="searchInput" placeholder="Cari info (contoh: UMKM, pangan, pasar, KTP)..." oninput="renderCards()" />
       </div>
-      <select id="kecamatanSelect" class="kec-select" onchange="renderCards()">
-        <option value="Semua">📍 Semua Kecamatan</option>
-        <option value="Cihideung">Kec. Cihideung</option>
-        <option value="Cipedes">Kec. Cipedes</option>
-        <option value="Tawang">Kec. Tawang</option>
-        <option value="Indihiang">Kec. Indihiang</option>
-        <option value="Kawalu">Kec. Kawalu</option>
-        <option value="Cibeureum">Kec. Cibeureum</option>
-        <option value="Tamansari">Kec. Tamansari</option>
-        <option value="Mangkubumi">Kec. Mangkubumi</option>
-        <option value="Bungursari">Kec. Bungursari</option>
-        <option value="Purbaratu">Kec. Purbaratu</option>
-      </select>
+      <div class="kec-wrap">
+        <span id="pinIconSlot" style="color:var(--primary); display:flex;"></span>
+        <select id="kecamatanSelect" onchange="renderAll()">
+          <option value="Semua">Semua Kecamatan</option>
+          <option value="Cihideung">Kec. Cihideung</option>
+          <option value="Cipedes">Kec. Cipedes</option>
+          <option value="Tawang">Kec. Tawang</option>
+          <option value="Indihiang">Kec. Indihiang</option>
+          <option value="Kawalu">Kec. Kawalu</option>
+          <option value="Cibeureum">Kec. Cibeureum</option>
+          <option value="Tamansari">Kec. Tamansari</option>
+          <option value="Mangkubumi">Kec. Mangkubumi</option>
+          <option value="Bungursari">Kec. Bungursari</option>
+          <option value="Purbaratu">Kec. Purbaratu</option>
+        </select>
+      </div>
     </div>
     <div class="chips" id="categoryChips"></div>
   </section>
 
-  <!-- Strip Bagikan Organik ke Layanan Pesan -->
-  <div class="share-strip">
-    <div class="share-info">
-      <div class="share-icon">📤</div>
-      <div>
-        <strong>Bagikan info penting ini ke grup warga atau keluarga!</strong>
-        <div style="color: var(--muted); font-size: 0.8rem;">Otomatis dirangkum rapi untuk diteruskan ke WhatsApp, Telegram, atau aplikasi pesan lainnya.</div>
-      </div>
-    </div>
-    <div class="share-actions-top">
-      <button class="btn-share-top" onclick="bagikanRingkasanHarian()">📤 Bagikan Ringkasan Hari Ini</button>
-    </div>
+  <!-- Header Daftar Info + Bagikan Ringkasan -->
+  <div class="section-header">
+    <h2 id="feedHeading"></h2>
+    <button class="btn-share-summary" onclick="bagikanRingkasanHarian()" id="btnShareSummary"></button>
   </div>
 
   <!-- Grid Kartu Info -->
   <section class="cards-grid" id="cardsContainer"></section>
 </main>
+
+<!-- Floating Bottom App Dock -->
+<div class="app-dock-wrap">
+  <nav class="app-dock" aria-label="Navigasi cepat">
+    <button class="dock-item" onclick="window.scrollTo({top:0, behavior:'smooth'})" id="dockHome"></button>
+    <button class="dock-item" onclick="fokusKeAI()" id="dockAI"></button>
+    <button class="dock-item" onclick="bagikanRingkasanHarian()" id="dockShare"></button>
+    <button class="dock-item dock-primary" onclick="bukaModalLapor()" id="dockAdd"></button>
+  </nav>
+</div>
 
 <!-- Modal Detail -->
 <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) tutupModal('detailModal')">
@@ -332,8 +597,8 @@
 <div class="modal-backdrop" id="shareModal" onclick="if(event.target===this) tutupModal('shareModal')">
   <div class="modal">
     <button class="modal-close" onclick="tutupModal('shareModal')">&times;</button>
-    <h3 style="font-size: 1.15rem; margin-bottom: 4px;">📤 Bagikan ke Layanan Pesan</h3>
-    <p style="font-size: 0.83rem; color: var(--muted);">Pilih tujuan untuk meneruskan ringkasan informasi ini (gratis 100%):</p>
+    <h3 style="font-size: 1.12rem; margin-bottom: 4px; display:flex; align-items:center; gap:8px;" id="shareModalTitle"></h3>
+    <p style="font-size: 0.83rem; color: var(--muted);">Pilih layanan pesan untuk meneruskan ringkasan ini (gratis 100%):</p>
     <div class="share-preview" id="sharePreviewBox"></div>
     <div class="action-buttons" id="shareLinksBox"></div>
   </div>
@@ -343,8 +608,8 @@
 <div class="modal-backdrop" id="laporModal" onclick="if(event.target===this) tutupModal('laporModal')">
   <div class="modal">
     <button class="modal-close" onclick="tutupModal('laporModal')">&times;</button>
-    <h3 style="font-size: 1.15rem; margin-bottom: 4px;">📢 Bagikan Info untuk Warga Tasik</h3>
-    <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 14px;">
+    <h3 style="font-size: 1.12rem; margin-bottom: 4px; display:flex; align-items:center; gap:8px;" id="laporModalTitle"></h3>
+    <p style="font-size: 0.83rem; color: var(--muted); margin-bottom: 14px;">
       Punya info loker, jasa, kondisi jalan, atau harga pasar? Kirim di sini—NITI menyaring dan merapikannya agar sampai ke warga yang tepat.
     </p>
     <form onsubmit="kirimInfoWarga(event)" style="display: flex; flex-direction: column; gap: 12px;">
@@ -352,11 +617,11 @@
         <div class="form-field">
           <label>Kategori</label>
           <select id="inputKategori" required>
-            <option value="Loker">💼 Loker & Jasa</option>
-            <option value="UMKM">🧵 UMKM / Bahan</option>
-            <option value="Cuaca & Jalan">🌧️ Jalan & Cuaca</option>
-            <option value="Layanan Publik">🪪 Layanan Publik</option>
-            <option value="Harga Pangan">🌶️ Harga Pangan</option>
+            <option value="Loker">Loker & Jasa</option>
+            <option value="UMKM">UMKM / Bahan</option>
+            <option value="Cuaca & Jalan">Jalan & Cuaca</option>
+            <option value="Layanan Publik">Layanan Publik</option>
+            <option value="Harga Pangan">Harga Pangan</option>
           </select>
         </div>
         <div class="form-field">
@@ -396,17 +661,118 @@
 <script>
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-JwWIRyTo_eJhz1YxNhHPGewgzdY_Jk9mcg5jvzyym7OvidGygdTST5WM4V7bd_0/exec";
 
+  // === KOLEKSI IKON VEKTOR MODERN (Tajam, Ringan, Konsisten di Semua Perangkat) ===
+  const svg = (path, cls = "icon-svg") =>
+    `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+
+  const ICONS = {
+    compass: (c) => svg(`<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>`, c),
+    sparkles: (c) => svg(`<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>`, c),
+    monitor: (c) => svg(`<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>`, c),
+    sun: (c) => svg(`<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`, c),
+    moon: (c) => svg(`<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`, c),
+    search: (c) => svg(`<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`, c),
+    mapPin: (c) => svg(`<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>`, c),
+    clock: (c) => svg(`<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`, c),
+    share: (c) => svg(`<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>`, c),
+    send: (c) => svg(`<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>`, c),
+    home: (c) => svg(`<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`, c),
+    plus: (c) => svg(`<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>`, c),
+    bot: (c) => svg(`<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>`, c),
+    shield: (c) => svg(`<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>`, c),
+    users: (c) => svg(`<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`, c),
+    arrowRight: (c) => svg(`<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`, c),
+    cloudRain: (c) => svg(`<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>`, c),
+    store: (c) => svg(`<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>`, c),
+    basket: (c) => svg(`<path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.7-7.4"/>`, c),
+    idCard: (c) => svg(`<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>`, c),
+    briefcase: (c) => svg(`<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>`, c),
+    layers: (c) => svg(`<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>`, c),
+    checkCircle: (c) => svg(`<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>`, c),
+    message: (c) => svg(`<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>`, c),
+    external: (c) => svg(`<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>`, c),
+    copy: (c) => svg(`<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`, c)
+  };
+
+  function getCategoryIcon(kat) {
+    if (kat === "UMKM") return ICONS.store();
+    if (kat === "Harga Pangan") return ICONS.basket();
+    if (kat === "Layanan Publik") return ICONS.idCard();
+    if (kat === "Cuaca & Jalan") return ICONS.cloudRain();
+    if (kat === "Loker") return ICONS.briefcase();
+    return ICONS.layers();
+  }
+
+  // === SISTEM 3 MODE TEMA (Default Sistem, Terang, Malam) ===
+  function applyTheme(pref) {
+    const isDark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    document.getElementById('btnThemeSystem').classList.toggle('active', pref === 'system');
+    document.getElementById('btnThemeLight').classList.toggle('active', pref === 'light');
+    document.getElementById('btnThemeDark').classList.toggle('active', pref === 'dark');
+  }
+
+  function setTheme(pref) {
+    localStorage.setItem('niti_theme', pref);
+    applyTheme(pref);
+  }
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if ((localStorage.getItem('niti_theme') || 'system') === 'system') applyTheme('system');
+  });
+
+  // Inisialisasi ikon UI statis
+  function initUIIcons() {
+    document.getElementById('brandLogo').innerHTML = ICONS.compass("icon-lg");
+    document.getElementById('btnThemeSystem').innerHTML = `${ICONS.monitor()} <span class="t-label">Sistem</span>`;
+    document.getElementById('btnThemeLight').innerHTML = `${ICONS.sun()} <span class="t-label">Terang</span>`;
+    document.getElementById('btnThemeDark').innerHTML = `${ICONS.moon()} <span class="t-label">Malam</span>`;
+    document.getElementById('btnTopLapor').innerHTML = `${ICONS.plus()} Bagikan Info`;
+
+    document.getElementById('speechTag').innerHTML = `${ICONS.sparkles()} Si Niti • Asisten Kota`;
+    document.getElementById('askIconSlot').innerHTML = ICONS.bot("icon-lg");
+    document.getElementById('btnAskAI').innerHTML = `${ICONS.sparkles()} Tanya`;
+    document.getElementById('weatherIconSlot').innerHTML = ICONS.cloudRain("icon-lg");
+    document.getElementById('statsIconSlot').innerHTML = ICONS.layers("icon-lg");
+    document.getElementById('searchIconSlot').innerHTML = ICONS.search();
+    document.getElementById('pinIconSlot').innerHTML = ICONS.mapPin();
+    document.getElementById('feedHeading').innerHTML = `${ICONS.layers()} Informasi Terkini`;
+    document.getElementById('btnShareSummary').innerHTML = `${ICONS.share()} Bagikan Ringkasan`;
+
+    document.getElementById('dockHome').innerHTML = `${ICONS.home()} <span class="dock-label">Beranda</span>`;
+    document.getElementById('dockAI').innerHTML = `${ICONS.bot()} <span class="dock-label">Tanya AI</span>`;
+    document.getElementById('dockShare').innerHTML = `${ICONS.share()} <span class="dock-label">Bagikan</span>`;
+    document.getElementById('dockAdd').innerHTML = `${ICONS.plus()} <span class="dock-label">Kirim Info</span>`;
+
+    document.getElementById('shareModalTitle').innerHTML = `${ICONS.share("icon-lg")} Bagikan ke Layanan Pesan`;
+    document.getElementById('laporModalTitle').innerHTML = `${ICONS.message("icon-lg")} Bagikan Info Warga Tasik`;
+
+    const quickData = [
+      { ico: ICONS.cloudRain(), txt: "Cuaca hari ini", q: "Bagaimana cuaca hari ini di Tasikmalaya?" },
+      { ico: ICONS.store(), txt: "Peluang UMKM", q: "Ada pelatihan atau peluang UMKM apa saja?" },
+      { ico: ICONS.basket(), txt: "Pangan murah", q: "Info pangan murah atau harga sembako?" },
+      { ico: ICONS.idCard(), txt: "Lapor layanan", q: "Bagaimana cara lapor keluhan layanan publik?" }
+    ];
+    document.getElementById('quickPromptsBox').innerHTML = quickData.map(item =>
+      `<button class="quick-pill" onclick="isiDanTanya('${item.q}')">${item.ico} ${item.txt}</button>`
+    ).join("");
+
+    applyTheme(localStorage.getItem('niti_theme') || 'system');
+  }
+
   let dataInfo = [];
   let kategoriAktif = "Semua";
 
   const KATEGORI_LIST = [
     { key: "Semua", label: "Semua" },
-    { key: "UMKM", label: "🧵 UMKM" },
-    { key: "Harga Pangan", label: "🌶️ Pangan" },
-    { key: "Layanan Publik", label: "🪪 Layanan Publik" },
-    { key: "Cuaca & Jalan", label: "🌧️ Cuaca & Jalan" },
-    { key: "Loker", label: "💼 Loker & Jasa" }
+    { key: "UMKM", label: "UMKM" },
+    { key: "Harga Pangan", label: "Pangan" },
+    { key: "Layanan Publik", label: "Layanan Publik" },
+    { key: "Cuaca & Jalan", label: "Cuaca & Jalan" },
+    { key: "Loker", label: "Loker & Jasa" }
   ];
+
+  initUIIcons();
 
   fetch('niti_publik.json?v=' + Date.now())
     .then(r => { if (!r.ok) throw new Error('Belum ada data'); return r.json(); })
@@ -432,17 +798,52 @@
   }
 
   function renderAll() {
-    updateLiveStats();
+    updateBentoWidgets();
     renderCategoryChips();
     renderCards();
   }
 
-  function updateLiveStats() {
+  function updateBentoWidgets() {
     const total = dataInfo.length;
     const resmi = dataInfo.filter(x => x.sumberTipe === "resmi").length;
     const warga = dataInfo.filter(x => x.sumberTipe === "warga").length;
-    document.getElementById("liveStatsText").textContent =
-      total > 0 ? `${total} Info Aktif (${resmi} Resmi • ${warga} Warga)` : "Belum ada info aktif";
+
+    document.getElementById("statTotal").textContent = total;
+    document.getElementById("statResmi").textContent = resmi;
+    document.getElementById("statWarga").textContent = warga;
+
+    // Sapaan Si Niti sesuai jam lokal
+    const jam = new Date().getHours();
+    let sapa = "Wilujeng enjing!";
+    if (jam >= 11 && jam < 15) sapa = "Wilujeng siang!";
+    else if (jam >= 15 && jam < 18) sapa = "Wilujeng sonten!";
+    else if (jam >= 18 || jam < 4) sapa = "Wilujeng wengi!";
+
+    document.getElementById("speechText").textContent = total > 0
+      ? `${sapa} Ada ${total} info terkurasi di Tasikmalaya hari ini. Mau cek apa?`
+      : `${sapa} Aku NITI, siap bantu cek kabar terbaru Kota Tasikmalaya.`;
+
+    // Widget Cuaca otomatis dari kartu BMKG
+    const cuacaCard = dataInfo.find(x => x.kategori === "Cuaca & Jalan");
+    if (cuacaCard) {
+      document.getElementById("weatherWidgetTitle").textContent = cuacaCard.judul;
+      document.getElementById("weatherWidgetDesc").textContent = cuacaCard.ringkasan;
+    } else {
+      document.getElementById("weatherWidgetTitle").textContent = "Data Cuaca 10 Kecamatan";
+      document.getElementById("weatherWidgetDesc").textContent = "Klik untuk melihat info cuaca & jalan terkini.";
+    }
+  }
+
+  function filterKeCuaca() {
+    kategoriAktif = "Cuaca & Jalan";
+    renderCategoryChips();
+    renderCards();
+    document.getElementById("cardsContainer").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function fokusKeAI() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => document.getElementById("tanyaGlobalInput").focus(), 350);
   }
 
   function renderCategoryChips() {
@@ -450,11 +851,9 @@
     const byKec = dataInfo.filter(x => kec === "Semua" || x.kecamatan === kec || x.kecamatan === "Semua");
 
     document.getElementById("categoryChips").innerHTML = KATEGORI_LIST.map(cat => {
-      const count = cat.key === "Semua"
-        ? byKec.length
-        : byKec.filter(x => x.kategori === cat.key).length;
+      const count = cat.key === "Semua" ? byKec.length : byKec.filter(x => x.kategori === cat.key).length;
       const activeCls = kategoriAktif === cat.key ? "active" : "";
-      return `<button class="chip ${activeCls}" onclick="pilihKategori('${cat.key}')">${cat.label} (${count})</button>`;
+      return `<button class="chip ${activeCls}" onclick="pilihKategori('${cat.key}')">${getCategoryIcon(cat.key)} ${cat.label} (${count})</button>`;
     }).join("");
   }
 
@@ -480,82 +879,99 @@
 
     if (filtered.length === 0) {
       container.innerHTML = `
-        <div class="card" style="grid-column: 1 / -1; text-align:center; padding: 32px 16px;">
-          <p style="margin-bottom: 10px; color: var(--muted);">Belum ada informasi di filter ini.</p>
-          <button class="btn btn-outline" onclick="kategoriAktif='Semua'; document.getElementById('searchInput').value=''; document.getElementById('kecamatanSelect').value='Semua'; renderAll();">Reset Filter</button>
+        <div class="card" style="grid-column: 1 / -1; text-align:center; padding: 34px 16px;">
+          <p style="margin-bottom: 12px; color: var(--muted);">Belum ada informasi pada filter ini.</p>
+          <button class="btn btn-outline" style="margin:0 auto;" onclick="kategoriAktif='Semua'; document.getElementById('searchInput').value=''; document.getElementById('kecamatanSelect').value='Semua'; renderAll();">Reset Filter</button>
         </div>`;
       return;
     }
 
-    container.innerHTML = filtered.map(item => `
+    container.innerHTML = filtered.map(item => {
+      const isResmi = item.sumberTipe === 'resmi';
+      const badgeIco = isResmi ? ICONS.shield() : ICONS.users();
+      const badgeShort = escapeHTML((item.sumberLabel || "").replace(/^[^\w\s•]+\s*/, ""));
+      return `
       <article class="card" onclick="bukaDetail(${item.id})">
         <div>
           <div class="card-top">
-            <span class="badge ${item.sumberTipe === 'resmi' ? 'badge-resmi' : 'badge-warga'}">${escapeHTML(item.sumberLabel)}</span>
-            <span class="card-loc">📍 ${escapeHTML(item.kecamatan)}</span>
+            <span class="card-cat-badge">${getCategoryIcon(item.kategori)} ${escapeHTML(item.kategori)}</span>
+            <span class="source-pill ${isResmi ? 'pill-resmi' : 'pill-warga'}">${badgeIco} ${badgeShort}</span>
           </div>
-          <div class="card-cat">${escapeHTML(item.kategori)} • Berlaku s/d ${escapeHTML(item.batasWaktu)}</div>
           <h3>${escapeHTML(item.judul)}</h3>
           <p>${escapeHTML(item.ringkasan)}</p>
         </div>
-        <div class="card-footer">
-          <span class="card-target">👥 ${escapeHTML(item.cocokUntuk)}</span>
-          <div class="card-footer-actions">
-            <button class="btn-mini-share" onclick="bagikanKartu(event, ${item.id})">📤 Bagikan</button>
-            <span class="card-cta">Detail →</span>
+        <div>
+          <div class="card-meta-row">
+            <span class="card-meta-item">${ICONS.mapPin()} ${escapeHTML(item.kecamatan)}</span>
+            <span class="card-meta-item">${ICONS.clock()} s/d ${escapeHTML(item.batasWaktu)}</span>
+          </div>
+          <div class="card-footer">
+            <span class="card-target">${ICONS.users()} ${escapeHTML(item.cocokUntuk)}</span>
+            <div class="card-actions">
+              <button class="btn-icon-mini" onclick="bagikanKartu(event, ${item.id})">${ICONS.share()} Bagikan</button>
+              <span class="link-detail">Detail ${ICONS.arrowRight()}</span>
+            </div>
           </div>
         </div>
-      </article>
-    `).join("");
+      </article>`;
+    }).join("");
   }
 
   function bukaDetail(id) {
     const item = dataInfo.find(x => x.id === id);
     if (!item) return;
 
+    const isResmi = item.sumberTipe === 'resmi';
+    const badgeIco = isResmi ? ICONS.shield() : ICONS.users();
+    const badgeShort = escapeHTML((item.sumberLabel || "").replace(/^[^\w\s•]+\s*/, ""));
+
     const panduanHtml = (item.panduanAI || []).length
-      ? item.panduanAI.map(p => `<li>${escapeHTML(p)}</li>`).join("")
-      : `<li>Buka sumber resmi atau hubungi kontak terkait untuk info detail.</li>`;
+      ? item.panduanAI.map(p => `<li><span class="chk-ico">${ICONS.checkCircle()}</span><span>${escapeHTML(p)}</span></li>`).join("")
+      : `<li><span class="chk-ico">${ICONS.checkCircle()}</span><span>Buka sumber resmi atau hubungi kontak terkait untuk detail.</span></li>`;
 
     const catatanHtml = (item.catatanWarga || []).length
-      ? item.catatanWarga.map(c => `<p style="margin-bottom:6px;">💬 ${escapeHTML(c)}</p>`).join("")
+      ? item.catatanWarga.map(c => `<p style="margin-bottom:6px; color:var(--text-secondary);">• ${escapeHTML(c)}</p>`).join("")
       : `<p style="color:var(--muted);">Belum ada pembaruan dari warga sekitar.</p>`;
 
-    let tombolAksi = `<button class="btn btn-wa" onclick="bagikanKartu(event, ${item.id})">📤 Bagikan ke WA/Pesan</button>`;
+    let tombolAksi = `<button class="btn btn-wa" onclick="bagikanKartu(event, ${item.id})">${ICONS.share()} Bagikan ke Pesan</button>`;
     if (item.linkResmi) {
-      tombolAksi += `<a href="${escapeHTML(item.linkResmi)}" target="_blank" rel="noopener" class="btn btn-primary">Buka Sumber Resmi ↗️</a>`;
+      tombolAksi += `<a href="${escapeHTML(item.linkResmi)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.external()} Sumber Resmi</a>`;
     }
     if (item.waKontak) {
       const pesanWA = encodeURIComponent(`Halo, saya lihat info "${item.judul}" di NITI. Apakah masih tersedia?`);
-      tombolAksi += `<a href="https://wa.me/${escapeHTML(item.waKontak)}?text=${pesanWA}" target="_blank" rel="noopener" class="btn btn-outline">Chat Pemasang Info 💬</a>`;
+      tombolAksi += `<a href="https://wa.me/${escapeHTML(item.waKontak)}?text=${pesanWA}" target="_blank" rel="noopener" class="btn btn-outline">${ICONS.message()} Chat Kontak</a>`;
     }
-    tombolAksi += `<button class="btn btn-outline" onclick="bukaUpdateWarga(${item.id})">Update Kondisi 📸</button>`;
+    tombolAksi += `<button class="btn btn-outline" onclick="bukaUpdateWarga(${item.id})">${ICONS.plus()} Update Warga</button>`;
 
     document.getElementById("detailContent").innerHTML = `
-      <span class="badge ${item.sumberTipe === 'resmi' ? 'badge-resmi' : 'badge-warga'}">${escapeHTML(item.sumberLabel)}</span>
-      <h2 style="margin: 12px 0 6px; font-size: 1.2rem; line-height: 1.3;">${escapeHTML(item.judul)}</h2>
-      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px; font-weight:600;">
-        📂 ${escapeHTML(item.kategori)} &nbsp;•&nbsp; 📍 ${escapeHTML(item.kecamatan)} &nbsp;•&nbsp; ⏳ Berlaku s/d ${escapeHTML(item.batasWaktu)}
-      </p>
-      <p style="font-size:0.94rem; color: var(--text-secondary);">${escapeHTML(item.ringkasan)}</p>
+      <span class="source-pill ${isResmi ? 'pill-resmi' : 'pill-warga'}">${badgeIco} ${badgeShort}</span>
+      <h2 style="margin: 12px 0 8px; font-size: 1.2rem; line-height: 1.3;">${escapeHTML(item.judul)}</h2>
+      <div class="card-meta-row" style="margin-bottom:12px;">
+        <span class="card-meta-item">${getCategoryIcon(item.kategori)} ${escapeHTML(item.kategori)}</span>
+        <span class="card-meta-item">${ICONS.mapPin()} ${escapeHTML(item.kecamatan)}</span>
+        <span class="card-meta-item">${ICONS.clock()} s/d ${escapeHTML(item.batasWaktu)}</span>
+      </div>
+      <p style="font-size:0.93rem; color: var(--text-secondary);">${escapeHTML(item.ringkasan)}</p>
 
       <div class="section-box">
-        <h4>📋 Langkah Praktis & Syarat</h4>
+        <h4>${ICONS.checkCircle()} Langkah Praktis & Syarat</h4>
         <ul class="checklist">${panduanHtml}</ul>
       </div>
 
       <div class="section-box">
-        <h4>🗣️ Catatan & Pembaruan Warga</h4>
+        <h4>${ICONS.message()} Catatan & Pembaruan Warga</h4>
         ${catatanHtml}
       </div>
 
       <div class="action-buttons">${tombolAksi}</div>
 
       <div style="margin-top:18px; border-top:1px solid var(--border); padding-top:14px;">
-        <label style="font-size:0.84rem; font-weight:700; display:block; margin-bottom:8px;">🤖 Masih ada yang ingin ditanyakan seputar info ini?</label>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="pertanyaanModalAI" placeholder="Ketik pertanyaan..." style="flex:1; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size:0.9rem;" onkeydown="if(event.key==='Enter') tanyaNitiAI('pertanyaanModalAI', 'jawabanModalAI', ${item.id})" />
-          <button class="btn btn-primary" onclick="tanyaNitiAI('pertanyaanModalAI', 'jawabanModalAI', ${item.id})">Tanya</button>
+        <label style="font-size:0.83rem; font-weight:700; display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+          ${ICONS.bot()} Tanya NITI AI seputar info ini:
+        </label>
+        <div class="ask-capsule">
+          <input type="text" id="pertanyaanModalAI" placeholder="Ketik pertanyaan Anda..." onkeydown="if(event.key==='Enter') tanyaNitiAI('pertanyaanModalAI', 'jawabanModalAI', ${item.id})" />
+          <button class="ask-btn" onclick="tanyaNitiAI('pertanyaanModalAI', 'jawabanModalAI', ${item.id})">Tanya</button>
         </div>
         <div class="ai-reply" id="jawabanModalAI"></div>
       </div>
@@ -563,28 +979,25 @@
     document.getElementById("detailModal").classList.add("open");
   }
 
-  // === SISTEM BAGIKAN ORGANIK KE LAYANAN PESAN (GRATIS 100%) ===
   async function jalankanShare(judul, teksLengkap, urlTujuan) {
-    // 1. Jika di HP mendukung menu Share bawaan, coba buka langsung (bisa pilih WA, Telegram, dll.)
     if (navigator.share) {
       try {
         await navigator.share({ title: judul, text: teksLengkap, url: urlTujuan });
         return;
       } catch (err) {
-        if (err.name === "AbortError") return; // User batal menutup menu share
+        if (err.name === "AbortError") return;
       }
     }
 
-    // 2. Fallback rapi (Desktop atau jika Share API tidak dipakai): Modal pilih layanan pesan
-    const pesanUtuh = `${teksLengkap}\n\n🔗 Detail lengkap: ${urlTujuan}`;
+    const pesanUtuh = `${teksLengkap}\n\nCek selengkapnya di NITI: ${urlTujuan}`;
     const waUrl = `https://wa.me/?text=${encodeURIComponent(pesanUtuh)}`;
     const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(urlTujuan)}&text=${encodeURIComponent(teksLengkap)}`;
 
     document.getElementById("sharePreviewBox").textContent = pesanUtuh;
     document.getElementById("shareLinksBox").innerHTML = `
-      <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa">💬 Kirim via WhatsApp</a>
-      <a href="${tgUrl}" target="_blank" rel="noopener" class="btn btn-tg">✈️ Kirim via Telegram</a>
-      <button class="btn btn-outline" onclick="salinTeksShare()">📋 Salin Teks</button>
+      <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa">${ICONS.send()} Kirim ke WhatsApp</a>
+      <a href="${tgUrl}" target="_blank" rel="noopener" class="btn btn-tg">${ICONS.send()} Kirim ke Telegram</a>
+      <button class="btn btn-outline" onclick="salinTeksShare()">${ICONS.copy()} Salin Teks</button>
     `;
     window._lastShareText = pesanUtuh;
     document.getElementById("shareModal").classList.add("open");
@@ -592,7 +1005,7 @@
 
   function salinTeksShare() {
     navigator.clipboard.writeText(window._lastShareText || "").then(() => {
-      alert("✅ Teks siap bagikan sudah disalin! Tinggal tempel di grup WA/Telegram Anda.");
+      alert("Teks berhasil disalin! Tinggal tempel ke grup WA atau Telegram Anda.");
     });
   }
 
@@ -600,10 +1013,9 @@
     if (e) e.stopPropagation();
     const item = dataInfo.find(x => x.id === id);
     if (!item) return;
-
     const baseUrl = window.location.origin + window.location.pathname;
     const urlKartu = `${baseUrl}#info-${item.id}`;
-    const teks = `🧭 *Info NITI Tasikmalaya*\n📌 *${item.judul}*\n📍 Area: ${item.kecamatan} | ⏳ Berlaku s/d ${item.batasWaktu}\n\n${item.ringkasan}`;
+    const teks = `Info NITI Tasikmalaya\n*${item.judul}*\nArea: ${item.kecamatan} | Berlaku s/d ${item.batasWaktu}\n\n${item.ringkasan}`;
     jalankanShare(item.judul, teks, urlKartu);
   }
 
@@ -616,8 +1028,7 @@
     const sorotan = dataInfo.slice(0, 4).map((it, idx) =>
       `${idx + 1}. *[${it.kecamatan}] ${it.judul}*\n   ${it.ringkasan}`
     ).join("\n\n");
-
-    const teks = `🧭 *Rangkuman Info Kota Tasikmalaya (NITI)*\n\n${sorotan}\n\nTanya AI atau bagikan info warga lainnya di sini:`;
+    const teks = `*Rangkuman Info Kota Tasikmalaya (NITI)*\n\n${sorotan}`;
     jalankanShare("Rangkuman Info NITI Tasikmalaya", teks, baseUrl);
   }
 
@@ -643,7 +1054,7 @@
     if (!q) return;
 
     box.style.display = "block";
-    box.textContent = "⏳ NITI sedang menelaah informasi Kota Tasikmalaya...";
+    box.textContent = "Si Niti sedang menelaah data Kota Tasikmalaya...";
 
     let konteks = [];
     if (fokusId) {
@@ -669,18 +1080,18 @@
           })
         });
         const data = await res.json();
-        box.textContent = "🤖 NITI: " + (data.jawaban_warga || "Maaf, terjadi gangguan sementara.");
+        box.textContent = "NITI: " + (data.jawaban_warga || "Maaf, terjadi gangguan sementara.");
         return;
       } catch (e) {
-        console.log("Fallback ke pencocokan lokal:", e);
+        console.log("Fallback lokal:", e);
       }
     }
 
     if (konteks.length > 0) {
-      box.textContent = "🤖 NITI (Pencarian Cepat): Ditemukan info terkait:\n" +
+      box.textContent = "NITI (Pencarian Cepat): Ditemukan info terkait:\n" +
         konteks.map(k => `• [${k.kecamatan}] ${k.judul} — ${k.ringkasan}`).join("\n");
     } else {
-      box.textContent = `🤖 NITI: Informasi mengenai "${q}" belum tersedia saat ini.`;
+      box.textContent = `NITI: Informasi mengenai "${q}" belum tersedia saat ini.`;
     }
   }
 
@@ -704,9 +1115,9 @@
       btn.textContent = "Mengirim ke NITI...";
       try {
         await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-        alert("✅ Terima kasih! Info Anda sudah masuk antrean kurasi NITI dan akan diproses otomatis oleh AI.");
+        alert("Terima kasih! Info Anda sudah masuk antrean kurasi NITI dan akan diproses otomatis oleh AI.");
       } catch (err) {
-        alert("Gagal mengirim, coba periksa koneksi internet Anda.");
+        alert("Gagal mengirim, periksa koneksi internet Anda.");
       }
       btn.disabled = false;
       btn.textContent = "Kirim ke Kurasi NITI";
