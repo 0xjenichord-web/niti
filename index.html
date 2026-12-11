@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NITI — Asisten Informasi Cerdas Kota Tasikmalaya</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230d9488'/%3E%3Cpath d='M11.5 29V12L28.5 29V19.5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M28.5 6.5L29.9 10.1L33.5 11.5L29.9 12.9L28.5 16.5L27.1 12.9L23.5 11.5L27.1 10.1Z' fill='%23fbbf24'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -109,9 +110,8 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
       width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, #0d9488, #14b8a6);
-      color: white; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.28);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28); flex-shrink: 0;
     }
     .brand-text h1 { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
     .brand-text p { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
@@ -448,8 +448,7 @@
     <div class="brand">
       <div class="brand-badge" id="brandLogo"></div>
       <div class="brand-text">
-        <h1>NITI</h1>
-        <p>Kota Tasikmalaya</p>
+        <h1 style="font-size: 1.25rem; letter-spacing: -0.03em;">NITI</h1>
       </div>
     </div>
 
@@ -723,7 +722,7 @@
 
   // Inisialisasi ikon UI statis
   function initUIIcons() {
-    document.getElementById('brandLogo').innerHTML = ICONS.compass("icon-lg");
+    document.getElementById('brandLogo').innerHTML = `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nitiLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f766e"/><stop offset="55%" stop-color="#0d9488"/><stop offset="100%" stop-color="#0284c7"/></linearGradient><linearGradient id="nitiSparkGrad" x1="23" y1="6" x2="34" y2="17" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#nitiLogoGrad)"/><rect x="0.75" y="0.75" width="38.5" height="38.5" rx="11.25" stroke="white" stroke-opacity="0.2" stroke-width="1.5"/><path d="M11.5 29V12L28.5 29V19.5" stroke="white" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 6.5L29.9 10.1L33.5 11.5L29.9 12.9L28.5 16.5L27.1 12.9L23.5 11.5L27.1 10.1L28.5 6.5Z" fill="url(#nitiSparkGrad)"/></svg>`;
     document.getElementById('btnThemeSystem').innerHTML = `${ICONS.monitor()} <span class="t-label">Sistem</span>`;
     document.getElementById('btnThemeLight').innerHTML = `${ICONS.sun()} <span class="t-label">Terang</span>`;
     document.getElementById('btnThemeDark').innerHTML = `${ICONS.moon()} <span class="t-label">Malam</span>`;
