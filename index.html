@@ -616,6 +616,7 @@
         <div class="form-field">
           <label>Kategori</label>
           <select id="inputKategori" required>
+            <option value="Usaha & Kontak">Daftarkan Usaha / Kontak Pesan</option>
             <option value="Loker">Loker & Jasa</option>
             <option value="UMKM">UMKM / Bahan</option>
             <option value="Cuaca & Jalan">Jalan & Cuaca</option>
@@ -642,11 +643,11 @@
       </div>
       <div class="form-field">
         <label>Judul Singkat</label>
-        <input type="text" id="inputJudul" placeholder="Contoh: Butuh 2 penjahit bordir harian di Talagasari" required />
+        <input type="text" id="inputJudul" placeholder="Contoh: Bakso Mas Budi / Butuh 2 penjahit bordir" required />
       </div>
       <div class="form-field">
         <label>Detail Informasi & Lokasi</label>
-        <textarea id="inputIsi" rows="3" placeholder="Jelaskan syarat, lokasi patokan, atau jam kejadian..." required></textarea>
+        <textarea id="inputIsi" rows="3" placeholder="Menu & kisaran harga (misal: Bakso urat 15rb), alamat patokan, jam buka..." required></textarea>
       </div>
       <div class="form-field">
         <label>Nomor WhatsApp (Opsional)</label>
@@ -1046,6 +1047,31 @@
     document.getElementById("inputJudul").value = "Update: " + item.judul;
   }
 
+  let chatHistory = [];
+  let cachedGPS = null;
+
+  function ambilGPSJikaPerlu(pertanyaan) {
+    return new Promise((resolve) => {
+      const butuhLokasi = /(sekitar|terdekat|dekat|sini|lokasi saya)/i.test(pertanyaan);
+      if (!butuhLokasi || !navigator.geolocation) return resolve(cachedGPS);
+      if (cachedGPS) return resolve(cachedGPS);
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          cachedGPS = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+          resolve(cachedGPS);
+        },
+        () => resolve(null),
+        { timeout: 4000, maximumAge: 300000 }
+      );
+    });
+  }
+
+  function resetObrolanAI(replyId) {
+    chatHistory = [];
+    const box = document.getElementById(replyId);
+    if (box) box.style.display = "none";
+  }
+
   async function tanyaNitiAI(inputId, replyId, fokusId = null) {
     const q = document.getElementById(inputId).value.trim();
     const box = document.getElementById(replyId);
@@ -1053,14 +1079,17 @@
     if (!q) return;
 
     box.style.display = "block";
-    box.textContent = "Si Niti sedang menelaah data Kota Tasikmalaya...";
+    box.textContent = "Si Niti sedang mengecek info, peta sekitar & direktori usaha...";
+
+    const gps = await ambilGPSJikaPerlu(q);
 
     let konteks = [];
     if (fokusId) {
       const f = dataInfo.find(x => x.id === fokusId);
       if (f) konteks.push(f);
     }
-    const kata = q.toLowerCase().split(/\s+/).filter(k => k.length > 2);
+    const gabunganCari = (q + " " + chatHistory.map(h => h.text).join(" ")).toLowerCase();
+    const kata = gabunganCari.split(/\s+/).filter(k => k.length > 2);
     const cocok = dataInfo.filter(x => {
       const gab = (x.judul + " " + x.ringkasan + " " + x.kecamatan + " " + x.kategori).toLowerCase();
       return kata.some(k => gab.includes(k));
@@ -1075,11 +1104,52 @@
             action: "tanya_ai",
             pertanyaan: q,
             kecamatan: kec,
+            lat: gps ? gps.lat : null,
+            lon: gps ? gps.lon : null,
+            history: chatHistory.slice(-4),
             konteks: konteks.map(k => ({ judul: k.judul, kec: k.kecamatan, ringkasan: k.ringkasan, panduan: k.panduanAI }))
           })
         });
         const data = await res.json();
-        box.textContent = "NITI: " + (data.jawaban_warga || "Maaf, terjadi gangguan sementara.");
+        const jawaban = data.jawaban_warga || "Maaf, terjadi gangguan sementara.";
+
+        chatHistory.push({ role: "user", text: q });
+        chatHistory.push({ role: "assistant", text: jawaban });
+        if (chatHistory.length > 6) chatHistory = chatHistory.slice(-6);
+
+        let htmlReply = `<div><strong>NITI:</strong> ${escapeHTML(jawaban)}</div>`;
+        let aksiHtml = "";
+
+        // Render tombol WA / Telepon jika kontak pedagang ditemukan
+        if (Array.isArray(data.kontak_ditemukan)) {
+          data.kontak_ditemukan.forEach(k => {
+            if (k.wa) {
+              const pesan = encodeURIComponent(`Halo ${k.nama}, saya lihat info usaha Anda di NITI. Saya mau bertanya/memesan.`);
+              aksiHtml += `<a href="https://wa.me/${escapeHTML(k.wa)}?text=${pesan}" target="_blank" rel="noopener" class="btn btn-wa">${ICONS.message()} Pesan WA: ${escapeHTML(k.nama)}</a>`;
+            } else if (k.telp) {
+              aksiHtml += `<a href="tel:${escapeHTML(k.telp)}" class="btn btn-outline">${ICONS.message()} Telp: ${escapeHTML(k.nama)}</a>`;
+            }
+          });
+        }
+
+        // Render tombol Google Maps jika pertanyaan terkait tempat sekitar
+        if (data.maps_query) {
+          const mapsUrl = gps
+            ? `https://www.google.com/maps/search/${encodeURIComponent(data.maps_query)}/@${gps.lat},${gps.lon},15z`
+            : `https://www.google.com/maps/search/${encodeURIComponent(data.maps_query + " Kota Tasikmalaya")}`;
+          aksiHtml += `<a href="${mapsUrl}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.mapPin()} Cek Lokasi & Kontak di Maps</a>`;
+        }
+
+        // Tombol ajak daftar usaha jika is_demand_gap atau tidak ada kontak
+        if (data.is_demand_gap || (!data.kontak_ditemukan || data.kontak_ditemukan.length === 0) && data.maps_query) {
+          aksiHtml += `<button class="btn btn-outline" onclick="bukaDaftarUsahaCepat()">${ICONS.plus()} Daftarkan Usaha</button>`;
+        }
+
+        aksiHtml += `<button class="btn btn-outline" onclick="resetObrolanAI('${replyId}')">Reset Obrolan</button>`;
+        htmlReply += `<div class="action-buttons" style="margin-top:10px;">${aksiHtml}</div>`;
+
+        box.innerHTML = htmlReply;
+        document.getElementById(inputId).value = "";
         return;
       } catch (e) {
         console.log("Fallback lokal:", e);
@@ -1092,6 +1162,11 @@
     } else {
       box.textContent = `NITI: Informasi mengenai "${q}" belum tersedia saat ini.`;
     }
+  }
+
+  function bukaDaftarUsahaCepat() {
+    bukaModalLapor();
+    document.getElementById("inputKategori").value = "Usaha & Kontak";
   }
 
   function bukaModalLapor() { document.getElementById("laporModal").classList.add("open"); }
@@ -1113,8 +1188,9 @@
       btn.disabled = true;
       btn.textContent = "Mengirim ke NITI...";
       try {
-        await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-        alert("Terima kasih! Info Anda sudah masuk antrean kurasi NITI dan akan diproses otomatis oleh AI.");
+        const r = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        const resJson = await r.json();
+        alert(resJson.pesan || "Terima kasih! Info Anda telah diterima NITI.");
       } catch (err) {
         alert("Gagal mengirim, periksa koneksi internet Anda.");
       }
