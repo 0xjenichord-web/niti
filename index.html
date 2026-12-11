@@ -759,6 +759,12 @@
   }
 
   let dataInfo = [];
+  let dataDirektori = [];
+
+  fetch('niti_direktori.json?v=' + Date.now())
+    .then(r => r.ok ? r.json() : [])
+    .then(d => { if (Array.isArray(d)) dataDirektori = d; })
+    .catch(() => {});
   let kategoriAktif = "Semua";
 
   const KATEGORI_LIST = [
@@ -1070,6 +1076,43 @@
     if (box) box.style.display = "none";
   }
 
+  function jarakKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function cariDirektoriPeta(query, kec, gps) {
+    if (!dataDirektori.length) return [];
+    let q = query.toLowerCase();
+    // Samakan ejaan bakso & baso khas Tasik
+    if (q.includes("bakso")) q += " baso";
+    if (q.includes("baso")) q += " bakso";
+    const kata = q.split(/\s+/).filter(k => k.length > 2 && !["infokan","murah","sekitar","saya","yang","ada","kontak","bisa","dihubungi","mau","memesan","dekat","terdekat","dimana","mana","cari"].includes(k));
+    if (!kata.length) return [];
+
+    const refLat = gps ? gps.lat : -7.3332;
+    const refLon = gps ? gps.lon : 108.2174;
+
+    const cocok = dataDirektori.filter(item => {
+      const teks = (item.n + " " + item.k + " " + item.a).toLowerCase();
+      const matchKata = kata.some(k => teks.includes(k));
+      const matchKec = (!kec || kec === "Semua") ? true : teks.includes(kec.toLowerCase()) || true;
+      return matchKata && matchKec;
+    }).map(item => ({
+      nama: item.n,
+      jenis: item.k,
+      alamat: item.a,
+      telp: item.t,
+      jarak_km: Number(jarakKm(refLat, refLon, item.la, item.lo).toFixed(1))
+    }));
+
+    cocok.sort((a, b) => a.jarak_km - b.jarak_km);
+    return cocok.slice(0, 6);
+  }
+
   async function tanyaNitiAI(inputId, replyId, fokusId = null) {
     const q = document.getElementById(inputId).value.trim();
     const box = document.getElementById(replyId);
@@ -1105,6 +1148,7 @@
             lat: gps ? gps.lat : null,
             lon: gps ? gps.lon : null,
             history: chatHistory.slice(-4),
+            direktori_peta: cariDirektoriPeta(gabunganCari, kec, gps),
             konteks: konteks.map(k => ({ judul: k.judul, kec: k.kecamatan, ringkasan: k.ringkasan, panduan: k.panduanAI }))
           })
         });
