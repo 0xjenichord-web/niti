@@ -14,7 +14,6 @@
       --surface-soft: #f1f5f9;
       --primary: #0d9488;
       --primary-dark: #0f766e;
-      --primary-light: #ccfbf1;
       --accent: #f59e0b;
       --text: #0f172a;
       --text-secondary: #475569;
@@ -45,22 +44,14 @@
 
     .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 
-    /* Navbar Modern */
+    /* Navbar */
     header {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      position: sticky; top: 0; z-index: 20;
     }
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      gap: 12px;
-    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
       width: 38px; height: 38px; border-radius: 11px;
@@ -78,16 +69,11 @@
     }
     .btn-lapor:hover { background: var(--primary-dark); transform: translateY(-1px); }
 
-    /* Hero Ask AI Section */
+    /* Hero Ask AI */
     .hero-panel {
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
-      border-radius: 20px;
-      padding: 22px 20px;
-      margin: 18px 0 16px;
-      color: white;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
+      border-radius: 20px; padding: 22px 20px; margin: 18px 0 16px;
+      color: white; box-shadow: var(--shadow-md);
     }
     .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .hero-title h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
@@ -101,32 +87,21 @@
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
     .ask-box {
-      background: white;
-      border-radius: 14px;
-      padding: 6px;
-      display: flex;
-      gap: 6px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      background: white; border-radius: 14px; padding: 6px;
+      display: flex; gap: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
     }
-    .ask-box input {
-      border: none; outline: none; flex: 1; padding: 10px 12px;
-      font-size: 0.92rem; color: var(--text); background: transparent;
-    }
+    .ask-box input { border: none; outline: none; flex: 1; padding: 10px 12px; font-size: 0.92rem; color: var(--text); background: transparent; }
     .ask-box button {
       background: #0f172a; color: white; border: none; padding: 10px 18px;
-      border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
-      transition: background 0.2s; white-space: nowrap;
+      border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
     }
     .ask-box button:hover { background: #1e293b; }
 
-    .quick-prompts {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px;
-    }
+    .quick-prompts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .quick-label { font-size: 0.74rem; opacity: 0.85; font-weight: 600; }
     .quick-btn {
       background: rgba(255,255,255,0.16); color: white; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 99px; padding: 4px 11px; font-size: 0.75rem; font-weight: 600;
-      cursor: pointer; transition: background 0.15s;
+      border-radius: 99px; padding: 4px 11px; font-size: 0.75rem; font-weight: 600; cursor: pointer;
     }
     .quick-btn:hover { background: rgba(255,255,255,0.28); }
 
@@ -137,20 +112,17 @@
     }
 
     /* Filter Toolbar */
-    .toolbar {
-      display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;
-    }
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .search-filter-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .search-wrap { flex: 1; min-width: 210px; position: relative; }
+    .search-wrap { flex: 1; min-width: 210px; }
     .search-wrap input {
       width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 11px;
-      font-size: 0.9rem; background: white; outline: none; transition: border 0.2s;
+      font-size: 0.9rem; background: white; outline: none;
     }
     .search-wrap input:focus, .kec-select:focus { border-color: var(--primary); }
     .kec-select {
       padding: 10px 14px; border: 1px solid var(--border); border-radius: 11px;
-      font-size: 0.88rem; background: white; font-weight: 600; color: var(--text);
-      min-width: 175px; cursor: pointer; outline: none;
+      font-size: 0.88rem; background: white; font-weight: 600; color: var(--text); min-width: 175px; cursor: pointer; outline: none;
     }
 
     .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
@@ -158,44 +130,37 @@
     .chip {
       padding: 7px 14px; border-radius: 99px; border: 1px solid var(--border);
       background: white; font-size: 0.82rem; cursor: pointer; white-space: nowrap;
-      color: var(--text-secondary); font-weight: 600; transition: all 0.15s;
+      color: var(--text-secondary); font-weight: 600;
     }
     .chip:hover { border-color: var(--primary); color: var(--primary-dark); }
     .chip.active { background: #0f172a; color: white; border-color: #0f172a; }
 
-    /* WA Community Strip */
-    .wa-strip {
-      background: white; border: 1px solid #bbf7d0; border-radius: 14px;
+    /* Strip Bagikan Organik */
+    .share-strip {
+      background: white; border: 1px solid #cbd5e1; border-radius: 14px;
       padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between;
       align-items: center; gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-sm);
     }
-    .wa-info { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
-    .wa-icon {
-      width: 34px; height: 34px; border-radius: 10px; background: #dcfce7;
-      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+    .share-info { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; }
+    .share-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: #fef3c7;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
     }
-    .wa-btn {
-      background: #16a34a; color: white; text-decoration: none; padding: 8px 14px;
-      border-radius: 9px; font-weight: 700; font-size: 0.8rem; white-space: nowrap;
-      transition: background 0.15s;
+    .share-actions-top { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-share-top {
+      background: #0f172a; color: white; border: none; padding: 8px 14px;
+      border-radius: 9px; font-weight: 700; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
     }
-    .wa-btn:hover { background: #15803d; }
+    .btn-share-top:hover { background: #1e293b; }
 
-    /* Modern Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 700px) {
-      .cards-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    /* Cards Grid */
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 700px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
 
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px; cursor: pointer; transition: all 0.2s ease;
-      display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm);
     }
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -203,7 +168,6 @@
     .badge-resmi { background: var(--resmi-bg); color: var(--resmi-text); }
     .badge-warga { background: var(--warga-bg); color: var(--warga-text); }
     .card-loc { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-
     .card-cat { font-size: 0.74rem; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
     .card h3 { font-size: 1.03rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 8px; }
     .card p { font-size: 0.87rem; color: var(--text-secondary); margin-bottom: 14px; }
@@ -213,12 +177,18 @@
       font-size: 0.77rem; border-top: 1px solid var(--surface-soft); padding-top: 10px;
     }
     .card-target { color: var(--muted); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-footer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-mini-share {
+      background: var(--surface-soft); color: var(--text); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-mini-share:hover { background: var(--border); }
     .card-cta { color: var(--primary-dark); font-weight: 700; white-space: nowrap; }
 
-    /* Modal / Bottom Sheet */
+    /* Modal */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px); z-index: 50; align-items: flex-end; justify-content: center; padding: 0;
+      backdrop-filter: blur(4px); z-index: 50; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
@@ -230,16 +200,12 @@
     @media (min-width: 640px) { .modal { border-radius: 20px; padding: 26px; } }
     .modal-close {
       position: absolute; top: 16px; right: 16px; background: var(--surface-soft); border: none;
-      width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
-      color: var(--text-secondary); display: flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; color: var(--text-secondary);
     }
     .modal-close:hover { background: var(--border); }
 
-    .section-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; margin: 14px 0; font-size: 0.88rem;
-    }
-    .section-box h4 { font-size: 0.84rem; font-weight: 700; margin-bottom: 8px; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .section-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 14px 0; font-size: 0.88rem; }
+    .section-box h4 { font-size: 0.84rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
     .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; }
     .checklist li { display: flex; align-items: flex-start; gap: 8px; color: var(--text-secondary); }
     .checklist li::before { content: "✓"; color: var(--primary); font-weight: 800; flex-shrink: 0; }
@@ -252,6 +218,7 @@
     .btn-primary { background: var(--primary); color: white; }
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-wa { background: #16a34a; color: white; }
+    .btn-tg { background: #0284c7; color: white; }
     .btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
 
     .form-field { display: flex; flex-direction: column; gap: 5px; }
@@ -259,7 +226,12 @@
     .form-field input, .form-field select, .form-field textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.9rem; outline: none;
     }
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--primary); }
+
+    .share-preview {
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; font-size: 0.83rem; white-space: pre-line; color: var(--text-secondary);
+      margin: 12px 0; max-height: 220px; overflow-y: auto;
+    }
   </style>
 </head>
 <body>
@@ -330,16 +302,18 @@
     <div class="chips" id="categoryChips"></div>
   </section>
 
-  <!-- Strip Komunitas WA -->
-  <div class="wa-strip">
-    <div class="wa-info">
-      <div class="wa-icon">💬</div>
+  <!-- Strip Bagikan Organik ke Layanan Pesan -->
+  <div class="share-strip">
+    <div class="share-info">
+      <div class="share-icon">📤</div>
       <div>
-        <strong>Malas buka website tiap pagi?</strong>
-        <div style="color: var(--muted); font-size: 0.8rem;">Terima intisari info paling penting langsung lewat Saluran WhatsApp NITI.</div>
+        <strong>Bagikan info penting ini ke grup warga atau keluarga!</strong>
+        <div style="color: var(--muted); font-size: 0.8rem;">Otomatis dirangkum rapi untuk diteruskan ke WhatsApp, Telegram, atau aplikasi pesan lainnya.</div>
       </div>
     </div>
-    <a href="#" class="wa-btn" onclick="alert('Tautkan ke link Saluran WhatsApp NITI Anda!')">Gabung Saluran WA</a>
+    <div class="share-actions-top">
+      <button class="btn-share-top" onclick="bagikanRingkasanHarian()">📤 Bagikan Ringkasan Hari Ini</button>
+    </div>
   </div>
 
   <!-- Grid Kartu Info -->
@@ -351,6 +325,17 @@
   <div class="modal">
     <button class="modal-close" onclick="tutupModal('detailModal')">&times;</button>
     <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- Modal Bagikan ke Layanan Pesan -->
+<div class="modal-backdrop" id="shareModal" onclick="if(event.target===this) tutupModal('shareModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="tutupModal('shareModal')">&times;</button>
+    <h3 style="font-size: 1.15rem; margin-bottom: 4px;">📤 Bagikan ke Layanan Pesan</h3>
+    <p style="font-size: 0.83rem; color: var(--muted);">Pilih tujuan untuk meneruskan ringkasan informasi ini (gratis 100%):</p>
+    <div class="share-preview" id="sharePreviewBox"></div>
+    <div class="action-buttons" id="shareLinksBox"></div>
   </div>
 </div>
 
@@ -428,8 +413,17 @@
     .then(dataDariAI => {
       if (Array.isArray(dataDariAI)) dataInfo = dataDariAI;
       renderAll();
+      cekDeepLink();
     })
     .catch(() => renderAll());
+
+  function cekDeepLink() {
+    const hash = window.location.hash;
+    if (hash && hash.startsWith("#info-")) {
+      const targetId = Number(hash.replace("#info-", ""));
+      if (targetId) bukaDetail(targetId);
+    }
+  }
 
   function escapeHTML(str) {
     const div = document.createElement("div");
@@ -506,7 +500,10 @@
         </div>
         <div class="card-footer">
           <span class="card-target">👥 ${escapeHTML(item.cocokUntuk)}</span>
-          <span class="card-cta">Baca Panduan →</span>
+          <div class="card-footer-actions">
+            <button class="btn-mini-share" onclick="bagikanKartu(event, ${item.id})">📤 Bagikan</button>
+            <span class="card-cta">Detail →</span>
+          </div>
         </div>
       </article>
     `).join("");
@@ -524,15 +521,15 @@
       ? item.catatanWarga.map(c => `<p style="margin-bottom:6px;">💬 ${escapeHTML(c)}</p>`).join("")
       : `<p style="color:var(--muted);">Belum ada pembaruan dari warga sekitar.</p>`;
 
-    let tombolAksi = "";
+    let tombolAksi = `<button class="btn btn-wa" onclick="bagikanKartu(event, ${item.id})">📤 Bagikan ke WA/Pesan</button>`;
     if (item.linkResmi) {
       tombolAksi += `<a href="${escapeHTML(item.linkResmi)}" target="_blank" rel="noopener" class="btn btn-primary">Buka Sumber Resmi ↗️</a>`;
     }
     if (item.waKontak) {
       const pesanWA = encodeURIComponent(`Halo, saya lihat info "${item.judul}" di NITI. Apakah masih tersedia?`);
-      tombolAksi += `<a href="https://wa.me/${escapeHTML(item.waKontak)}?text=${pesanWA}" target="_blank" rel="noopener" class="btn btn-wa">Hubungi via WhatsApp 💬</a>`;
+      tombolAksi += `<a href="https://wa.me/${escapeHTML(item.waKontak)}?text=${pesanWA}" target="_blank" rel="noopener" class="btn btn-outline">Chat Pemasang Info 💬</a>`;
     }
-    tombolAksi += `<button class="btn btn-outline" onclick="bukaUpdateWarga(${item.id})">Update Kondisi Warga 📸</button>`;
+    tombolAksi += `<button class="btn btn-outline" onclick="bukaUpdateWarga(${item.id})">Update Kondisi 📸</button>`;
 
     document.getElementById("detailContent").innerHTML = `
       <span class="badge ${item.sumberTipe === 'resmi' ? 'badge-resmi' : 'badge-warga'}">${escapeHTML(item.sumberLabel)}</span>
@@ -564,6 +561,64 @@
       </div>
     `;
     document.getElementById("detailModal").classList.add("open");
+  }
+
+  // === SISTEM BAGIKAN ORGANIK KE LAYANAN PESAN (GRATIS 100%) ===
+  async function jalankanShare(judul, teksLengkap, urlTujuan) {
+    // 1. Jika di HP mendukung menu Share bawaan, coba buka langsung (bisa pilih WA, Telegram, dll.)
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: judul, text: teksLengkap, url: urlTujuan });
+        return;
+      } catch (err) {
+        if (err.name === "AbortError") return; // User batal menutup menu share
+      }
+    }
+
+    // 2. Fallback rapi (Desktop atau jika Share API tidak dipakai): Modal pilih layanan pesan
+    const pesanUtuh = `${teksLengkap}\n\n🔗 Detail lengkap: ${urlTujuan}`;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(pesanUtuh)}`;
+    const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(urlTujuan)}&text=${encodeURIComponent(teksLengkap)}`;
+
+    document.getElementById("sharePreviewBox").textContent = pesanUtuh;
+    document.getElementById("shareLinksBox").innerHTML = `
+      <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa">💬 Kirim via WhatsApp</a>
+      <a href="${tgUrl}" target="_blank" rel="noopener" class="btn btn-tg">✈️ Kirim via Telegram</a>
+      <button class="btn btn-outline" onclick="salinTeksShare()">📋 Salin Teks</button>
+    `;
+    window._lastShareText = pesanUtuh;
+    document.getElementById("shareModal").classList.add("open");
+  }
+
+  function salinTeksShare() {
+    navigator.clipboard.writeText(window._lastShareText || "").then(() => {
+      alert("✅ Teks siap bagikan sudah disalin! Tinggal tempel di grup WA/Telegram Anda.");
+    });
+  }
+
+  function bagikanKartu(e, id) {
+    if (e) e.stopPropagation();
+    const item = dataInfo.find(x => x.id === id);
+    if (!item) return;
+
+    const baseUrl = window.location.origin + window.location.pathname;
+    const urlKartu = `${baseUrl}#info-${item.id}`;
+    const teks = `🧭 *Info NITI Tasikmalaya*\n📌 *${item.judul}*\n📍 Area: ${item.kecamatan} | ⏳ Berlaku s/d ${item.batasWaktu}\n\n${item.ringkasan}`;
+    jalankanShare(item.judul, teks, urlKartu);
+  }
+
+  function bagikanRingkasanHarian() {
+    if (dataInfo.length === 0) {
+      alert("Belum ada info aktif untuk dibagikan.");
+      return;
+    }
+    const baseUrl = window.location.origin + window.location.pathname;
+    const sorotan = dataInfo.slice(0, 4).map((it, idx) =>
+      `${idx + 1}. *[${it.kecamatan}] ${it.judul}*\n   ${it.ringkasan}`
+    ).join("\n\n");
+
+    const teks = `🧭 *Rangkuman Info Kota Tasikmalaya (NITI)*\n\n${sorotan}\n\nTanya AI atau bagikan info warga lainnya di sini:`;
+    jalankanShare("Rangkuman Info NITI Tasikmalaya", teks, baseUrl);
   }
 
   function isiDanTanya(teks) {
