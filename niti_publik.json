@@ -1,1 +1,104 @@
-[]
+[
+  {
+    "id": 1796948597027,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • DKP3 Pangan Tasik (Skor 95)",
+    "kategori": "Harga Pangan",
+    "kecamatan": "Semua",
+    "judul": "Gerakan Pangan Murah 2026: Belanja Sembako Lebih Hemat",
+    "ringkasan": "DKP3 Kota Tasikmalaya mengadakan Gerakan Pangan Murah (GPM) untuk membantu warga memenuhi kebutuhan dapur dengan harga terjangkau. Kegiatan ini juga digelar di halaman Kantor Kecamatan Indihiang dan Kelurahan Cibunigeulis, Bungursari.",
+    "batasWaktu": "2026-12-18",
+    "expires_at": "2026-12-18T07:23:17+07:00",
+    "cocokUntuk": "Ibu rumah tangga dan warga yang ingin belanja kebutuhan pokok lebih hemat",
+    "panduanAI": [
+      "Cek jadwal dan lokasi GPM terdekat di lingkungan Anda",
+      "Siapkan KTP dan uang tunai secukupnya",
+      "Datang lebih awal untuk mendapatkan stok terbaik"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://dkp3.tasikmalayakota.go.id/",
+    "waKontak": "",
+    "urgency_score": 8
+  },
+  {
+    "id": 1796948597026,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Diskominfo Tasik (Skor 95)",
+    "kategori": "Layanan Publik",
+    "kecamatan": "Semua",
+    "judul": "Penguatan Layanan PPID & Kanal Pengaduan SP4N-LAPOR!",
+    "ringkasan": "Pemerintah Kota Tasikmalaya sedang memperkuat layanan PPID dan kanal pengaduan SP4N-LAPOR! agar warga lebih mudah dapat info resmi dan sampaikan keluhan. Pastikan kamu tahu cara akses layanan ini untuk hak informasi publik.",
+    "batasWaktu": "2026-12-18",
+    "expires_at": "2026-12-18T07:23:17+07:00",
+    "cocokUntuk": "Warga yang butuh akses informasi resmi atau pengaduan",
+    "panduanAI": [
+      "Simpan nomor Call Center 112 untuk keadaan darurat",
+      "Gunakan aplikasi SP4N-LAPOR! untuk pengaduan layanan publik"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
+    "waKontak": "",
+    "urgency_score": 5
+  },
+  {
+    "id": 1796948597025,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Diskominfo Tasik (Skor 95)",
+    "kategori": "UMKM",
+    "kecamatan": "Tamansari",
+    "judul": "Pelatihan Konten Digital & Promosi Produk UMKM Gratis",
+    "ringkasan": "Diskominfo dan Kelurahan Mulyasari baru saja menggelar pelatihan bikin konten visual dan narasi promosi untuk UMKM. Ini kesempatan bagus buat belajar cara jualan online biar produk makin dikenal luas.",
+    "batasWaktu": "2026-12-18",
+    "expires_at": "2026-12-18T07:23:17+07:00",
+    "cocokUntuk": "Pelaku UMKM di wilayah Tamansari dan sekitarnya",
+    "panduanAI": [
+      "Cek jadwal pelatihan serupa di kelurahan masing-masing",
+      "Siapkan produk dan foto untuk praktik membuat konten"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
+    "waKontak": "",
+    "urgency_score": 6
+  },
+  {
+    "id": 1796948597024,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • LPSE Pengadaan Tasik (Skor 95)",
+    "kategori": "UMKM",
+    "kecamatan": "Semua",
+    "judul": "Market Sounding Katalog Elektronik TA 2027: Kertas, Keamanan, Kebersihan",
+    "ringkasan": "UKPBJ Kota Tasikmalaya membuka Market Sounding untuk konsolidasi pengadaan barang/jasa TA 2027. Fokusnya pada Kertas HVS, Jasa Keamanan, Kebersihan, dan Pengemudi. Kegiatan berlangsung 7-11 Desember 2026 di Setda Kota Tasikmalaya.",
+    "batasWaktu": "2026-12-18",
+    "expires_at": "2026-12-18T07:23:17+07:00",
+    "cocokUntuk": "UMKM, vendor jasa, dan penyedia barang di Kota Tasikmalaya",
+    "panduanAI": [
+      "Siapkan dokumen perusahaan (NIB, SBU jika konstruksi, dll).",
+      "Daftarkan perusahaan melalui link yang tersedia di portal LPSE.",
+      "Hadir di Bagian Pengadaan Barang/Jasa Setda Kota Tasikmalaya pada 7-11 Des 2026, 09.00-15.00 WIB."
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://lpse.tasikmalayakota.go.id/",
+    "waKontak": "0813-3334-4850",
+    "urgency_score": 8
+  },
+  {
+    "id": 1796948597023,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Hujan Ringan Siang-Sore di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siang sampai sore (11:00-14:00) diprediksi hujan ringan di semua kecamatan dengan suhu 28-30°C. Pagi ini masih cerah berawan, jadi aman untuk aktivitas awal hari.",
+    "batasWaktu": "2026-12-11",
+    "expires_at": "2026-12-11T15:23:17+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, ojol, dan pedagang kaki lima",
+    "panduanAI": [
+      "Siapkan payung atau jas hujan sebelum jam 11 siang.",
+      "Hati-hati jalan licin saat berkendara di jam makan siang."
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "waKontak": "",
+    "urgency_score": 6
+  }
+]
