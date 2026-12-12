@@ -645,8 +645,16 @@
         <input type="text" id="inputJudul" placeholder="Contoh: Bakso Mas Budi / Butuh 2 penjahit bordir" required />
       </div>
       <div class="form-field">
-        <label>Detail Informasi & Lokasi</label>
-        <textarea id="inputIsi" rows="3" placeholder="Menu & kisaran harga (misal: Bakso urat 15rb), alamat patokan, jam buka..." required></textarea>
+        <label>Detail Menu / Harga / Keterangan</label>
+        <textarea id="inputIsi" rows="2" placeholder="Contoh: Bakso urat 15rb, mie ayam 12rb, bisa pesan antar..." required></textarea>
+      </div>
+      <div class="form-field">
+        <label>Alamat Lengkap & Patokan</label>
+        <input type="text" id="inputAlamat" placeholder="Contoh: Jl. HZ Mustofa No. 45 (seberang Alfamart)" required />
+      </div>
+      <div class="form-field">
+        <label>Jam Buka (Opsional)</label>
+        <input type="text" id="inputJam" placeholder="Contoh: 09.00 - 21.00 WIB" />
       </div>
       <div class="form-field">
         <label>Nomor WhatsApp (Opsional)</label>
@@ -1222,7 +1230,9 @@
       kategori: document.getElementById("inputKategori").value,
       kecamatan: document.getElementById("inputKecamatan").value,
       judul: document.getElementById("inputJudul").value,
-      isi: document.getElementById("inputIsi").value,
+      isi: document.getElementById("inputIsi").value +
+           " | Alamat: " + document.getElementById("inputAlamat").value +
+           (document.getElementById("inputJam").value ? " | Jam Buka: " + document.getElementById("inputJam").value : ""),
       wa: document.getElementById("inputKontak").value.replace(/[^0-9]/g, "")
     };
 
