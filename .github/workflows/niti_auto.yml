@@ -33,5 +33,5 @@ jobs:
         run: |
           git config user.name "NITI Engine"
           git config user.email "engine@niti.local"
-          git add niti_publik.json niti_raw.json
+          git add niti_publik.json niti_raw.json niti_arsip.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "NITI v0.2: Update 10 kecamatan & portal Tasik" && git push)

@@ -17,17 +17,12 @@ APPS_SCRIPT_URL = os.environ.get("APPS_SCRIPT_URL", "")
 
 RAW_FILE = "niti_raw.json"
 SMART_FILE = "niti_publik.json"
+ARCHIVE_FILE = "niti_arsip.json"
 
 KECAMATAN_ADM4 = {
-    "Cihideung": "32.78.01.1001",
-    "Cipedes": "32.78.02.1001",
-    "Tawang": "32.78.03.1001",
-    "Indihiang": "32.78.04.1003",
-    "Kawalu": "32.78.05.1001",
-    "Cibeureum": "32.78.06.1005",
-    "Tamansari": "32.78.07.1001",
-    "Mangkubumi": "32.78.08.1001",
-    "Bungursari": "32.78.09.1001",
+    "Cihideung": "32.78.01.1001", "Cipedes": "32.78.02.1001", "Tawang": "32.78.03.1001",
+    "Indihiang": "32.78.04.1003", "Kawalu": "32.78.05.1001", "Cibeureum": "32.78.06.1005",
+    "Tamansari": "32.78.07.1001", "Mangkubumi": "32.78.08.1001", "Bungursari": "32.78.09.1001",
     "Purbaratu": "32.78.10.1001"
 }
 
@@ -40,29 +35,31 @@ STOPWORDS = {
 
 PROMPT_EKSTRAK = f"""
 Kamu adalah {NAMA_PLATFORM}, AI Information Manager independen untuk warga {WILAYAH_FOKUS}, Jawa Barat.
-Dari teks mentah yang diberikan, ekstrak maksimal 3 informasi paling penting yang berdampak langsung bagi warga {WILAYAH_FOKUS}.
+Dari teks mentah yang diberikan, ekstrak maksimal 3 informasi paling penting yang MASIH RELEVAN dan berdampak langsung bagi warga {WILAYAH_FOKUS}.
 
-ATURAN KETAT:
-1. Fokus wilayah HANYA {WILAYAH_FOKUS} (10 Kecamatan: Cihideung, Cipedes, Tawang, Indihiang, Kawalu, Cibeureum, Tamansari, Mangkubumi, Bungursari, Purbaratu).
-2. Abaikan menu navigasi website, ucapan selamat, atau berita seremonial pejabat tanpa manfaat konkret bagi warga (jangan masukkan ke `items`).
-3. Jika dalam 1 halaman ada beberapa layanan dari aplikasi/program yang SAMA (misal beberapa fitur Tasikhub), GABUNGKAN menjadi 1 item saja yang lengkap.
-4. Untuk cuaca 10 kecamatan: gabungkan menjadi 1 ringkasan kota ('Semua') + maksimal 1-2 kartu peringatan khusus kecamatan yang berpotensi hujan sedang/lebat/petir.
-5. Untuk data harga komoditas atau pengadaan LPSE: rangkum poin paling relevan bagi rumah tangga atau UMKM/vendor lokal.
-6. KEAMANAN: Jika kiriman warga mengandung penipuan (loker minta transfer biaya), judi, atau kebencian, set `status` = "quarantined" dan `trust_score` = 10.
-7. Bahasa santai, hangat, jelas (maksimal 2-3 kalimat di `ringkasan_warga`).
-8. Hitung `expires_at` (ISO 8601 +07:00) dari `tanggal_hari_ini`:
-   - Cuaca / Jalan: +8 jam.
-   - Loker / Acara bertanggal jelas: pukul 23:59:00 pada tanggal tutup tersebut (jika tanggal sudah lewat, abaikan itemnya).
-   - Pengumuman / Layanan umum / Harga: +7 hari dari sekarang.
+ATURAN KETAT WAKTU & RELEVANSI (`tanggal_hari_ini` wajib dicek!):
+1. Fokus wilayah HANYA {WILAYAH_FOKUS} (10 Kecamatan resmi).
+2. TOLAK dan JANGAN masukkan ke `items` jika:
+   - Berita kegiatan yang SUDAH SELESAI digelar ("baru saja menggelar", "telah dilaksanakan", "sukses digelar").
+   - Event musiman/peringatan yang bulannya sudah lewat (misal "Hari Jadi Kota Tasikmalaya" / "Hari Pangan Sedunia" di bulan Oktober padahal sekarang Desember).
+   - Tanggal tutup acara/loker/tender SUDAH LEWAT dibanding `tanggal_hari_ini`.
+   - Menu navigasi website atau berita seremonial tanpa manfaat konkret.
+3. Gabungkan beberapa layanan dari aplikasi/program yang SAMA dalam 1 halaman menjadi 1 item utuh.
+4. Untuk cuaca 10 kecamatan: gabungkan menjadi 1 ringkasan kota ('Semua') + maksimal 1-2 peringatan khusus kecamatan yang berpotensi hujan lebat/petir.
+5. Tentukan `sifat_info`:
+   - "sesaat": Cuaca / kondisi jalan sementara (set `expires_at` tepat akhir hari ini 23:59:00 atau +6 jam).
+   - "berjangka": Program / promo / pendaftaran bertanggal (set `expires_at` tepat pada tanggal selesainya, maksimal +7 hari jika tidak ada tanggal tutup).
+   - "tetap": Layanan publik permanen seperti Tasikhub, PPID, SP4N-LAPOR (set `expires_at` +60 hari).
 
 KELUARKAN HANYA JSON VALID:
 {{
   "items": [
     {{
       "ai_relevance_score": 8,
+      "sifat_info": "sesaat | berjangka | tetap",
       "kategori": "UMKM | Loker | Cuaca & Jalan | Layanan Publik | Harga Pangan | Aturan & Umum",
       "kecamatan": "Salah satu dari 10 kecamatan atau 'Semua'",
-      "cocok_untuk": "target warga yang paling butuh info ini",
+      "cocok_untuk": "target warga",
       "judul": "maksimal 80 karakter",
       "ringkasan_warga": "maksimal 2-3 kalimat bahasa santai + detail penting",
       "panduan_checklist": ["poin aksi 1", "poin aksi 2"],
@@ -79,16 +76,16 @@ KELUARKAN HANYA JSON VALID:
 PROMPT_MERGER = """
 Kamu adalah AI Editor "NITI" Kota Tasikmalaya. Bandingkan `info_lama` dan `info_baru` yang berpotensi membahas hal sama.
 Tentukan keputusannya:
-- "DUPLIKAT_IDENTIK": Sama persis tanpa fakta baru.
-- "UPDATE_KONDISI": Topik/program/aplikasi/kejadian sama dan membawa detail tambahan atau pembaruan. Gabungkan poin ringkasan dan panduan checklist keduanya agar menjadi 1 kartu lengkap!
+- "DUPLIKAT_IDENTIK": Membahas program/acara/pengumuman yang sama persis meski judulnya diparafrase berbeda.
+- "UPDATE_KONDISI": Topik/program/kejadian sama dan benar-benar membawa detail baru. Gabungkan ringkasan dan checklist keduanya!
 - "BEDA_TOPIK": Ternyata topik berbeda.
 
 KELUARKAN HANYA JSON VALID:
 {
   "keputusan": "DUPLIKAT_IDENTIK | UPDATE_KONDISI | BEDA_TOPIK",
-  "ringkasan_terbaru": "gabungan ringkasan lama + baru (maks 3 kalimat) jika UPDATE_KONDISI, selain itu null",
+  "ringkasan_terbaru": "gabungan ringkasan lama + baru jika UPDATE_KONDISI, selain itu null",
   "checklist_terbaru": ["gabungan poin aksi lama + baru jika UPDATE_KONDISI"],
-  "log_update_singkat": "string misal '[Update] Ditambahkan detail tambahan dari sumber terkait.' jika UPDATE_KONDISI, selain itu null"
+  "log_update_singkat": "string singkat jika UPDATE_KONDISI, selain itu null"
 }
 """
 
@@ -110,7 +107,6 @@ def bersihkan_token(teks):
     return {w for w in bersih.split() if len(w) > 2 and w not in STOPWORDS}
 
 def bersihkan_teks_web(teks):
-    """Buang gambar markdown, URL panjang, dan baris menu pendek agar hemat 75% token"""
     teks = re.sub(r"\[!\[.*?\]\(.*?\)\]\(.*?\)", " ", teks)
     teks = re.sub(r"!\[.*?\]\(.*?\)", " ", teks)
     teks = re.sub(r"\[([^\]]+)\]\(https?://[^\)]+\)", r"\1", teks)
@@ -143,7 +139,6 @@ def panggil_groq(system_prompt, user_prompt):
         if res.status_code == 200:
             return json.loads(res.json()["choices"][0]["message"]["content"])
         if res.status_code == 429 and percobaan < 3:
-            print(f"[RATE LIMIT 429] Tunggu 22 detik lalu ulangi (percobaan {percobaan})...")
             time.sleep(22)
             continue
         raise RuntimeError(f"Groq API error {res.status_code}: {res.text}")
@@ -153,7 +148,7 @@ def ambil_bmkg_10_kecamatan():
     for kec, adm4 in KECAMATAN_ADM4.items():
         try:
             url = f"https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4={adm4}"
-            res = requests.get(url, timeout=12).json()
+            res = requests.get(url, headers={"User-Agent": "Mozilla/5.0 NITI-Tasikmalaya/1.0"}, timeout=12).json()
             slot = res["data"][0]["cuaca"][0][:3]
             info_singkat = [f"{s.get('local_datetime','')[-8:-3]}: {s.get('weather_desc','')} ({s.get('t','')}C)" for s in slot]
             ringkasan_cuaca.append(f"- Kec. {kec}: " + ", ".join(info_singkat))
@@ -163,9 +158,7 @@ def ambil_bmkg_10_kecamatan():
     if not ringkasan_cuaca:
         return None
     return {
-        "sumber_nama": "BMKG (10 Kec)",
-        "sumber_tipe": "resmi",
-        "source_url": "https://www.bmkg.go.id/",
+        "sumber_nama": "BMKG (10 Kec)", "sumber_tipe": "resmi", "source_url": "https://www.bmkg.go.id/",
         "teks_mentah": f"Prakiraan Cuaca BMKG 10 Kecamatan {WILAYAH_FOKUS}:\n" + "\n".join(ringkasan_cuaca)
     }
 
@@ -183,39 +176,32 @@ def ambil_sumber_web():
             r = requests.get(f"https://r.jina.ai/{url}", timeout=25)
             teks_bersih = bersihkan_teks_web(r.text)
             if r.status_code == 200 and len(teks_bersih) > 120:
-                hasil.append({
-                    "sumber_nama": nama,
-                    "sumber_tipe": "resmi",
-                    "source_url": url,
-                    "teks_mentah": teks_bersih
-                })
+                hasil.append({"sumber_nama": nama, "sumber_tipe": "resmi", "source_url": url, "teks_mentah": teks_bersih})
             time.sleep(1.2)
         except Exception as e:
             print(f"Skip web {nama}: {e}")
     return hasil
 
-def ambil_inbox_warga():
-    if not APPS_SCRIPT_URL:
-        return []
-    try:
-        res = requests.get(f"{APPS_SCRIPT_URL}?action=ambil_pending", timeout=20).json()
-        return res.get("items", [])
-    except Exception as e:
-        print(f"Skip inbox warga: {e}")
-        return []
-
-def tandai_inbox_selesai(row_ids):
-    if not APPS_SCRIPT_URL or not row_ids:
-        return
-    try:
-        requests.post(
-            APPS_SCRIPT_URL,
-            data=json.dumps({"action": "tandai_selesai", "rows": row_ids}),
-            headers={"Content-Type": "text/plain"},
-            timeout=15
-        )
-    except Exception as e:
-        print(f"Gagal update status sheet: {e}")
+def arsipkan_info_kadaluarsa(smart_list, arsip_list):
+    """Pindahkan kartu yang kedaluwarsa ke niti_arsip.json (dibatasi 500 arsip agar ringan)"""
+    aktif = []
+    for item in smart_list:
+        exp_str = item.get("expires_at")
+        if not exp_str:
+            aktif.append(item)
+            continue
+        try:
+            if datetime.fromisoformat(exp_str) > NOW_WIB:
+                aktif.append(item)
+            else:
+                item_arsip = dict(item)
+                item_arsip["archived_at"] = NOW_WIB.isoformat()
+                item_arsip["alasan_arsip"] = "Kedaluwarsa otomatis"
+                arsip_list.insert(0, item_arsip)
+                print(f"[ARSIP OTOMATIS] Dipindah ke niti_arsip.json: {item['judul']}")
+        except ValueError:
+            aktif.append(item)
+    return aktif, arsip_list[:500]
 
 def cari_kandidat_mirip(item_baru, smart_db):
     token_baru = bersihkan_token(item_baru.get("judul", "") + " " + item_baru.get("ringkasan_warga", ""))
@@ -229,29 +215,14 @@ def cari_kandidat_mirip(item_baru, smart_db):
             continue
         irisan = len(token_baru & token_lama)
         skor = irisan / min(len(token_baru), len(token_lama))
-        if skor >= 0.35 or (irisan >= 2 and any(len(w) >= 7 for w in (token_baru & token_lama))):
+        if skor >= 0.28 or (irisan >= 2 and any(len(w) >= 6 for w in (token_baru & token_lama))):
             return idx, lama
     return None, None
 
-def bersihkan_info_kadaluarsa(smart_list):
-    aktif = []
-    for item in smart_list:
-        exp_str = item.get("expires_at")
-        if not exp_str:
-            aktif.append(item)
-            continue
-        try:
-            if datetime.fromisoformat(exp_str) > NOW_WIB:
-                aktif.append(item)
-            else:
-                print(f"[AUTO-EXPIRE] Diarsipkan: {item['judul']}")
-        except ValueError:
-            aktif.append(item)
-    return aktif
-
 def main():
     raw_db = load_json(RAW_FILE)
-    smart_db = bersihkan_info_kadaluarsa(load_json(SMART_FILE))
+    arsip_db = load_json(ARCHIVE_FILE)
+    smart_db, arsip_db = arsipkan_info_kadaluarsa(load_json(SMART_FILE), arsip_db)
     hash_tersimpan = {r["content_hash"] for r in raw_db}
 
     kumpulan_mentah = []
@@ -260,48 +231,29 @@ def main():
         kumpulan_mentah.append(bmkg_item)
     kumpulan_mentah.extend(ambil_sumber_web())
 
-    inbox_items = ambil_inbox_warga()
-    processed_rows = []
-    for w in inbox_items:
-        kumpulan_mentah.append({
-            "sumber_nama": "Warga Tasik",
-            "sumber_tipe": "warga",
-            "source_url": "",
-            "row_id": w.get("row"),
-            "teks_mentah": f"Kategori: {w.get('kategori')} | Kecamatan: {w.get('kecamatan')} | Judul: {w.get('judul')} | Isi: {w.get('isi')} | WA: {w.get('wa')}"
-        })
-
     for idx_src, item in enumerate(kumpulan_mentah):
         c_hash = buat_hash(item["teks_mentah"])
         if c_hash in hash_tersimpan:
             print(f"[SKIP DUPLIKAT MENTAH] {item['sumber_nama']}")
-            if item.get("row_id"):
-                processed_rows.append(item["row_id"])
             continue
 
-        print(f"[PROSES AI] {item['sumber_nama']} ({len(item['teks_mentah'])} chars)...")
+        print(f"[PROSES AI] {item['sumber_nama']}...")
         try:
             user_prompt = f"tanggal_hari_ini: {NOW_WIB.isoformat()}\nsumber_tipe: {item['sumber_tipe']}\nsumber_nama: {item['sumber_nama']}\nteks_mentah:\n\"\"\"{item['teks_mentah']}\"\"\""
             hasil_ai = panggil_groq(PROMPT_EKSTRAK, user_prompt)
             if idx_src < len(kumpulan_mentah) - 1:
-                time.sleep(16)  # Jeda aman agar token per menit Groq Free Tier tidak jebol
+                time.sleep(16)
         except Exception as e:
             print(f"Error AI ekstrak ({item['sumber_nama']}): {e}")
             continue
 
         raw_db.append({
-            "content_hash": c_hash,
-            "source_name": item["sumber_nama"],
-            "source_url": item["source_url"],
-            "fetched_at": NOW_WIB.isoformat(),
-            "raw_text": item["teks_mentah"][:1200]
+            "content_hash": c_hash, "source_name": item["sumber_nama"], "source_url": item["source_url"],
+            "fetched_at": NOW_WIB.isoformat(), "raw_text": item["teks_mentah"][:1000]
         })
-        if item.get("row_id"):
-            processed_rows.append(item["row_id"])
 
         for d in hasil_ai.get("items", []):
             if d.get("ai_relevance_score", 0) < 6 or d.get("status") == "quarantined":
-                print(f"[DISARING/KARANTINA] {d.get('judul')} (skor {d.get('ai_relevance_score')})")
                 continue
 
             idx_lama, info_lama = cari_kandidat_mirip(d, smart_db)
@@ -318,11 +270,9 @@ def main():
                             smart_db[idx_lama]["ringkasan"] = keputusan["ringkasan_terbaru"]
                         if keputusan.get("checklist_terbaru"):
                             smart_db[idx_lama]["panduanAI"] = keputusan["checklist_terbaru"]
-                        if keputusan.get("log_update_singkat"):
-                            smart_db[idx_lama].setdefault("catatanWarga", []).insert(0, keputusan["log_update_singkat"])
                         smart_db[idx_lama]["expires_at"] = d["expires_at"]
                         smart_db[idx_lama]["batasWaktu"] = d["expires_at"][:10]
-                        print(f"[SMART MERGE: GABUNG] {info_lama['judul']} <- {d['judul']}")
+                        print(f"[SMART MERGE: GABUNG] {info_lama['judul']}")
                         continue
                 except Exception as e:
                     print(f"Skip merger: {e}")
@@ -333,6 +283,7 @@ def main():
                 "id": int(NOW_WIB.timestamp() * 1000) + len(smart_db),
                 "sumberTipe": item["sumber_tipe"],
                 "sumberLabel": f"{ikon} • {item['sumber_nama']} (Skor {trust})",
+                "sifatInfo": d.get("sifat_info", "berjangka"),
                 "kategori": d.get("kategori", "Aturan & Umum"),
                 "kecamatan": d.get("kecamatan", "Semua"),
                 "judul": d["judul"],
@@ -344,14 +295,15 @@ def main():
                 "catatanWarga": [],
                 "linkResmi": item["source_url"] or "",
                 "waKontak": d.get("wa_kontak") or "",
-                "urgency_score": d.get("urgency_score", 5)
+                "urgency_score": d.get("urgency_score", 5),
+                "created_at": NOW_WIB.isoformat()
             })
             print(f"[LOLOS] {d['judul']}")
 
-    tandai_inbox_selesai(processed_rows)
     save_json(RAW_FILE, raw_db[-500:])
-    save_json(SMART_FILE, smart_db[:80])
-    print(f"Selesai! Total info aktif di {SMART_FILE}: {len(smart_db[:80])}")
+    save_json(ARCHIVE_FILE, arsip_db[:500])
+    save_json(SMART_FILE, smart_db[:60])
+    print(f"Selesai! Aktif: {len(smart_db[:60])} | Arsip: {len(arsip_db[:500])}")
 
 if __name__ == "__main__":
     main()

@@ -326,6 +326,10 @@
       display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm);
     }
     .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .card.card-sorot { border-color: var(--accent); box-shadow: 0 4px 16px rgba(245, 158, 11, 0.14); }
+    .sorot-badge { font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
+    .segera-badge { font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: var(--warga-bg); color: var(--warga-text); }
+    .tetap-badge { font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--resmi-bg); color: var(--resmi-text); }
 
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
     .card-cat-badge {
@@ -557,6 +561,13 @@
           <option value="Mangkubumi">Kec. Mangkubumi</option>
           <option value="Bungursari">Kec. Bungursari</option>
           <option value="Purbaratu">Kec. Purbaratu</option>
+        </select>
+      </div>
+      <div class="kec-wrap">
+        <select id="sortSelect" onchange="renderCards()">
+          <option value="sorot">Urut: Prioritas & Sorotan</option>
+          <option value="terbaru">Urut: Terbaru</option>
+          <option value="segera">Urut: Segera Berakhir</option>
         </select>
       </div>
     </div>
@@ -878,13 +889,27 @@
     const kec = document.getElementById("kecamatanSelect").value;
     const container = document.getElementById("cardsContainer");
 
+    const now = new Date();
+    const sortBy = (document.getElementById("sortSelect") || {}).value || "sorot";
     const filtered = dataInfo.filter(item => {
+      if (item.expires_at) {
+        const exp = new Date(item.expires_at);
+        if (!isNaN(exp) && exp <= now) return false;
+      }
       const matchKat = kategoriAktif === "Semua" || item.kategori === kategoriAktif;
       const matchKec = kec === "Semua" || item.kecamatan === kec || item.kecamatan === "Semua";
       const matchKey = (item.judul || "").toLowerCase().includes(keyword) ||
                        (item.ringkasan || "").toLowerCase().includes(keyword) ||
                        (item.cocokUntuk || "").toLowerCase().includes(keyword);
       return matchKat && matchKec && matchKey;
+    });
+
+    filtered.sort((a, b) => {
+      if (sortBy === "terbaru") return (b.id || 0) - (a.id || 0);
+      if (sortBy === "segera") return new Date(a.expires_at || "2099-12-31") - new Date(b.expires_at || "2099-12-31");
+      const scoreA = (a.urgency_score || 5) + (a.sifatInfo === "sesaat" ? 2 : (a.sifatInfo === "tetap" ? -2 : 0));
+      const scoreB = (b.urgency_score || 5) + (b.sifatInfo === "sesaat" ? 2 : (b.sifatInfo === "tetap" ? -2 : 0));
+      return scoreB - scoreA;
     });
 
     if (filtered.length === 0) {
@@ -900,11 +925,19 @@
       const isResmi = item.sumberTipe === 'resmi';
       const badgeIco = isResmi ? ICONS.shield() : ICONS.users();
       const badgeShort = escapeHTML((item.sumberLabel || "").replace(/^[^\w\s•]+\s*/, ""));
+      const sisaJam = item.expires_at ? (new Date(item.expires_at) - now) / 3600000 : 999;
+      const isSorot = (item.urgency_score || 5) >= 8 || item.sifatInfo === "sesaat";
+      const labelWaktu = item.sifatInfo === "tetap"
+        ? '<span class="tetap-badge">Info Tetap</span>'
+        : (sisaJam <= 24 ? '<span class="segera-badge">Hari Ini</span>' : (isSorot ? '<span class="sorot-badge">Sorotan</span>' : ''));
       return `
-      <article class="card" onclick="bukaDetail(${item.id})">
+      <article class="card ${isSorot ? 'card-sorot' : ''}" onclick="bukaDetail(${item.id})">
         <div>
           <div class="card-top">
-            <span class="card-cat-badge">${getCategoryIcon(item.kategori)} ${escapeHTML(item.kategori)}</span>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <span class="card-cat-badge">${getCategoryIcon(item.kategori)} ${escapeHTML(item.kategori)}</span>
+              ${labelWaktu}
+            </div>
             <span class="source-pill ${isResmi ? 'pill-resmi' : 'pill-warga'}">${badgeIco} ${badgeShort}</span>
           </div>
           <h3>${escapeHTML(item.judul)}</h3>
@@ -1164,7 +1197,7 @@
         chatHistory.push({ role: "assistant", text: jawaban });
         if (chatHistory.length > 6) chatHistory = chatHistory.slice(-6);
 
-        let htmlReply = `<div><strong>NITI:</strong> ${escapeHTML(jawaban)}</div>`;
+        let htmlReply = `<div><strong>NITI:</strong> ${escapeHTML(jawaban).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>`;
         let aksiHtml = "";
 
         // Render tombol WA / Telepon jika kontak pedagang ditemukan
