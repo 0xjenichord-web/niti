@@ -529,8 +529,8 @@
           <div class="stat-lbl">Data Resmi</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num" id="statWarga">0</div>
-          <div class="stat-lbl">Info Warga</div>
+          <div class="stat-num" id="statWarga">10</div>
+          <div class="stat-lbl">Kecamatan</div>
         </div>
       </div>
     </div>
@@ -578,8 +578,7 @@
   <nav class="app-dock" aria-label="Navigasi cepat">
     <button class="dock-item" onclick="window.scrollTo({top:0, behavior:'smooth'})" id="dockHome"></button>
     <button class="dock-item" onclick="fokusKeAI()" id="dockAI"></button>
-    <button class="dock-item" onclick="bagikanRingkasanHarian()" id="dockShare"></button>
-    <button class="dock-item dock-primary" onclick="bukaModalLapor()" id="dockAdd"></button>
+    <button class="dock-item dock-primary" onclick="bagikanRingkasanHarian()" id="dockShare"></button>
   </nav>
 </div>
 
@@ -748,7 +747,6 @@
     document.getElementById('dockHome').innerHTML = `${ICONS.home()} <span class="dock-label">Beranda</span>`;
     document.getElementById('dockAI').innerHTML = `${ICONS.bot()} <span class="dock-label">Tanya AI</span>`;
     document.getElementById('dockShare').innerHTML = `${ICONS.share()} <span class="dock-label">Bagikan</span>`;
-    document.getElementById('dockAdd').innerHTML = `${ICONS.plus()} <span class="dock-label">Kirim Info</span>`;
 
     document.getElementById('shareModalTitle').innerHTML = `${ICONS.share("icon-lg")} Bagikan ke Layanan Pesan`;
     document.getElementById('laporModalTitle').innerHTML = `${ICONS.message("icon-lg")} Bagikan Info Warga Tasik`;
@@ -822,7 +820,7 @@
 
     document.getElementById("statTotal").textContent = total;
     document.getElementById("statResmi").textContent = resmi;
-    document.getElementById("statWarga").textContent = warga;
+    document.getElementById("statWarga").textContent = 10;
 
     // Sapaan Si Niti sesuai jam lokal
     const jam = new Date().getHours();
@@ -953,7 +951,6 @@
       const pesanWA = encodeURIComponent(`Halo, saya lihat info "${item.judul}" di NITI. Apakah masih tersedia?`);
       tombolAksi += `<a href="https://wa.me/${escapeHTML(item.waKontak)}?text=${pesanWA}" target="_blank" rel="noopener" class="btn btn-outline">${ICONS.message()} Chat Kontak</a>`;
     }
-    tombolAksi += `<button class="btn btn-outline" onclick="bukaUpdateWarga(${item.id})">${ICONS.plus()} Update Warga</button>`;
 
     document.getElementById("detailContent").innerHTML = `
       <span class="source-pill ${isResmi ? 'pill-resmi' : 'pill-warga'}">${badgeIco} ${badgeShort}</span>
@@ -1190,10 +1187,6 @@
           aksiHtml += `<a href="${mapsUrl}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.mapPin()} Cek Lokasi & Kontak di Maps</a>`;
         }
 
-        // Tombol ajak daftar usaha jika is_demand_gap atau tidak ada kontak
-        if (data.is_demand_gap || (!data.kontak_ditemukan || data.kontak_ditemukan.length === 0) && data.maps_query) {
-          aksiHtml += `<button class="btn btn-outline" onclick="bukaDaftarUsahaCepat()">${ICONS.plus()} Daftarkan Usaha</button>`;
-        }
 
         aksiHtml += `<button class="btn btn-outline" onclick="resetObrolanAI('${replyId}')">Reset Obrolan</button>`;
         htmlReply += `<div class="action-buttons" style="margin-top:10px;">${aksiHtml}</div>`;
