@@ -1,5 +1,68 @@
 [
   {
+    "id": 1797076465443,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • DKP3 Pangan Tasik (Skor 95)",
+    "kategori": "Harga Pangan",
+    "kecamatan": "Semua",
+    "judul": "Gerakan Pangan Murah (GPM) 2026: Belanja Hemat di Halaman Kantor",
+    "ringkasan": "DKP3 Kota Tasikmalaya mengadakan Gerakan Pangan Murah (GPM) di beberapa lokasi, termasuk Halaman Kantor Kecamatan Indihiang dan Kelurahan Cibunigeulis (Bungursari). Program ini bertujuan membantu warga memenuhi kebutuhan dapur dengan harga lebih terjangkau dalam rangka Hari Jadi Kota dan Hari Pangan Sedunia.",
+    "batasWaktu": "2026-12-19",
+    "expires_at": "2026-12-19T18:54:25+07:00",
+    "cocokUntuk": "Ibu rumah tangga dan warga yang ingin belanja kebutuhan pokok dengan harga subsidi",
+    "panduanAI": [
+      "Cek jadwal dan lokasi spesifik GPM di Instagram atau kantor kelurahan setempat.",
+      "Siapkan KTP dan uang tunai secukupnya untuk transaksi.",
+      "Datang lebih awal karena kuota biasanya terbatas."
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://dkp3.tasikmalayakota.go.id/",
+    "waKontak": "",
+    "urgency_score": 8
+  },
+  {
+    "id": 1797076465442,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • LPSE Pengadaan Tasik (Skor 95)",
+    "kategori": "UMKM",
+    "kecamatan": "Semua",
+    "judul": "Peluang Tender TA 2027: Kertas, Keamanan, Kebersihan & Pengemudi",
+    "ringkasan": "UKPBJ Kota Tasikmalaya membuka Market Sounding untuk pengadaan barang/jasa TA 2027, termasuk kertas HVS, jasa keamanan, kebersihan, dan pengemudi. Kegiatan ini berlangsung 7-11 Desember 2026, jadi pastikan perusahaan Anda sudah terdaftar di link resmi agar bisa ikut tender.",
+    "batasWaktu": "2026-12-19",
+    "expires_at": "2026-12-19T18:54:25+07:00",
+    "cocokUntuk": "Vendor lokal, UMKM, dan penyedia jasa (keamanan, kebersihan, pengemudi) di Kota Tasikmalaya",
+    "panduanAI": [
+      "Siapkan dokumen perusahaan (NIB, SBU/SKK jika konstruksi, sertifikat TKDN jika ada).",
+      "Daftarkan perusahaan melalui link pendaftaran yang tersedia di portal LPSE.",
+      "Hadir di Bagian Pengadaan Barang/Jasa Setda Kota Tasikmalaya pada 7-11 Des 2026, 09.00-15.00 WIB."
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://lpse.tasikmalayakota.go.id/",
+    "waKontak": "0813-3334-4850",
+    "urgency_score": 8
+  },
+  {
+    "id": 1797076465441,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Cuaca Malam Ini: Umumnya Berawan, Waspada Petir di Mangkubumi",
+    "ringkasan": "Secara umum cuaca di Kota Tasikmalaya malam ini berawan dengan suhu 23-24°C. Namun, warga Mangkubumi perlu waspada karena diprediksi ada petir sekitar pukul 19:00. Setelah itu, kondisi akan kembali cerah berawan di seluruh kecamatan.",
+    "batasWaktu": "2026-12-13",
+    "expires_at": "2026-12-13T02:54:25+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah malam ini",
+    "panduanAI": [
+      "Siapkan jas hujan atau payung jika keluar rumah, terutama di area Mangkubumi.",
+      "Hindari berteduh di bawah pohon tinggi saat ada petir.",
+      "Perhatikan kondisi jalan yang mungkin licin jika ada hujan ringan."
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "waKontak": "",
+    "urgency_score": 6
+  },
+  {
     "id": 1796989146628,
     "sumberTipe": "warga",
     "sumberLabel": "🟠 Laporan Warga • Warga Tasik (Skor 55)",
@@ -18,26 +81,6 @@
     "linkResmi": "",
     "waKontak": "85188263429",
     "urgency_score": 4
-  },
-  {
-    "id": 1796989146627,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
-    "kategori": "Cuaca & Jalan",
-    "kecamatan": "Semua",
-    "judul": "Cuaca Malam Ini: Cerah Berawan, Suhu 22-24°C",
-    "ringkasan": "Malam ini cuaca di seluruh Kota Tasikmalaya diprediksi cerah berawan hingga berawan. Suhu berkisar antara 22-24°C, jadi cukup nyaman untuk beraktivitas di luar tanpa khawatir hujan.",
-    "batasWaktu": "2026-12-12",
-    "expires_at": "2026-12-12T02:39:06+07:00",
-    "cocokUntuk": "Warga yang berencana beraktivitas malam hari atau berkendara",
-    "panduanAI": [
-      "Siapkan jaket tipis jika merasa kedinginan saat suhu turun ke 22°C",
-      "Cek kondisi jalan tetap kering, aman untuk berkendara"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://www.bmkg.go.id/",
-    "waKontak": "",
-    "urgency_score": 5
   },
   {
     "id": 1796948597027,
