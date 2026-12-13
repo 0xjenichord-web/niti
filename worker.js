@@ -25,16 +25,33 @@ async function fetchJson(url, ttl = 30) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
 
-    if (request.method === "GET") {
+    // Health check
+    if (request.method === "GET" && url.pathname === "/") {
       return jsonResponse({
         status: "ok",
         service: "NITI API Worker",
-        groq_configured: Boolean(env.GROQ_API_KEY)
+        groq_configured: Boolean(env.GROQ_API_KEY),
+        kv_configured: Boolean(env.NITI_KV)
       });
+    }
+
+    // Ambil daftar Demand Gaps dari Cloudflare KV (untuk NITI Studio)
+    if (request.method === "GET" && url.pathname === "/gaps") {
+      if (!env.NITI_KV) return jsonResponse({ configured: false, items: [] });
+      const list = await env.NITI_KV.list({ prefix: "gap:" });
+      const items = [];
+      for (const k of list.keys.slice(0, 50)) {
+        const val = await env.NITI_KV.get(k.name, "json");
+        if (val) items.push({ key: k.name, ...val });
+      }
+      items.sort((a, b) => (b.count || 1) - (a.count || 1));
+      return jsonResponse({ configured: true, items });
     }
 
     if (request.method !== "POST") {
@@ -44,6 +61,12 @@ export default {
     try {
       const rawBody = await request.text();
       const body = rawBody ? JSON.parse(rawBody) : {};
+
+      // Tandai/hapus 1 celah info di KV
+      if (url.pathname === "/gaps/resolve" || body.action === "resolve_gap") {
+        if (env.NITI_KV && body.key) await env.NITI_KV.delete(body.key);
+        return jsonResponse({ ok: true });
+      }
 
       if (body.action !== "tanya_ai") {
         return jsonResponse({ ok: true, pesan: "Mode kurasi terverifikasi aktif." });
@@ -67,29 +90,49 @@ export default {
       const kec = body.kecamatan || "Semua";
       const historyText = (body.history || []).map(h => `${h.role}: ${h.text}`).join("\n");
       const kataPencarian = (pertanyaan + " " + (body.history || []).filter(h => h.role === "user").map(h => h.text).join(" ")).toLowerCase();
+      const words = kataPencarian.split(/\s+/).filter(w => w.length > 2 && !["cari", "mana", "dimana", "yang", "ada", "infokan", "dekat", "sekitar", "saya", "atau", "tasikmalaya", "kota", "daftar", "apa"].includes(w));
 
-      // Ambil konteks jika dikirim browser, atau ambil langsung dari GitHub Pages jika kosong
+      // 1. Konteks berita harian
       let konteks = body.konteks || [];
       if (konteks.length === 0) {
         const publik = (await fetchJson(`${GITHUB_BASE}/niti_publik.json`, 60)) || [];
-        const words = kataPencarian.split(/\s+/).filter(w => w.length > 2);
         konteks = publik.filter(x => {
           const g = `${x.judul} ${x.ringkasan} ${x.kecamatan} ${x.kategori}`.toLowerCase();
           return words.some(w => g.includes(w));
         }).slice(0, 4).map(k => ({ judul: k.judul, kec: k.kecamatan, ringkasan: k.ringkasan, panduan: k.panduanAI }));
       }
 
+      // 2. Konteks peta lokal
       let tempatPeta = body.direktori_peta || [];
       if (tempatPeta.length === 0) {
         const dir = (await fetchJson(`${GITHUB_BASE}/niti_direktori.json`, 120)) || [];
         let qNorm = kataPencarian;
         if (qNorm.includes("bakso")) qNorm += " baso";
         if (qNorm.includes("baso")) qNorm += " bakso";
-        const words = qNorm.split(/\s+/).filter(w => w.length > 2 && !["cari", "mana", "dimana", "yang", "ada", "infokan", "dekat", "sekitar", "saya", "atau", "tasikmalaya"].includes(w));
+        const dirWords = qNorm.split(/\s+/).filter(w => w.length > 2 && !["cari", "mana", "dimana", "yang", "ada", "infokan", "dekat", "sekitar", "saya", "atau", "tasikmalaya"].includes(w));
         tempatPeta = dir.filter(d => {
           const t = `${d.n} ${d.k} ${d.a}`.toLowerCase();
-          return words.some(w => t.includes(w));
+          return dirWords.some(w => t.includes(w));
         }).slice(0, 6).map(d => ({ nama: d.n, jenis: d.k, alamat: d.a, telp: d.t }));
+      }
+
+      // 3. Konteks Open Data Kota Tasikmalaya
+      const opendataAll = (await fetchJson(`${GITHUB_BASE}/niti_opendata.json`, 300)) || [];
+      const opendataCocok = [];
+      for (const ds of opendataAll) {
+        const j = (ds.judul || "").toLowerCase();
+        const matchJudul = words.some(w => j.includes(w));
+        const matchRows = (ds.data || []).filter(r => {
+          const s = JSON.stringify(r).toLowerCase();
+          return (kec === "Semua" || s.includes(kec.toLowerCase())) && words.some(w => s.includes(w));
+        });
+        if (matchJudul || matchRows.length > 0) {
+          opendataCocok.push({
+            dataset: ds.judul,
+            sumber: ds.sumber,
+            baris: (matchRows.length > 0 ? matchRows : ds.data).slice(0, 12)
+          });
+        }
       }
 
       const userMsg = `
@@ -99,41 +142,44 @@ ${historyText || "(Belum ada)"}
 Pertanyaan User (Kecamatan: ${kec}): "${pertanyaan}"
 [1. Info Terkini NITI]: ${JSON.stringify(konteks)}
 [2. Tempat Nyata Sekitar (Peta Kota Tasikmalaya)]: ${JSON.stringify(tempatPeta)}
-[3. Kamus Fasilitas Kota]: ${brain.kamus_kota}
+[3. Data Resmi Open Data Kota Tasikmalaya]: ${JSON.stringify(opendataCocok.slice(0, 2))}
+[4. Kamus Fasilitas Kota]: ${brain.kamus_kota}
 `;
 
       const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${env.GROQ_API_KEY}`
-        },
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${env.GROQ_API_KEY}` },
         body: JSON.stringify({
           model: brain.model || "qwen/qwen3.8-27b",
           response_format: { type: "json_object" },
           temperature: brain.temperature ?? 0.15,
-          messages: [
-            { role: "system", content: brain.system_prompt },
-            { role: "user", content: userMsg }
-          ]
+          messages: [{ role: "system", content: brain.system_prompt }, { role: "user", content: userMsg }]
         })
       });
 
-      if (!groqRes.ok) {
-        const errTxt = await groqRes.text();
-        throw new Error(`Groq ${groqRes.status}: ${errTxt}`);
-      }
+      if (!groqRes.ok) throw new Error(`Groq ${groqRes.status}: ${await groqRes.text()}`);
+      const hasil = JSON.parse((await groqRes.json()).choices[0].message.content);
 
-      const groqData = await groqRes.json();
-      const hasil = JSON.parse(groqData.choices[0].message.content);
-
-      if (!hasil.maps_query && /(bakso|baso|mie|soto|sate|ayam|kopi|apotek|klinik|rs|puskesmas|bengkel|atm|spbu|masjid|pasar|sekitar|terdekat|dekat|cari)/i.test(kataPencarian)) {
+      if (!hasil.maps_query && /(bakso|baso|mie|soto|sate|ayam|kopi|apotek|klinik|rs|puskesmas|bengkel|atm|spbu|masjid|pasar|parkir|sekitar|terdekat|dekat|cari)/i.test(kataPencarian)) {
         hasil.maps_query = pertanyaan + " Tasikmalaya";
       }
       if (!Array.isArray(hasil.kontak_ditemukan)) hasil.kontak_ditemukan = [];
 
-      if (hasil.is_demand_gap) {
-        console.log("[DEMAND_GAP]", JSON.stringify({ kec, pertanyaan, topik: hasil.topik_celah_info }));
+      // Simpan Demand Gap ke Cloudflare KV jika terpasang
+      if (hasil.is_demand_gap && env.NITI_KV) {
+        try {
+          const topik = (hasil.topik_celah_info || pertanyaan).trim().slice(0, 80);
+          const slug = topik.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
+          const key = `gap:${slug || Date.now()}`;
+          const existing = await env.NITI_KV.get(key, "json");
+          await env.NITI_KV.put(key, JSON.stringify({
+            topik,
+            pertanyaan_terakhir: pertanyaan,
+            kecamatan: kec,
+            count: (existing ? (existing.count || 1) + 1 : 1),
+            last_asked: new Date().toISOString()
+          }));
+        } catch (e) {}
       }
 
       return jsonResponse(hasil);

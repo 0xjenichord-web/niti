@@ -169,7 +169,8 @@ def ambil_sumber_web():
         ("Komoditas Pasar Tasik", "https://portal.tasikmalayakota.go.id/index.php/q/komoditas"),
         ("LPSE Pengadaan Tasik", "https://lpse.tasikmalayakota.go.id/"),
         ("Diskominfo Tasik", "https://diskominfo.tasikmalayakota.go.id/"),
-        ("DKP3 Pangan Tasik", "https://dkp3.tasikmalayakota.go.id/")
+        ("DKP3 Pangan Tasik", "https://dkp3.tasikmalayakota.go.id/"),
+        ("JDIH Aturan Kota Tasik", "https://jdih.tasikmalayakota.go.id/")
     ]
     for nama, url in target_web:
         try:

@@ -1,0 +1,573 @@
+[
+  {
+    "judul": "Lokasi Parkir Resmi Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/lokasi-parkir-di-kota-tasikmalaya",
+    "total_baris": 30,
+    "data": [
+      {
+        "lokasi": "JL. KHZ. MUSTOFA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. NAGARAWANGI",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. VETERAN",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. PASAR WETAN",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. YUDANEGARA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. MESJID AGUNG",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. DR. SOEKARDJO",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. MITRA BATIK",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. TENTARA PELAJAR",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. PATARUMAN",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. SELAKASO",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. GUNUNG SABEULAH",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. PERINTIS KEMERDEKAAN",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. PASAR BARU",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. TARUMANEGARA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. DEWI SARTIKA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. RAA. WIRATANUNINGRAT",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. MAYOR UTARYA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. SUTISNA SENJAYA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. CIEUNTEUNG",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. RSU",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. AHMAD YANI",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. R. IKIK WIRADIKARTA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. PEMUDA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. MSL. TOBING",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. SILIWANGI",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. PASEH",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. SUKALAYA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. CIHIDEUNG BALONG",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      },
+      {
+        "lokasi": "JL. OTTO ISKANDARDINATA",
+        "keterangan": "TEPI JALAN UMUM",
+        "tahun": 2023
+      }
+    ]
+  },
+  {
+    "judul": "Sentra & Unit Usaha Komoditas Unggulan UMKM",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-unit-usaha-industri-komoditas-unggulan-berdasarkan-jenis-komoditas-di-kota-tasikmalaya",
+    "total_baris": 9,
+    "data": [
+      {
+        "jenis_komoditas": "BORDIR",
+        "jumlah_usaha": 22,
+        "satuan": "UNIT USAHA",
+        "tahun": 2025
+      },
+      {
+        "jenis_komoditas": "KERAJINAN MENDONG",
+        "jumlah_usaha": 3,
+        "satuan": "UNIT USAHA",
+        "tahun": 2025
+      },
+      {
+        "jenis_komoditas": "KERAJINAN BAMBU",
+        "jumlah_usaha": 2,
+        "satuan": "UNIT USAHA",
+        "tahun": 2025
+      },
+      {
+        "jenis_komoditas": "ALAS KAKI (KELOM GEULIS, SANDAL, SEPATU)",
+        "jumlah_usaha": 36,
+        "satuan": "UNIT USAHA",
+        "tahun": 2025
+      },
+      {
+        "jenis_komoditas": "KAYU OLAHAN (MEUBEL)",
+        "jumlah_usaha": 39,
+        "satuan": "UNIT USAHA",
+        "tahun": 2025
+      },
+      {
+        "jenis_komoditas": "BATIK",
+        "jumlah_usaha": 6,
+        "satuan": "UNIT USAHA",
+        "tahun": 2025
+      },
+      {
+        "jenis_komoditas": "PAYUNG GEULIS",
+        "jumlah_usaha": 0,
+        "satuan": "UNIT USAHA",
+        "tahun": 2025
+      },
+      {
+        "jenis_komoditas": "MAKANAN OLAHAN",
+        "jumlah_usaha": 13019,
+        "satuan": "UNIT USAHA",
+        "tahun": 2025
+      },
+      {
+        "jenis_komoditas": "KONVEKSI",
+        "jumlah_usaha": 358,
+        "satuan": "UNIT USAHA",
+        "tahun": 2025
+      }
+    ]
+  },
+  {
+    "judul": "Jumlah Ibu Hamil Berdasarkan Puskesmas di Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-ibu-hamil-berdasarkan-puskesmas-di-kota-tasikmalaya-2",
+    "total_baris": 12,
+    "data": [
+      {
+        "kode_kecamatan": 3278010,
+        "nama_kecamatan": "KAWALU",
+        "puskesmas": "KAWALU",
+        "jumlah_ibu_hamil": 499,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278010,
+        "nama_kecamatan": "KAWALU",
+        "puskesmas": "KARANGANYAR",
+        "jumlah_ibu_hamil": 512,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278010,
+        "nama_kecamatan": "KAWALU",
+        "puskesmas": "URUG",
+        "jumlah_ibu_hamil": 564,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278020,
+        "nama_kecamatan": "TAMANSARI",
+        "puskesmas": "TAMANSARI",
+        "jumlah_ibu_hamil": 694,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278020,
+        "nama_kecamatan": "TAMANSARI",
+        "puskesmas": "SANGKALI",
+        "jumlah_ibu_hamil": 522,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278030,
+        "nama_kecamatan": "CIBEUREUM",
+        "puskesmas": "CIBEUREUM",
+        "jumlah_ibu_hamil": 664,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278030,
+        "nama_kecamatan": "CIBEUREUM",
+        "puskesmas": "KERSANAGARA",
+        "jumlah_ibu_hamil": 495,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278031,
+        "nama_kecamatan": "PURBARATU",
+        "puskesmas": "PURBARATU",
+        "jumlah_ibu_hamil": 759,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278040,
+        "nama_kecamatan": "TAWANG",
+        "puskesmas": "TAWANG",
+        "jumlah_ibu_hamil": 458,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278040,
+        "nama_kecamatan": "TAWANG",
+        "puskesmas": "KAHURIPAN",
+        "jumlah_ibu_hamil": 532,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278050,
+        "nama_kecamatan": "CIHIDEUNG",
+        "puskesmas": "CIHIDEUNG",
+        "jumlah_ibu_hamil": 647,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278050,
+        "nama_kecamatan": "CIHIDEUNG",
+        "puskesmas": "CILEMBANG",
+        "jumlah_ibu_hamil": 628,
+        "satuan": "ORANG",
+        "tahun": 2024
+      }
+    ]
+  },
+  {
+    "judul": "Jumlah Penduduk yang Memiliki Akses Air Minum Berkualitas (Layak) Berdasarkan Puskesmas di Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-penduduk-yang-memiliki-akses-air-minum-berkualitas-layak-berdasarkan-puskesmas-di-kota-tasikmalaya",
+    "total_baris": 14,
+    "data": [
+      {
+        "kode_kecamatan": 3278010,
+        "nama_kecamatan": "KAWALU",
+        "puskesmas": "KAWALU",
+        "jumlah_penduduk": 30805,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278010,
+        "nama_kecamatan": "KAWALU",
+        "puskesmas": "KARANGANYAR",
+        "jumlah_penduduk": 23515,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278010,
+        "nama_kecamatan": "KAWALU",
+        "puskesmas": "URUG",
+        "jumlah_penduduk": 32468,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278020,
+        "nama_kecamatan": "TAMANSARI",
+        "puskesmas": "TAMANSARI",
+        "jumlah_penduduk": 37298,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278020,
+        "nama_kecamatan": "TAMANSARI",
+        "puskesmas": "SANGKALI",
+        "jumlah_penduduk": 29368,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278030,
+        "nama_kecamatan": "CIBEUREUM",
+        "puskesmas": "CIBEUREUM",
+        "jumlah_penduduk": 38443,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278030,
+        "nama_kecamatan": "CIBEUREUM",
+        "puskesmas": "KERSANAGARA",
+        "jumlah_penduduk": 28293,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278031,
+        "nama_kecamatan": "PURBARATU",
+        "puskesmas": "PURBARATU",
+        "jumlah_penduduk": 39357,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278040,
+        "nama_kecamatan": "TAWANG",
+        "puskesmas": "TAWANG",
+        "jumlah_penduduk": 16651,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278040,
+        "nama_kecamatan": "TAWANG",
+        "puskesmas": "KAHURIPAN",
+        "jumlah_penduduk": 32628,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278050,
+        "nama_kecamatan": "CIHIDEUNG",
+        "puskesmas": "CIHIDEUNG",
+        "jumlah_penduduk": 28686,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278050,
+        "nama_kecamatan": "CIHIDEUNG",
+        "puskesmas": "CILEMBANG",
+        "jumlah_penduduk": 29014,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278060,
+        "nama_kecamatan": "MANGKUBUMI",
+        "puskesmas": "MANGKUBUMI",
+        "jumlah_penduduk": 34253,
+        "satuan": "JIWA",
+        "tahun": 2023
+      },
+      {
+        "kode_kecamatan": 3278060,
+        "nama_kecamatan": "MANGKUBUMI",
+        "puskesmas": "SAMBONGPARI",
+        "jumlah_penduduk": 39398,
+        "satuan": "JIWA",
+        "tahun": 2023
+      }
+    ]
+  },
+  {
+    "judul": "Jumlah Kematian Selama Pengobatan Tuberkulosis Berdasarkan Puskesmas di Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-kematian-selama-pengobatan-tuberkulosis-berdasarkan-puskesmas-di-kota-tasikmalaya",
+    "total_baris": 14,
+    "data": [
+      {
+        "kode_kecamatan": 3278010,
+        "nama_kecamatan": "KAWALU",
+        "puskesmas": "KAWALU",
+        "jumlah_kematian": 3,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278010,
+        "nama_kecamatan": "KAWALU",
+        "puskesmas": "KARANGANYAR",
+        "jumlah_kematian": 2,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278010,
+        "nama_kecamatan": "KAWALU",
+        "puskesmas": "URUG",
+        "jumlah_kematian": 0,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278020,
+        "nama_kecamatan": "TAMANSARI",
+        "puskesmas": "TAMANSARI",
+        "jumlah_kematian": 6,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278020,
+        "nama_kecamatan": "TAMANSARI",
+        "puskesmas": "SANGKALI",
+        "jumlah_kematian": 0,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278030,
+        "nama_kecamatan": "CIBEUREUM",
+        "puskesmas": "CIBEUREUM",
+        "jumlah_kematian": 4,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278030,
+        "nama_kecamatan": "CIBEUREUM",
+        "puskesmas": "KERSANAGARA",
+        "jumlah_kematian": 0,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278031,
+        "nama_kecamatan": "PURBARATU",
+        "puskesmas": "PURBARATU",
+        "jumlah_kematian": 7,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278040,
+        "nama_kecamatan": "TAWANG",
+        "puskesmas": "TAWANG",
+        "jumlah_kematian": 2,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278040,
+        "nama_kecamatan": "TAWANG",
+        "puskesmas": "KAHURIPAN",
+        "jumlah_kematian": 5,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278050,
+        "nama_kecamatan": "CIHIDEUNG",
+        "puskesmas": "CIHIDEUNG",
+        "jumlah_kematian": 0,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278050,
+        "nama_kecamatan": "CIHIDEUNG",
+        "puskesmas": "CILEMBANG",
+        "jumlah_kematian": 2,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278060,
+        "nama_kecamatan": "MANGKUBUMI",
+        "puskesmas": "MANGKUBUMI",
+        "jumlah_kematian": 3,
+        "satuan": "ORANG",
+        "tahun": 2024
+      },
+      {
+        "kode_kecamatan": 3278060,
+        "nama_kecamatan": "MANGKUBUMI",
+        "puskesmas": "SAMBONGPARI",
+        "jumlah_kematian": 3,
+        "satuan": "ORANG",
+        "tahun": 2024
+      }
+    ]
+  },
+  {
+    "judul": "Jumlah UMKM di Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-umkm-di-kota-tasikmalaya",
+    "total_baris": 1,
+    "data": [
+      {
+        "jumlah_umkm": 60640,
+        "satuan": "USAHA",
+        "tahun": 2025
+      }
+    ]
+  }
+]
