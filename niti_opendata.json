@@ -1,8 +1,589 @@
 [
   {
+    "judul": "Jumlah Penduduk Berdasarkan Kecamatan Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-penduduk-berdasarkan-kecamatan-di-kota-tasikmalaya",
+    "total_baris": 10,
+    "ringkasan_total": {
+      "jumlah_penduduk": 770839
+    },
+    "data": [
+      {
+        "bps_kode_kecamatan": 3278010,
+        "bps_nama_kecamatan": "KAWALU",
+        "kemendagri_kode_kecamatan": "32.78.05",
+        "kemendagri_nama_kecamatan": "KAWALU",
+        "jumlah_penduduk": 104944,
+        "satuan": "JIWA",
+        "tahun": 2024
+      },
+      {
+        "bps_kode_kecamatan": 3278020,
+        "bps_nama_kecamatan": "TAMANSARI",
+        "kemendagri_kode_kecamatan": "32.78.07",
+        "kemendagri_nama_kecamatan": "TAMANSARI",
+        "jumlah_penduduk": 84994,
+        "satuan": "JIWA",
+        "tahun": 2024
+      },
+      {
+        "bps_kode_kecamatan": 3278030,
+        "bps_nama_kecamatan": "CIBEUREUM",
+        "kemendagri_kode_kecamatan": "32.78.06",
+        "kemendagri_nama_kecamatan": "CIBEUREUM",
+        "jumlah_penduduk": 74314,
+        "satuan": "JIWA",
+        "tahun": 2024
+      },
+      {
+        "bps_kode_kecamatan": 3278031,
+        "bps_nama_kecamatan": "PURBARATU",
+        "kemendagri_kode_kecamatan": "32.78.10",
+        "kemendagri_nama_kecamatan": "PURBARATU",
+        "jumlah_penduduk": 47549,
+        "satuan": "JIWA",
+        "tahun": 2024
+      },
+      {
+        "bps_kode_kecamatan": 3278040,
+        "bps_nama_kecamatan": "TAWANG",
+        "kemendagri_kode_kecamatan": "32.78.03",
+        "kemendagri_nama_kecamatan": "TAWANG",
+        "jumlah_penduduk": 65296,
+        "satuan": "JIWA",
+        "tahun": 2024
+      },
+      {
+        "bps_kode_kecamatan": 3278050,
+        "bps_nama_kecamatan": "CIHIDEUNG",
+        "kemendagri_kode_kecamatan": "32.78.01",
+        "kemendagri_nama_kecamatan": "CIHIDEUNG",
+        "jumlah_penduduk": 75422,
+        "satuan": "JIWA",
+        "tahun": 2024
+      },
+      {
+        "bps_kode_kecamatan": 3278060,
+        "bps_nama_kecamatan": "MANGKUBUMI",
+        "kemendagri_kode_kecamatan": "32.78.08",
+        "kemendagri_nama_kecamatan": "MANGKUBUMI",
+        "jumlah_penduduk": 104072,
+        "satuan": "JIWA",
+        "tahun": 2024
+      },
+      {
+        "bps_kode_kecamatan": 3278070,
+        "bps_nama_kecamatan": "INDIHIANG",
+        "kemendagri_kode_kecamatan": "32.78.04",
+        "kemendagri_nama_kecamatan": "INDIHIANG",
+        "jumlah_penduduk": 62569,
+        "satuan": "JIWA",
+        "tahun": 2024
+      },
+      {
+        "bps_kode_kecamatan": 3278071,
+        "bps_nama_kecamatan": "BUNGURSARI",
+        "kemendagri_kode_kecamatan": "32.78.09",
+        "kemendagri_nama_kecamatan": "BUNGURSARI",
+        "jumlah_penduduk": 65865,
+        "satuan": "JIWA",
+        "tahun": 2024
+      },
+      {
+        "bps_kode_kecamatan": 3278080,
+        "bps_nama_kecamatan": "CIPEDES",
+        "kemendagri_kode_kecamatan": "32.78.02",
+        "kemendagri_nama_kecamatan": "CIPEDES",
+        "jumlah_penduduk": 85814,
+        "satuan": "JIWA",
+        "tahun": 2024
+      }
+    ]
+  },
+  {
+    "judul": "Jumlah Armada Angkutan Umum per Trayek Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-armada-mobil-penumpang-umum-berdasarkan-trayek-dan-status-armada-di-kota-tasikmalaya",
+    "total_baris": 42,
+    "ringkasan_total": {
+      "jumlah_armada": 1002
+    },
+    "data": [
+      {
+        "kode_trayek": "1",
+        "nama_trayek": "TERMINAL CIKURUBUK – TERMINAL CIBEUREUM",
+        "status": "AKTIF",
+        "jumlah_armada": 35,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "1",
+        "nama_trayek": "TERMINAL CIKURUBUK – TERMINAL CIBEUREUM",
+        "status": "NON AKTIF",
+        "jumlah_armada": 56,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "2",
+        "nama_trayek": "TERMINAL CIKURUBUK – NYANTONG",
+        "status": "AKTIF",
+        "jumlah_armada": 8,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "2",
+        "nama_trayek": "TERMINAL CIKURUBUK – NYANTONG",
+        "status": "NON AKTIF",
+        "jumlah_armada": 41,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "3",
+        "nama_trayek": "TERMINAL PANCASILA – MUNCANG – REST AREA URUG",
+        "status": "AKTIF",
+        "jumlah_armada": 37,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "3",
+        "nama_trayek": "TERMINAL PANCASILA – MUNCANG – REST AREA URUG",
+        "status": "NON AKTIF",
+        "jumlah_armada": 85,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "4",
+        "nama_trayek": "TERMINAL PANCASILA – CIKADONGDONG",
+        "status": "AKTIF",
+        "jumlah_armada": 48,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "4",
+        "nama_trayek": "TERMINAL PANCASILA – CIKADONGDONG",
+        "status": "NON AKTIF",
+        "jumlah_armada": 44,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "5",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA",
+        "status": "AKTIF",
+        "jumlah_armada": 49,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "5",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA",
+        "status": "NON AKTIF",
+        "jumlah_armada": 92,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "6",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA VIA LEUWIDAHU",
+        "status": "AKTIF",
+        "jumlah_armada": 12,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "6",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA VIA LEUWIDAHU",
+        "status": "NON AKTIF",
+        "jumlah_armada": 9,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "7",
+        "nama_trayek": "TERMINAL CIKURUBUK – KARANGRESIK",
+        "status": "AKTIF",
+        "jumlah_armada": 28,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "7",
+        "nama_trayek": "TERMINAL CIKURUBUK – KARANGRESIK",
+        "status": "NON AKTIF",
+        "jumlah_armada": 35,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "8",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA VIA CILEMBANG",
+        "status": "AKTIF",
+        "jumlah_armada": 8,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "8",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA VIA CILEMBANG",
+        "status": "NON AKTIF",
+        "jumlah_armada": 52,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "9",
+        "nama_trayek": "TERMINAL PANCASILA – CIGEUREUNG",
+        "status": "AKTIF",
+        "jumlah_armada": 10,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "9",
+        "nama_trayek": "TERMINAL PANCASILA – CIGEUREUNG",
+        "status": "NON AKTIF",
+        "jumlah_armada": 17,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "09 A",
+        "nama_trayek": "TERMINAL CIKURUBUK – PERUM SIRNAGALIH",
+        "status": "AKTIF",
+        "jumlah_armada": 16,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "09 A",
+        "nama_trayek": "TERMINAL CIKURUBUK – PERUM SIRNAGALIH",
+        "status": "NON AKTIF",
+        "jumlah_armada": 16,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "10",
+        "nama_trayek": "TERMINAL INDIHIANG – GEGERNOONG",
+        "status": "AKTIF",
+        "jumlah_armada": 11,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "10",
+        "nama_trayek": "TERMINAL INDIHIANG – GEGERNOONG",
+        "status": "NON AKTIF",
+        "jumlah_armada": 56,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "11",
+        "nama_trayek": "TERMINAL PANCASILA – CIPEUSAR",
+        "status": "AKTIF",
+        "jumlah_armada": 13,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "11",
+        "nama_trayek": "TERMINAL PANCASILA – CIPEUSAR",
+        "status": "NON AKTIF",
+        "jumlah_armada": 6,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "12",
+        "nama_trayek": "TERMINAL PANCASILA – AWILUAR",
+        "status": "AKTIF",
+        "jumlah_armada": 14,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "12",
+        "nama_trayek": "TERMINAL PANCASILA – AWILUAR",
+        "status": "NON AKTIF",
+        "jumlah_armada": 9,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "012 A",
+        "nama_trayek": "TERMINAL PANCASILA – GOBANG",
+        "status": "AKTIF",
+        "jumlah_armada": 0,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "012 A",
+        "nama_trayek": "TERMINAL PANCASILA – GOBANG",
+        "status": "NON AKTIF",
+        "jumlah_armada": 2,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "13",
+        "nama_trayek": "TERMINAL CIKURUBUK – CIBUNIGEULIS",
+        "status": "AKTIF",
+        "jumlah_armada": 11,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "13",
+        "nama_trayek": "TERMINAL CIKURUBUK – CIBUNIGEULIS",
+        "status": "NON AKTIF",
+        "jumlah_armada": 36,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "14",
+        "nama_trayek": "TERMINAL CIKURUBUK – ASTA",
+        "status": "AKTIF",
+        "jumlah_armada": 6,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "14",
+        "nama_trayek": "TERMINAL CIKURUBUK – ASTA",
+        "status": "NON AKTIF",
+        "jumlah_armada": 10,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "15",
+        "nama_trayek": "TERMINAL INDIHIANG – PAMIPIRAN – REST AREA URUG",
+        "status": "AKTIF",
+        "jumlah_armada": 11,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "15",
+        "nama_trayek": "TERMINAL INDIHIANG – PAMIPIRAN – REST AREA URUG",
+        "status": "NON AKTIF",
+        "jumlah_armada": 20,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "16",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA VIA PERUM BUMI RESIK PANGLAYUNGAN",
+        "status": "AKTIF",
+        "jumlah_armada": 1,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "16",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA VIA PERUM BUMI RESIK PANGLAYUNGAN",
+        "status": "NON AKTIF",
+        "jumlah_armada": 20,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "17",
+        "nama_trayek": "TERMINAL PANCASILA - SINDANGGALIH",
+        "status": "AKTIF",
+        "jumlah_armada": 18,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "17",
+        "nama_trayek": "TERMINAL PANCASILA - SINDANGGALIH",
+        "status": "NON AKTIF",
+        "jumlah_armada": 17,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "18",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL CIKURUBUK",
+        "status": "AKTIF",
+        "jumlah_armada": 9,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "18",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL CIKURUBUK",
+        "status": "NON AKTIF",
+        "jumlah_armada": 16,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "19",
+        "nama_trayek": "TERMINAL CIKURUBUK – PERUM KOTA BARU",
+        "status": "AKTIF",
+        "jumlah_armada": 6,
+        "satuan": "UNIT",
+        "tahun": 2022
+      },
+      {
+        "kode_trayek": "19",
+        "nama_trayek": "TERMINAL CIKURUBUK – PERUM KOTA BARU",
+        "status": "NON AKTIF",
+        "jumlah_armada": 12,
+        "satuan": "UNIT",
+        "tahun": 2022
+      }
+    ]
+  },
+  {
+    "judul": "Daftar Trayek Angkutan Umum Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/daftar-trayek-angkutan-umum-di-kota-tasikmalaya",
+    "total_baris": 16,
+    "ringkasan_total": {},
+    "data": [
+      {
+        "kode_trayek": "1",
+        "nama_trayek": "TERMINAL CIKURUBUK – TERMINAL CIBEUREUM",
+        "rute": "TERMINAL CIKURUBUK – JL. RESIDEN ARDIWINANGUN – BELOK KANAN JL. SITU GEDE – JL. PASEH – BELOK KIRI JL. VETERAN – BELOK KANAN JL. CIHIDEUNG BALONG – BELOK KANAN JL. KHZ. MUSTOFA – BELOK KIRI JL. TENTARA PELAJAR – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. JENDERAL A. YANI – TERMINAL PANCASILA – JL. PANCASILA – BELOK KIRI JL. SUTISNA SENJAYA – JL. GARUDA – JL. LETKOL BASYIR SURYA – TERMINAL CIBEUREUM – JL. LETKOL BASYIR SURYA – JL. GARUDA – JL. SUTISNA SENJAYA – JL. OTO ISKANDAR DINATA – BELOK KANAN JL. DR. SUKARJO – BELOK KIRI JL. GALUNGGUNG – LURUS JL. BANTAR – BELOK KIRI JL. CIEUNTEUNG – BELOK KANAN JL. LETKOL RE. JAELANI – JL. RAYA TIMUR CIKURUBUK – BELOK KANAN JL. A. H. WITONO – TERMINAL CIKURUBUK.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "2",
+        "nama_trayek": "TERMINAL CIKURUBUK – NYANTONG",
+        "rute": "TERMINAL CIKURUBUK – JL. RESIDEN ARDIWINANGUN – BELOK KANAN JL. SITU GEDE – BELOK KIRI JL. LETKOL RE. JAELANI – BELOK KANAN JL. CIEUNTEUNG – BELOK KANAN JL. BEBEDILAN – JL. JIWA BESAR – BELOK KIRI JL. PASEH – BELOK KIRI JL. VETERAN – BELOK KANAN JL. CIHIDEUNG BALONG – BELOK KANAN JL. KHZ. MUSTOFA – BELOK KIRI JL. SILIWANGI – NYANTONG – JL. SILIWANGI – JL. BENDA – BELOK KIRI JL. SUTISNA SENJAYA – JL. OTO ISKANDAR DINATA – BELOK KANAN JL. DR. SUKARJO – SIMPANG LIMA – BELOK KIRI JL. KAPTEN NASEH – BELOK KIRI JL. MITRA BATIK – BELOK KANAN JL. BANTAR – BELOK KIRI JL. CIEUNTEUNG – BELOK KANAN JL. LETKOL RE. JAELANI – JL. RAYA TIMUR CIKURUBUK – BELOK KANAN JL. A. H. WITONO – TERMINAL CIKURUBUK.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "3",
+        "nama_trayek": "TERMINAL PANCASILA – MUNCANG – REST AREA URUG",
+        "rute": "TERMINAL PANCASILA – JL. PANCASILA – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. TANUWIJAYA – BELOK KANAN JL. RUMAH SAKIT UMUM – BELOK KIRI JL. TENTARA PELAJAR – BELOK KIRI JL. KHZ. MUSTOFA – JL. PERINTIS KEMERDEKAAN – JL. SYEH ADBUL MUHYI – MUNCANG – REST AREA URUG – JL. SYEH ABDUL MUHYI – MUNCANG –JL. PERINTIS KEMERDEKAAN – JL. KHZ. MUSTOFA – BELOK KIRI JL. NAGARAWANGI – BELOK KANAN JL. VETERAN – BELOK KANAN JL. CIHIDEUNG BALONG – BELOK KANAN JL. KHZ. MUSTOFA – BELOK KIRI JL. TENTARA PELAJAR – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. JENDERAL A. YANI – TERMINAL PANCASILA.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "4",
+        "nama_trayek": "TERMINAL PANCASILA – CIKADONGDONG",
+        "rute": "TERMINAL PANCASILA – JL. PANCASILA – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. TANUWIJAYA – BELOK KANAN JL. RUMAH SAKIT UMUM – BELOK KIRI JL. TENTARA PELAJAR – JL. NAGARAWANGI – JL. PASEH – BELOK KANAN JL. SL. TOBING – BELOK KANAN JL. ABR – TERMINAL CIKURUBUK – BELOK KANAN JL. RESIDEN ARDIWINANGUN – BELOK KIRI JL. BRIGJEN SUTOKO – MP K.H.Z MUSTOFA – BELOK KANAN JL. JENDERAL A. H. NASUTION – CIKADONGDONG – JL. JENDERAL A. H. NASUTION – MP K.H.Z MUSTOFA – JL. BRIGJEN SUTOKO – JL. RESIDEN ARDIWINANGUN – BELOK KANAN JL. SITU GEDE – BELOK KANAN JL. RAYA TIMUR CIKURUBUK – BELOK KANAN JL. A. H. WITONO – TERMINAL CIKURUBUK – JL. ABR – BELOK KIRI JL. SL. TOBING – BELOK KIRI JL. PASEH – BELOK KIRI JL. VETERAN – BELOK KANAN JL. CIHIDEUNG BALONG – BELOK KANAN JL. KHZ. MUSTOFA – BELOK KIRI JL. TENTARA PELAJAR – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. A. YANI – TERMINAL PANCASILA.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "5",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA",
+        "rute": "TERMINAL INDIHIANG – BELOK KANAN JL. LINGKAR LUAR TERMINAL – BELOK KIRI JL. WASITA KUSUMAH – (KHUSUS PARAKANHONJE BELOK KIRI JL. MAYJEN IBRAHIM ADJI – BELOK KIRI PARAKANHONJE) BELOK KANAN JL. MAYJEN IBRAHIM AJI – JL. RE. MARTADINATA – BELOK KANAN JL. MITRA BATIK – BELOK KIRI JL. GALUNGGUNG – JL. DEWI SARTIKA – BELOK KANAN RAA. WIRATANUNINGRAT – BELOK KIRI JL. KOMIR KARTAMAN – BELOK KANAN JL. JENDERAL A. YANI –TERMINAL PANCASILA – JL. PANCASILA – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. TANUWIJAYA – BELOK KANAN JL. RUMAH SAKIT UMUM – BELOK KANAN JL. TENTARA PELAJAR – BELOK KIRI JL. OTO ISKANDAR DINATA – BELOK KANAN JL. DR. SUKARJO – BELOK KIRI JL. GALUNGGUNG – BELOK KIRI JL. GUNUNG SABEULAH – BELOK KANAN JL. SUKALAYA I – BELOK KANAN JL. SUKALAYA BARAT – BELOK KANAN JL. BANTAR – BELOK KIRI JL. MITRA BATIK – BELOK KIRI JL. RE. MARTADINATA – JL. MAYJEN IBRAHIM AJI – BELOK KIRI JL. MANG KOKO – BELOK KIRI JL. WASITA KUSUMAH – BELOK KANAN JL. LINGKAR LUAR TERMINAL – TERMINAL INDIHIANG.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "6",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA VIA LEUWIDAHU",
+        "rute": "TERMINAL INDIHIANG – BELOK KIRI JL. LINGKAR LUAR TERMINAL – BELOK KANAN JL. WASITA KUSUMAH – JL. LETNAN HARUN – BELOK KIRI JL. SUKARINDIK – BELOK KIRI JL. RE. MARTADINATA – JL. IBRAHIM AJI - BELOK KANAN JL. LEUWIDAHU – JL.CINEHEL – JL. MITRA BATIK – BELOK KIRI JL. GALUNGGUNG – JL. DEWI SARTIKA – BELOK KANAN JL. RAA. WIRATANUNINGRAT – BELOK KIRI JL. MERDEKA – BELOK KIRI JL. JENDERAL A. YANI –TERMINAL PANCASILA – JL. PANCASILA – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. TANUWIJAYA – BELOK KANAN JL. RUMAH SAKIT UMUM – BELOK KANAN JL. TENTARA PELAJAR – BELOK KIRI JL. OTO ISKANDAR DINATA – BELOK KANAN JL. DR. SUKARJO – BELOK KIRI JL. GALUNGGUNG – BELOK KIRI JL. GUNUNG SABEULAH – BELOK KANAN JL. SUKALAYA I – BELOK KANAN JL. SUKALAYA BARAT – BELOK KANAN JL. BANTAR – BELOK KIRI JL. MITRA BATIK – JL. CINEHEL BELOK KIRI LEUWIDAHU – JL.LEUWIDAHU – BELOK KIRI JL. IBRAHIM AJI – JL. RE. MARTADINATA – BELOK KANAN JL. SUKARINDIK – BELOK KANAN JL. LETNAN HARUN – JL. WASITA KUSUMAH – BELOK KIRI JL. LINGKAR LUAR TERMINAL – TERMINAL INDIHIANG.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "7",
+        "nama_trayek": "TERMINAL CIKURUBUK – KARANGRESIK",
+        "rute": "TERMINAL CIKURUBUK – JL. RESIDEN ARDIWINANGUN BELOK KANAN JL. SITU GEDE BELOK KIRI JL. LETKOLL RE. JAELANI – BELOK KANAN JL. CIEUNTENG – BELOK KIRI JL. PASAR BARU (BELAKANG MAYASARI PLAZA) – JL.PASAR BARU II BELOK KIRI JL.PASAR WETAN – JL. GUNUNG SABEULAH – JL. MITRA BATIK – BELOK KANAN JL. RE. MARTADINATA – SIMPANG LIMA – BELOK KIRI JL. DR. MOCH. HATTA – KARANGRESIK – JL. RAYA CIAMIS – SINDANGKASIH – JL. RAYA CIAMIS – KARANG RESIK – JL. DR. MOCH. HATTA – BELOK KIRI JL. JENDERAL A. YANI – TERMINAL PANCASILA – JL. PANCASILA – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. TANUWIJAYA – BELOK KANAN JL. RUMAH SAKIT UMUM – BELOK KANAN JL. TENTARA PELAJAR – BELOK KIRI JL. OTO ISKANDAR DINATA – BELOK KANAN JL. DR. SUKARJO – BELOK KIRI JL. GALUNGGUNG – BELOK KIRI JL. GUNUNG SABEULAH – BELOK KANAN JL. SUKALAYA – BELOK KIRI JL. SUKALAYA BARAT – BELOK KANAN JL. CIEUNTEUNG – BELOK KIRI JL. LETKOL RE. JAELANI – JL. RAYA TIMUR CIKURUBUK – BELOK KANAN JL. A.H.WITONO – TERMINAL CIKURUBUK.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "8",
+        "nama_trayek": "TERMINAL INDIHIANG – TERMINAL PANCASILA VIA CILEMBANG",
+        "rute": "TERMINAL INDIHIANG – BELOK KIRI JL. LINGKAR LUAR TERMINAL – BELOK KANAN JL. WASITA KUSUMAH – JL.LETNAN HARUN - BELOK KANAN JL.IR.H.DJUANDA – CILEMBANG - JL. CILEMBANG – BELOK KANAN JL.PERTANIAN BELOK KIRI JL.EZ.MUTAQIN – BELOK KIRI JL. SITU GEDE BELOK KIRI - JL. RE.JAELANI – BELOK KANAN JL. CIEUNTEUNG – BELOK KANAN JL. BEBEDILAN – JL. JIWA BESAR – BELOK KIRI JL. PASEH – BELOK KIRI JL. VETERAN – BELOK KANAN JL. CIHIDEUNG BALONG – BELOK KANAN JL. KHZ. MUSTOFA – BELOK KIRI JL. TENTARA PELAJAR – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. JENDERAL A. YANI –TERMINAL PANCASILA – JL. PANCASILA – BELOK KANAN JL. SUTISNA SENJAYA – JL. OTO ISKANDAR DINATA – BELOK KANAN JL. RAA. WIRATANUNINGRAT – JL. CIMULU – SIMPANG LIMA – JL. RE. MARTADINATA – BELOK KIRI JL. IR. H. DJUANDA – BELOK KANAN JL. LETNAN HARUN – JL. WASITA KUSUMAH – BELOK KIRI JL. LINGKAR LUAR TERMINAL - TERMINAL INDIHIANG.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "9",
+        "nama_trayek": "TERMINAL PANCASILA – CIGEUREUNG",
+        "rute": "TERMINAL PANCASILA – JL. PANCASILA – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KIRI JL. TANUWIJAYA – BELOK KANAN JL. RUMAH SAKIT UMUM – BELOK KANAN JL. TENTARA PELAJAR – BELOK KIRI JL. OTO ISKANDAR DINATA – BELOK KANAN JL. DR. SUKARJO – BELOK KIRI JL. GALUNGGUNG – BELOK KIRI JL. GUNUNG SABEULAH – BELOK KANAN JL. SUKALAYA – BELOK KANAN JL. SUKALAYA BARAT – BELOK KANAN JL. BANTAR – BELOK KIRI JL.MITRA BATIK – JL.CINEHEL – CIGEUREUNG – BENDA - PERUM CISALAK – BELOK KANAN JL. CISALAK – BELOK KANAN JL. DR. MOCH. HATTA – SIMPANG LIMA – BELOK KIRI JL. CIMULU – JL. RAA. WIRATANUNINGRAT – BELOK KIRI JL. MERDEKA – BELOK KIRI JL. JENDERAL A. YANI – TERMINAL PANCASILA.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "09 A",
+        "nama_trayek": "TERMINAL CIKURUBUK – PERUM SIRNAGALIH",
+        "rute": "TERMINAL CIKURUBUK – JL. RESIDEN ARDIWINANGUN BELOK KANAN JL.SITU GEDE BELOK KIRI – JL. RE. JAELANI – BELOK KANAN JL. CIEUNTEUNG – BELOK KIRI JL. SUKALAYA BARAT – BELOK KANAN JL. BANTAR – BELOK KIRI JL. MITRA BATIK – JL. CINEHEL – CIGEUREUNG – PAUJAN – PARAKANYASAG – PERUM SIRNAGALIH – JL. PARAKANYASAG – PAUJAN – CIGEUREUNG – JL. CINEHEL – JL. MITRA BATIK – JL. GUNUNG SABEULAH – BELOK KANAN JL. SUKALAYA – BELOK KIRI JL. SUKALAYA BARAT – BELOK KANAN JL. CIEUNTEUNG – JL. LETKOL RE. JAELANI – JL. RAYA TIMUR CIKURUBUK BELOK KANAN JL. A.H.WITONO – TERMINAL CIKURUBUK.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "10",
+        "nama_trayek": "TERMINAL INDIHIANG – GEGERNOONG",
+        "rute": "TERMINAL INDIHIANG – BELOK KANAN JL. LINGKAR LUAR TERMINAL –BELOK KANAN JL. WASITA KUSUMAH – JL. LETNAN HARUN – BELOK KANAN JL. IR. H. DJUANDA – MP.KHZ.MUSTOPA - BELOK KIRI JL. SL. TOBING – BELOK KANAN JL. PERINTIS KEMERDEKAAN – BELOK KIRI JL. TAMANSARI – GEGERNOONG – JL. TAMANSARI – BELOK KANAN JL. PERINTIS KEMERDEKAAN – BELOK KIRI JL. SL. TOBING – BELOK KANAN JL. LUKMANUL HAKIM – JL. CIGARAJA –BELOK KANAN JL. PASEH – BELOK KIRI JL. VETERAN – BELOK KIRI JL. PASAR REL – BELOK KIRI JL. CEMPAKAWARNA – BELOK KANAN JL.JIWA BESAR – BELOK KIRI JL.GUNUNG KONENG – BELOK KIRI JL.LETKOL.RE.JAELANI – JL. RAYA TIMUR CIKURUBUK – BELOK KANAN A.H. WITONO - TERMINAL CIKURUBUK - JL. RESIDEN ARDIWINAGUN – BELOK KIRI JL.CILINGGA – BELOK KANAN JL. IR.H.DJUANDA – JL. LETNAN HARUN – JL. WASITA KUSUMAH – JL. LINGKAR LUAR TERMINAL – TERMINAL INDIHIANG.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "11",
+        "nama_trayek": "TERMINAL PANCASILA – CIPEUSAR",
+        "rute": "TERMINAL PANCASILA – JL.PANCASILA – BELOK KANAN JL.SUTISNA SENJAYA – JL.OTTO ISKANDARDINATA – BELOK KANAN JL.DR.SUKARJO – BELOK KANAN JL.DEWI SARTIKA – BELOK KANAN JL. RAA.WIRATANUNINGRAT – BELOK KIRI JL.MERDEKA -BELOK KIRI JL. JENDERAL A. YANI – BELOK KANAN JL. PADASUKA – NAGRAK – CIMERAK – DALEUM – SUKABETAH – PERUM SUKAMENAK – GN. PENDEY – NAGROG – BENTENG – GOLEMPANG – PASIRJAYA – PASIR ANGIN – CIPEUSAR – PASIRANGIN – PASIRJAYA– GOLEMPANG – BENTENG – NAGROG – GN. PEUNDEUY – PERUM SUKAMENAK – SUKABETAH – DALEUM – CIMERAK – NAGRAK – JL. PADASUKA – BELOK KIRI JL. JENDERAL A. YANI – TERMINAL PANCASILA.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "12",
+        "nama_trayek": "TERMINAL PANCASILA – AWILUAR",
+        "rute": "TERMINAL PANCASILA – JL. PANCASILA – JL. BEBEDAHAN – BELOK KIRI BOJONG NANGKA – DEPOK – CIBODAS – PURBARATU – AWILUAR -JL. BEBEDAHAN – BELOK KANAN JL. SUTISNA SENJAYA – JL. OTO ISKANDAR DINATA – BELOK KANAN JL. DR. SUKARJO – BELOK KANAN JL. DEWI SARTIKA – JL. RAA. WIRATANUNINGRAT – BELOK KIRI JL. MERDEKA – BELOK KIRI JL. A. YANI - TERMINAL PANCASILA.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "012 A",
+        "nama_trayek": "TERMINAL PANCASILA – GOBANG",
+        "rute": "TERMINAL PANCASILA – JL. PANCASILA – LURUS JL. BEBEDAHAN – PURBARATU – SINGKUP – GOBANG – SINGKUP – PURBARATU – JL BEBEDAHAN – BELOK KIRI JL. PANCASILA – BELOK KANAN JL. SUTISNA SENJAYA – BELOK KANAN JL. JENDERAL A. YANI – TERMINAL PANCASILA.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "13",
+        "nama_trayek": "TERMINAL CIKURUBUK – CIBUNIGEULIS",
+        "rute": "TERMINAL CIKURUBUK – JL. RESIDEN ARDIWINANGUN BELOK KANAN JL. SITU GEDE – JL. PASEH – BELOK KIRI JL. VETERAN – BELOK KIRI JL. PASAR KIDUL – BELOK KIRI JL. CIEUNTEUNG – BELOK KIRI JL. BANTAR – BELOK KIRI JL. SINDANGJAYA – BELOK KANAN JL. CILEMBANG – BELOK KIRI JL.EZ.MUTAQIN – BELOK KIRI JL. SITU GEDE – BELOK KANAN JL. RAYA TIMUR CIKURUBUK – BELOK KANAN JL.A.H.WITONO TERMINAL CIKURUBUK – JL. RESIDEN ARDIWINANGUN BELOK KIRI JL.MAYA GRAHA - BELOK KANAN JL. IR. H. DJUANDA – BELOK KIRI JL. BANTARSARI – PASANGGRAHAN - CIBUNIGEULIS – JL. BANTARSARI – BELOK KANAN JL. IR. H. DJUANDA – BELOK KIRI JL. MAYAGRAHA BELOK KANAN JL. RESIDEN ARDIWINANGUN – TERMINAL CIKURUBUK.",
+        "tahun": 2025
+      },
+      {
+        "kode_trayek": "14",
+        "nama_trayek": "TERMINAL CIKURUBUK – ASTA",
+        "rute": "TERMINAL CIKURUBUK - JL. BRIGJEN SUTOKO – SIMPANG LIMA LINGGAJAYA – JL. SEWAKA – BELOK KANAN JL. GUNUNG JEMBAR – BELOK KANAN JL. SAGULING – BELOK KIRI JL. GUNUNG SUBANG – GENTENG – BELOK KANAN JL. CIBEUTI BELOK KANAN SELAAWI – BELOK KANAN CIJERUK – BELOK KIRI CIHONJE – BELOK KIRI CIJERAH – BELOK KIRI KARANGANYAR – CONDONG – ASTA – SAYURAN (SUKAMENAK) – ASTA – CONDONG – BELOK KANAN KARANGANYAR – BELOK KANAN CIHONJE – BELOK KIRI CIJERUK – BELOK KIRI SELAAWI – BELOK KIRI JL. CIBEUTI – BELOK KIRI GENTENG – GUNUNG SUBANG – BELOK KANAN JL. SAGULING – BELOK KIRI JL. GUNUNG JEMBAR – BELOK KIRI JL. SEWAKA – SIMPANG LIMA LINGGAJAYA – JL. BRIGJEN SUTOKO – TERMINAL CIKURUBUK.",
+        "tahun": 2025
+      }
+    ]
+  },
+  {
+    "judul": "Jumlah Objek Wisata & Kunjungan Wisata Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-objek-wisata-di-kota-tasikmalaya",
+    "total_baris": 1,
+    "ringkasan_total": {
+      "jumlah_objek_wisata": 53
+    },
+    "data": [
+      {
+        "jumlah_objek_wisata": 53,
+        "satuan": "UNIT",
+        "tahun": 2025
+      }
+    ]
+  },
+  {
+    "judul": "Jumlah Kunjungan Wisata Kota Tasikmalaya",
+    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-kunjungan-wisata",
+    "total_baris": 1,
+    "ringkasan_total": {
+      "jumlah_kunjungan_wisata": 667484
+    },
+    "data": [
+      {
+        "jumlah_kunjungan_wisata": 667484,
+        "satuan": "orang",
+        "tahun": 2025
+      }
+    ]
+  },
+  {
     "judul": "Lokasi Parkir Resmi Kota Tasikmalaya",
     "sumber": "https://opendata.tasikmalayakota.go.id/dataset/lokasi-parkir-di-kota-tasikmalaya",
     "total_baris": 30,
+    "ringkasan_total": {},
     "data": [
       {
         "lokasi": "JL. KHZ. MUSTOFA",
@@ -160,6 +741,9 @@
     "judul": "Sentra & Unit Usaha Komoditas Unggulan UMKM",
     "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-unit-usaha-industri-komoditas-unggulan-berdasarkan-jenis-komoditas-di-kota-tasikmalaya",
     "total_baris": 9,
+    "ringkasan_total": {
+      "jumlah_usaha": 13485
+    },
     "data": [
       {
         "jenis_komoditas": "BORDIR",
@@ -213,359 +797,6 @@
         "jenis_komoditas": "KONVEKSI",
         "jumlah_usaha": 358,
         "satuan": "UNIT USAHA",
-        "tahun": 2025
-      }
-    ]
-  },
-  {
-    "judul": "Jumlah Ibu Hamil Berdasarkan Puskesmas di Kota Tasikmalaya",
-    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-ibu-hamil-berdasarkan-puskesmas-di-kota-tasikmalaya-2",
-    "total_baris": 12,
-    "data": [
-      {
-        "kode_kecamatan": 3278010,
-        "nama_kecamatan": "KAWALU",
-        "puskesmas": "KAWALU",
-        "jumlah_ibu_hamil": 499,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278010,
-        "nama_kecamatan": "KAWALU",
-        "puskesmas": "KARANGANYAR",
-        "jumlah_ibu_hamil": 512,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278010,
-        "nama_kecamatan": "KAWALU",
-        "puskesmas": "URUG",
-        "jumlah_ibu_hamil": 564,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278020,
-        "nama_kecamatan": "TAMANSARI",
-        "puskesmas": "TAMANSARI",
-        "jumlah_ibu_hamil": 694,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278020,
-        "nama_kecamatan": "TAMANSARI",
-        "puskesmas": "SANGKALI",
-        "jumlah_ibu_hamil": 522,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278030,
-        "nama_kecamatan": "CIBEUREUM",
-        "puskesmas": "CIBEUREUM",
-        "jumlah_ibu_hamil": 664,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278030,
-        "nama_kecamatan": "CIBEUREUM",
-        "puskesmas": "KERSANAGARA",
-        "jumlah_ibu_hamil": 495,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278031,
-        "nama_kecamatan": "PURBARATU",
-        "puskesmas": "PURBARATU",
-        "jumlah_ibu_hamil": 759,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278040,
-        "nama_kecamatan": "TAWANG",
-        "puskesmas": "TAWANG",
-        "jumlah_ibu_hamil": 458,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278040,
-        "nama_kecamatan": "TAWANG",
-        "puskesmas": "KAHURIPAN",
-        "jumlah_ibu_hamil": 532,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278050,
-        "nama_kecamatan": "CIHIDEUNG",
-        "puskesmas": "CIHIDEUNG",
-        "jumlah_ibu_hamil": 647,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278050,
-        "nama_kecamatan": "CIHIDEUNG",
-        "puskesmas": "CILEMBANG",
-        "jumlah_ibu_hamil": 628,
-        "satuan": "ORANG",
-        "tahun": 2024
-      }
-    ]
-  },
-  {
-    "judul": "Jumlah Penduduk yang Memiliki Akses Air Minum Berkualitas (Layak) Berdasarkan Puskesmas di Kota Tasikmalaya",
-    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-penduduk-yang-memiliki-akses-air-minum-berkualitas-layak-berdasarkan-puskesmas-di-kota-tasikmalaya",
-    "total_baris": 14,
-    "data": [
-      {
-        "kode_kecamatan": 3278010,
-        "nama_kecamatan": "KAWALU",
-        "puskesmas": "KAWALU",
-        "jumlah_penduduk": 30805,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278010,
-        "nama_kecamatan": "KAWALU",
-        "puskesmas": "KARANGANYAR",
-        "jumlah_penduduk": 23515,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278010,
-        "nama_kecamatan": "KAWALU",
-        "puskesmas": "URUG",
-        "jumlah_penduduk": 32468,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278020,
-        "nama_kecamatan": "TAMANSARI",
-        "puskesmas": "TAMANSARI",
-        "jumlah_penduduk": 37298,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278020,
-        "nama_kecamatan": "TAMANSARI",
-        "puskesmas": "SANGKALI",
-        "jumlah_penduduk": 29368,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278030,
-        "nama_kecamatan": "CIBEUREUM",
-        "puskesmas": "CIBEUREUM",
-        "jumlah_penduduk": 38443,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278030,
-        "nama_kecamatan": "CIBEUREUM",
-        "puskesmas": "KERSANAGARA",
-        "jumlah_penduduk": 28293,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278031,
-        "nama_kecamatan": "PURBARATU",
-        "puskesmas": "PURBARATU",
-        "jumlah_penduduk": 39357,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278040,
-        "nama_kecamatan": "TAWANG",
-        "puskesmas": "TAWANG",
-        "jumlah_penduduk": 16651,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278040,
-        "nama_kecamatan": "TAWANG",
-        "puskesmas": "KAHURIPAN",
-        "jumlah_penduduk": 32628,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278050,
-        "nama_kecamatan": "CIHIDEUNG",
-        "puskesmas": "CIHIDEUNG",
-        "jumlah_penduduk": 28686,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278050,
-        "nama_kecamatan": "CIHIDEUNG",
-        "puskesmas": "CILEMBANG",
-        "jumlah_penduduk": 29014,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278060,
-        "nama_kecamatan": "MANGKUBUMI",
-        "puskesmas": "MANGKUBUMI",
-        "jumlah_penduduk": 34253,
-        "satuan": "JIWA",
-        "tahun": 2023
-      },
-      {
-        "kode_kecamatan": 3278060,
-        "nama_kecamatan": "MANGKUBUMI",
-        "puskesmas": "SAMBONGPARI",
-        "jumlah_penduduk": 39398,
-        "satuan": "JIWA",
-        "tahun": 2023
-      }
-    ]
-  },
-  {
-    "judul": "Jumlah Kematian Selama Pengobatan Tuberkulosis Berdasarkan Puskesmas di Kota Tasikmalaya",
-    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-kematian-selama-pengobatan-tuberkulosis-berdasarkan-puskesmas-di-kota-tasikmalaya",
-    "total_baris": 14,
-    "data": [
-      {
-        "kode_kecamatan": 3278010,
-        "nama_kecamatan": "KAWALU",
-        "puskesmas": "KAWALU",
-        "jumlah_kematian": 3,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278010,
-        "nama_kecamatan": "KAWALU",
-        "puskesmas": "KARANGANYAR",
-        "jumlah_kematian": 2,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278010,
-        "nama_kecamatan": "KAWALU",
-        "puskesmas": "URUG",
-        "jumlah_kematian": 0,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278020,
-        "nama_kecamatan": "TAMANSARI",
-        "puskesmas": "TAMANSARI",
-        "jumlah_kematian": 6,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278020,
-        "nama_kecamatan": "TAMANSARI",
-        "puskesmas": "SANGKALI",
-        "jumlah_kematian": 0,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278030,
-        "nama_kecamatan": "CIBEUREUM",
-        "puskesmas": "CIBEUREUM",
-        "jumlah_kematian": 4,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278030,
-        "nama_kecamatan": "CIBEUREUM",
-        "puskesmas": "KERSANAGARA",
-        "jumlah_kematian": 0,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278031,
-        "nama_kecamatan": "PURBARATU",
-        "puskesmas": "PURBARATU",
-        "jumlah_kematian": 7,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278040,
-        "nama_kecamatan": "TAWANG",
-        "puskesmas": "TAWANG",
-        "jumlah_kematian": 2,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278040,
-        "nama_kecamatan": "TAWANG",
-        "puskesmas": "KAHURIPAN",
-        "jumlah_kematian": 5,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278050,
-        "nama_kecamatan": "CIHIDEUNG",
-        "puskesmas": "CIHIDEUNG",
-        "jumlah_kematian": 0,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278050,
-        "nama_kecamatan": "CIHIDEUNG",
-        "puskesmas": "CILEMBANG",
-        "jumlah_kematian": 2,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278060,
-        "nama_kecamatan": "MANGKUBUMI",
-        "puskesmas": "MANGKUBUMI",
-        "jumlah_kematian": 3,
-        "satuan": "ORANG",
-        "tahun": 2024
-      },
-      {
-        "kode_kecamatan": 3278060,
-        "nama_kecamatan": "MANGKUBUMI",
-        "puskesmas": "SAMBONGPARI",
-        "jumlah_kematian": 3,
-        "satuan": "ORANG",
-        "tahun": 2024
-      }
-    ]
-  },
-  {
-    "judul": "Jumlah UMKM di Kota Tasikmalaya",
-    "sumber": "https://opendata.tasikmalayakota.go.id/dataset/jumlah-umkm-di-kota-tasikmalaya",
-    "total_baris": 1,
-    "data": [
-      {
-        "jumlah_umkm": 60640,
-        "satuan": "USAHA",
         "tahun": 2025
       }
     ]

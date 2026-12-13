@@ -1,12 +1,16 @@
 import json
 import time
 import urllib.request
-import urllib.parse
 
 BASE_API = "https://opendata.tasikmalayakota.go.id/api"
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) NITI-Tasikmalaya/1.0"}
 
 TARGET_SLUGS = [
+    ("Jumlah Penduduk Berdasarkan Kecamatan Kota Tasikmalaya", "jumlah-penduduk-berdasarkan-kecamatan-di-kota-tasikmalaya"),
+    ("Jumlah Armada Angkutan Umum per Trayek Kota Tasikmalaya", "jumlah-armada-mobil-penumpang-umum-berdasarkan-trayek-dan-status-armada-di-kota-tasikmalaya"),
+    ("Daftar Trayek Angkutan Umum Kota Tasikmalaya", "daftar-trayek-angkutan-umum-di-kota-tasikmalaya"),
+    ("Jumlah Objek Wisata & Kunjungan Wisata Kota Tasikmalaya", "jumlah-objek-wisata-di-kota-tasikmalaya"),
+    ("Jumlah Kunjungan Wisata Kota Tasikmalaya", "jumlah-kunjungan-wisata"),
     ("Daftar Puskesmas Kota Tasikmalaya", "jumlah-lahir-hidup-berdasarkan-puskesmas-dan-jenis-kelamin-di-kota-tasikmalaya"),
     ("Lokasi Parkir Resmi Kota Tasikmalaya", "lokasi-parkir-di-kota-tasikmalaya"),
     ("Sentra & Unit Usaha Komoditas Unggulan UMKM", "jumlah-unit-usaha-industri-komoditas-unggulan-berdasarkan-jenis-komoditas-di-kota-tasikmalaya"),
@@ -20,76 +24,58 @@ def get_json(url):
 
 def main():
     hasil_opendata = []
-    # Cari juga dataset dinamis lewat endpoint pencarian jika tersedia
-    kandidat = list(TARGET_SLUGS)
-    for kw in ["puskesmas", "pasar", "umkm"]:
-        for ep in [f"{BASE_API}/datasets?search={kw}&limit=5", f"{BASE_API}/dataset?search={kw}&limit=5"]:
-            try:
-                res = get_json(ep)
-                rows = res.get("data") if isinstance(res, dict) else res
-                if isinstance(rows, list):
-                    for row in rows[:3]:
-                        slug = row.get("slug")
-                        name = row.get("name") or row.get("title") or slug
-                        if slug and all(s[1] != slug for s in kandidat):
-                            kandidat.append((name, slug))
-                break
-            except Exception:
-                continue
-
-    for judul, slug in kandidat[:8]:
-        print(f"Mengambil metadata Open Data: {judul}...")
+    for judul, slug in TARGET_SLUGS:
+        print(f"Mengambil Open Data: {judul}...")
         schema, table = None, None
         for ep_meta in [f"{BASE_API}/datasets/{slug}", f"{BASE_API}/dataset/{slug}"]:
             try:
                 meta = get_json(ep_meta)
                 d = meta.get("data") if isinstance(meta, dict) and "data" in meta else meta
-                if isinstance(d, dict):
-                    schema = d.get("schema")
-                    table = d.get("table")
-                    if schema and table:
-                        break
+                if isinstance(d, dict) and d.get("schema") and d.get("table"):
+                    schema, table = d["schema"], d["table"]
+                    break
             except Exception:
                 continue
 
         if not (schema and table):
-            print(f"  Skip {slug}: metadata schema/table tidak ditemukan.")
+            print(f"  Skip {slug}: metadata tidak ditemukan.")
             continue
 
         try:
-            big = get_json(f"{BASE_API}/bigdata/{schema}/{table}?limit=300")
+            big = get_json(f"{BASE_API}/bigdata/{schema}/{table}?limit=500")
             rows = big.get("data") if isinstance(big, dict) else big
             if not isinstance(rows, list) or not rows:
                 continue
 
-            # Ambil tahun terbaru jika ada kolom 'tahun'
             tahun_list = [r.get("tahun") for r in rows if isinstance(r, dict) and r.get("tahun")]
             if tahun_list:
                 max_th = max(tahun_list)
                 rows = [r for r in rows if r.get("tahun") == max_th]
 
-            # Ringkas record unik agar ringan dan mudah dibaca AI
-            ringkas = []
+            ringkas_all = []
             seen = set()
+            total_angka = {}
             for r in rows:
                 kecil = {k: v for k, v in r.items() if k not in ("id", "kode_provinsi", "nama_provinsi", "kode_kabupaten_kota", "nama_kabupaten_kota") and v not in (None, "")}
                 kunci = json.dumps(kecil, sort_keys=True, ensure_ascii=False)
                 if kunci not in seen:
                     seen.add(kunci)
-                    ringkas.append(kecil)
-                if len(ringkas) >= 45:
-                    break
+                    ringkas_all.append(kecil)
+                    for col, val in kecil.items():
+                        if ("jumlah" in col or "total" in col) and isinstance(val, (int, float)):
+                            total_angka[col] = total_angka.get(col, 0) + val
 
             hasil_opendata.append({
                 "judul": judul,
                 "sumber": f"https://opendata.tasikmalayakota.go.id/dataset/{slug}",
-                "total_baris": len(ringkas),
-                "data": ringkas
+                "total_baris": len(ringkas_all),
+                "ringkasan_total": total_angka,
+                "data": ringkas_all[:45]
             })
-            print(f"  ✅ Berhasil menarik {len(ringkas)} baris data resmi!")
-            time.sleep(0.6)
+            print(f"  ✅ Dapat {len(ringkas_all)} baris | Total angka: {total_angka}")
+            time.sleep(0.5)
         except Exception as e:
-            print(f"  Gagal tarik bigdata {schema}/{table}: {e}")
+            print(f"  Gagal tarik {schema}/{table}: {e}")
 
     with open("niti_opendata.json", "w", encoding="utf-8") as f:
         json.dump(hasil_opendata, f, ensure_ascii=False, indent=2)

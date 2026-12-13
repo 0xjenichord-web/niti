@@ -146,6 +146,7 @@ export default {
         if (matchJudul || matchRows.length > 0) {
           opendataCocok.push({
             dataset: ds.judul,
+            ringkasan_total: ds.ringkasan_total || null,
             sumber: ds.sumber,
             baris: (matchRows.length > 0 ? matchRows : ds.data).slice(0, 12)
           });
