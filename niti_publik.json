@@ -7,13 +7,14 @@
     "kategori": "Cuaca & Jalan",
     "kecamatan": "Semua",
     "judul": "Cuaca Tasikmalaya Berawan Sepanjang Pagi, Suhu 22-24°C",
-    "ringkasan": "Cuaca di seluruh Kota Tasikmalaya diprakirakan berawan dari dini hari hingga pagi. Suhu udara berkisar antara 22°C hingga 24°C, kondisi cukup sejuk dan nyaman untuk beraktivitas.",
+    "ringkasan": "Cuaca di Kota Tasikmalaya diprakirakan berawan dari dini hari hingga pagi dengan suhu 22-24°C. Namun, BMKG memprediksi hujan ringan akan turun di 10 kecamatan pada pukul 17:00 WIB. Cuaca akan kembali berangsur berawan dan cerah berawan mulai pukul 20:00 hingga 23:00 WIB dengan suhu tetap 22-24°C.",
     "batasWaktu": "2026-12-13",
     "expires_at": "2026-12-13T23:59:00+07:00",
     "cocokUntuk": "Warga yang beraktivitas di luar rumah",
     "panduanAI": [
       "Siapkan jaket tipis jika keluar rumah saat subuh",
-      "Tidak perlu membawa payung karena tidak ada indikasi hujan"
+      "Siapkan payung atau jas hujan saat keluar rumah sore ini",
+      "Perhatikan kondisi jalan yang mungkin licin saat hujan turun"
     ],
     "catatanWarga": [],
     "linkResmi": "https://www.bmkg.go.id/",
@@ -62,27 +63,6 @@
     "linkResmi": "https://lpse.tasikmalayakota.go.id/",
     "waKontak": "0813-3334-4850",
     "urgency_score": 8
-  },
-  {
-    "id": 1797076465441,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
-    "kategori": "Cuaca & Jalan",
-    "kecamatan": "Semua",
-    "judul": "Cuaca Malam Ini: Umumnya Berawan, Waspada Petir di Mangkubumi",
-    "ringkasan": "Secara umum cuaca di Kota Tasikmalaya malam ini berawan dengan suhu 23-24°C. Namun, warga Mangkubumi perlu waspada karena diprediksi ada petir sekitar pukul 19:00. Setelah itu, kondisi akan kembali cerah berawan di seluruh kecamatan.",
-    "batasWaktu": "2026-12-13",
-    "expires_at": "2026-12-13T02:54:25+07:00",
-    "cocokUntuk": "Warga yang beraktivitas di luar rumah malam ini",
-    "panduanAI": [
-      "Siapkan jas hujan atau payung jika keluar rumah, terutama di area Mangkubumi.",
-      "Hindari berteduh di bawah pohon tinggi saat ada petir.",
-      "Perhatikan kondisi jalan yang mungkin licin jika ada hujan ringan."
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://www.bmkg.go.id/",
-    "waKontak": "",
-    "urgency_score": 6
   },
   {
     "id": 1796989146628,

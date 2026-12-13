@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": 1797076465441,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Cuaca Malam Ini: Umumnya Berawan, Waspada Petir di Mangkubumi",
+    "ringkasan": "Secara umum cuaca di Kota Tasikmalaya malam ini berawan dengan suhu 23-24°C. Namun, warga Mangkubumi perlu waspada karena diprediksi ada petir sekitar pukul 19:00. Setelah itu, kondisi akan kembali cerah berawan di seluruh kecamatan.",
+    "batasWaktu": "2026-12-13",
+    "expires_at": "2026-12-13T02:54:25+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah malam ini",
+    "panduanAI": [
+      "Siapkan jas hujan atau payung jika keluar rumah, terutama di area Mangkubumi.",
+      "Hindari berteduh di bawah pohon tinggi saat ada petir.",
+      "Perhatikan kondisi jalan yang mungkin licin jika ada hujan ringan."
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "waKontak": "",
+    "urgency_score": 6,
+    "archived_at": "2026-12-13T16:43:04.433798+07:00",
+    "alasan_arsip": "Kedaluwarsa otomatis"
+  }
+]
