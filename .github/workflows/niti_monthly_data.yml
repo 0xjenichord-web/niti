@@ -1,0 +1,33 @@
+name: NITI Update Data Bulanan
+
+on:
+  schedule:
+    - cron: '0 21 1 * *' # Tanggal 1 tiap bulan pukul 04:00 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-direktori:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil isi repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Perbarui Open Data & Peta Kota Tasikmalaya
+        run: |
+          python3 fetch_opendata_tasik.py
+          python3 fetch_direktori.py
+
+      - name: Simpan hasil JSON terbaru
+        run: |
+          git config user.name "NITI Data Bot"
+          git config user.email "bot@niti.local"
+          git add niti_opendata.json niti_direktori.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "NITI: Update bulanan Open Data & Peta Tasikmalaya" && git push)

@@ -4,6 +4,7 @@ import json
 import time
 import hashlib
 import requests
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
 NAMA_PLATFORM = "NITI"
@@ -183,6 +184,41 @@ def ambil_sumber_web():
             print(f"Skip web {nama}: {e}")
     return hasil
 
+def ambil_rss_tasik():
+    """Tarik kabar terbaru 2-7 hari terakhir (SIM Keliling & Pasar Cikurubuk) via Google News RSS"""
+    hasil = []
+    feeds = [
+        ("Info SIM Keliling Tasik", "https://news.google.com/rss/search?q=%22SIM+Keliling%22+%22Kota+Tasikmalaya%22+when:2d&hl=id&gl=ID&ceid=ID:id"),
+        ("Harga Pangan Cikurubuk", "https://news.google.com/rss/search?q=(%22Pasar+Cikurubuk%22+OR+%22harga+pangan%22)+%22Tasikmalaya%22+when:7d&hl=id&gl=ID&ceid=ID:id")
+    ]
+    for nama, rss_url in feeds:
+        try:
+            r = requests.get(rss_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+            if r.status_code != 200:
+                continue
+            root = ET.fromstring(r.text)
+            items = root.findall(".//item")[:4]
+            if not items:
+                continue
+            ringkas = []
+            link_utama = rss_url
+            for idx, it in enumerate(items):
+                t = (it.findtext("title") or "").strip()
+                pub = (it.findtext("pubDate") or "").strip()
+                lnk = (it.findtext("link") or "").strip()
+                if idx == 0 and lnk:
+                    link_utama = lnk
+                ringkas.append(f"- [{pub[:16]}] {t}")
+            hasil.append({
+                "sumber_nama": nama,
+                "sumber_tipe": "resmi",
+                "source_url": link_utama,
+                "teks_mentah": f"Berita Terkini ({nama}):\n" + "\n".join(ringkas)
+            })
+        except Exception as e:
+            print(f"Skip RSS {nama}: {e}")
+    return hasil
+
 def arsipkan_info_kadaluarsa(smart_list, arsip_list):
     """Pindahkan kartu yang kedaluwarsa ke niti_arsip.json (dibatasi 500 arsip agar ringan)"""
     aktif = []
@@ -231,6 +267,7 @@ def main():
     if bmkg_item:
         kumpulan_mentah.append(bmkg_item)
     kumpulan_mentah.extend(ambil_sumber_web())
+    kumpulan_mentah.extend(ambil_rss_tasik())
 
     for idx_src, item in enumerate(kumpulan_mentah):
         c_hash = buat_hash(item["teks_mentah"])
