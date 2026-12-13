@@ -54,6 +54,10 @@ export default {
       return jsonResponse({ configured: true, items });
     }
 
+    if (request.method === "GET" && env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
     if (request.method !== "POST") {
       return jsonResponse({ error: "Method not allowed" }, 405);
     }
