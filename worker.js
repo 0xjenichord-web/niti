@@ -24,7 +24,7 @@ async function fetchJson(url, ttl = 30) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS") {
@@ -42,6 +42,14 @@ export default {
     }
 
     // Ambil daftar Demand Gaps dari Cloudflare KV (untuk NITI Studio)
+    if (request.method === "GET" && (url.pathname === "/stats" || url.pathname === "/api/stats")) {
+      if (!env.NITI_KV) return jsonResponse({ configured: false });
+      const stats = (await env.NITI_KV.get("stats:tasik", "json")) || {
+        total: 0, terjawab: 0, gap: 0, topik: {}, kecamatan: {}, updated_at: null
+      };
+      return jsonResponse({ configured: true, stats });
+    }
+
     if (request.method === "GET" && (url.pathname === "/gaps" || url.pathname === "/api/gaps")) {
       if (!env.NITI_KV) return jsonResponse({ configured: false, items: [] });
       const list = await env.NITI_KV.list({ prefix: "gap:" });
@@ -67,6 +75,11 @@ export default {
       const body = rawBody ? JSON.parse(rawBody) : {};
 
       // Tandai/hapus 1 celah info di KV
+      if (url.pathname === "/stats/reset" || url.pathname === "/api/stats/reset" || body.action === "reset_stats") {
+        if (env.NITI_KV) await env.NITI_KV.delete("stats:tasik");
+        return jsonResponse({ ok: true });
+      }
+
       if (url.pathname === "/gaps/resolve" || url.pathname === "/api/gaps/resolve" || body.action === "resolve_gap") {
         if (env.NITI_KV && body.key) await env.NITI_KV.delete(body.key);
         return jsonResponse({ ok: true });
@@ -169,21 +182,40 @@ Pertanyaan User (Kecamatan: ${kec}): "${pertanyaan}"
       }
       if (!Array.isArray(hasil.kontak_ditemukan)) hasil.kontak_ditemukan = [];
 
-      // Simpan Demand Gap ke Cloudflare KV jika terpasang
-      if (hasil.is_demand_gap && env.NITI_KV) {
-        try {
-          const topik = (hasil.topik_celah_info || pertanyaan).trim().slice(0, 80);
-          const slug = topik.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
-          const key = `gap:${slug || Date.now()}`;
-          const existing = await env.NITI_KV.get(key, "json");
-          await env.NITI_KV.put(key, JSON.stringify({
-            topik,
-            pertanyaan_terakhir: pertanyaan,
-            kecamatan: kec,
-            count: (existing ? (existing.count || 1) + 1 : 1),
-            last_asked: new Date().toISOString()
-          }));
-        } catch (e) {}
+      // Catat Statistik Topik Anonim + Demand Gap di latar belakang (non-blocking)
+      if (env.NITI_KV) {
+        const logTask = (async () => {
+          try {
+            const stats = (await env.NITI_KV.get("stats:tasik", "json")) || {
+              total: 0, terjawab: 0, gap: 0, topik: {}, kecamatan: {}, updated_at: null
+            };
+            stats.total = (stats.total || 0) + 1;
+            if (hasil.is_demand_gap) stats.gap = (stats.gap || 0) + 1;
+            else stats.terjawab = (stats.terjawab || 0) + 1;
+
+            const tLabel = (hasil.topik_stat || "Lainnya").split("|")[0].trim().slice(0, 40) || "Lainnya";
+            stats.topik[tLabel] = (stats.topik[tLabel] || 0) + 1;
+            stats.kecamatan[kec] = (stats.kecamatan[kec] || 0) + 1;
+            stats.updated_at = new Date().toISOString();
+            await env.NITI_KV.put("stats:tasik", JSON.stringify(stats));
+
+            if (hasil.is_demand_gap) {
+              const topik = (hasil.topik_celah_info || pertanyaan).trim().slice(0, 80);
+              const slug = topik.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
+              const key = `gap:${slug || Date.now()}`;
+              const existing = await env.NITI_KV.get(key, "json");
+              await env.NITI_KV.put(key, JSON.stringify({
+                topik,
+                pertanyaan_terakhir: pertanyaan,
+                kecamatan: kec,
+                count: (existing ? (existing.count || 1) + 1 : 1),
+                last_asked: new Date().toISOString()
+              }));
+            }
+          } catch (e) {}
+        })();
+        if (ctx && ctx.waitUntil) ctx.waitUntil(logTask);
+        else await logTask;
       }
 
       return jsonResponse(hasil);
