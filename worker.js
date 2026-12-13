@@ -32,7 +32,7 @@ export default {
     }
 
     // Health check
-    if (request.method === "GET" && url.pathname === "/") {
+    if (request.method === "GET" && (url.pathname === "/api/health" || url.pathname === "/api")) {
       return jsonResponse({
         status: "ok",
         service: "NITI API Worker",
@@ -42,7 +42,7 @@ export default {
     }
 
     // Ambil daftar Demand Gaps dari Cloudflare KV (untuk NITI Studio)
-    if (request.method === "GET" && url.pathname === "/gaps") {
+    if (request.method === "GET" && (url.pathname === "/gaps" || url.pathname === "/api/gaps")) {
       if (!env.NITI_KV) return jsonResponse({ configured: false, items: [] });
       const list = await env.NITI_KV.list({ prefix: "gap:" });
       const items = [];
@@ -67,7 +67,7 @@ export default {
       const body = rawBody ? JSON.parse(rawBody) : {};
 
       // Tandai/hapus 1 celah info di KV
-      if (url.pathname === "/gaps/resolve" || body.action === "resolve_gap") {
+      if (url.pathname === "/gaps/resolve" || url.pathname === "/api/gaps/resolve" || body.action === "resolve_gap") {
         if (env.NITI_KV && body.key) await env.NITI_KV.delete(body.key);
         return jsonResponse({ ok: true });
       }
