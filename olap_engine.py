@@ -85,7 +85,7 @@ def main():
                 if not jml or "jumlah" in st_raw.lower() or "total" in st_raw.lower() or "jumlah" in nm_raw.lower():
                     continue
                 status = "Non-Aktif" if "tidak" in st_raw.lower() else "Aktif"
-                entitas.append((eid, "32.78", "TRN-ANG-UMUM", nm_raw or "Trayek Angkot", "Kecil", int(jml), status, int(r.get("tahun") or 2022), "OpenData Dishub"))
+                entitas.append((eid, "32.78", "TRN-DAR-ANG", nm_raw or "Trayek Angkot", "Kecil", int(jml), status, int(r.get("tahun") or 2022), "OpenData Dishub"))
                 eid += 1
 
         elif "Komoditas Unggulan UMKM" in judul:
