@@ -1,74 +1,5 @@
 [
   {
-    "id": 1797268716502,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
-    "sifatInfo": "berjangka",
-    "kategori": "Aturan & Umum",
-    "kecamatan": "Cikurubuk",
-    "judul": "Tarif Retribusi Kios Pasar Cikurubuk Naik 25%",
-    "ringkasan": "Pemkot Tasikmalaya telah menyepakati kenaikan tarif retribusi kios di Pasar Cikurubuk sebesar 25%. Pedagang perlu menyesuaikan anggaran operasional mereka untuk periode mendatang.",
-    "batasWaktu": "2027-01-15",
-    "expires_at": "2027-01-15T00:00:00+07:00",
-    "cocokUntuk": "Pedagang Kios & Pengusaha Pasar",
-    "panduanAI": [
-      "Konfirmasi jadwal pembayaran retribusi baru ke pengelola pasar",
-      "Hitung ulang biaya operasional kios"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONHVLUDg4RXd6RFFpSDBOcnVjalFqSDRYNVpXdjZBclRMaUwxeVpCZlRtaVBucjBpOTJvbGg0eTNGN2dNUi0yVUpvTVJuQ2M0ZzNRWDgzM0FFSjRhQ3dJYWw5eGVRY1lvLXh6OEV6Z1NaTms4R0NvUGVGZmtYSEVxaVR4SDlxcFJPd2VtTUI4ck5VZ3Ewd2Z1anZ1RFc?oc=5",
-    "image_url": "",
-    "waKontak": "",
-    "urgency_score": 6,
-    "created_at": "2026-12-15T00:18:36.492065+07:00"
-  },
-  {
-    "id": 1797268716501,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
-    "sifatInfo": "sesaat",
-    "kategori": "Harga Pangan",
-    "kecamatan": "Cikurubuk",
-    "judul": "Harga Gula & Cabai Naik Jelang Nataru di Pasar Cikurubuk",
-    "ringkasan": "Harga komoditas pokok seperti gula dan cabai sedang terdongkrak naik menjelang Natal dan Tahun Baru 2027. Warga disarankan untuk membeli kebutuhan pokok secara bertahap agar tidak terbebani harga yang lebih tinggi.",
-    "batasWaktu": "2026-12-15",
-    "expires_at": "2026-12-15T23:59:00+07:00",
-    "cocokUntuk": "Ibu rumah tangga & pedagang kecil",
-    "panduanAI": [
-      "Cek harga di pasar tradisional sebelum belanja besar",
-      "Beli kebutuhan pokok yang tahan lama dalam jumlah wajar"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://news.google.com/rss/articles/CBMinAFBVV95cUxONHVLUDg4RXd6RFFpSDBOcnVjalFqSDRYNVpXdjZBclRMaUwxeVpCZlRtaVBucjBpOTJvbGg0eTNGN2dNUi0yVUpvTVJuQ2M0ZzNRWDgzM0FFSjRhQ3dJYWw5eGVRY1lvLXh6OEV6Z1NaTms4R0NvUGVGZmtYSEVxaVR4SDlxcFJPd2VtTUI4ck5VZ3Ewd2Z1anZ1RFc?oc=5",
-    "image_url": "",
-    "waKontak": "",
-    "urgency_score": 8,
-    "created_at": "2026-12-15T00:18:36.492065+07:00"
-  },
-  {
-    "id": 1797268716500,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
-    "sifatInfo": "sesaat",
-    "kategori": "Cuaca & Jalan",
-    "kecamatan": "Semua",
-    "judul": "Cuaca Tasikmalaya Cerah Berawan hingga Berawan, Suhu 22-24°C",
-    "ringkasan": "Cuaca di seluruh Kota Tasikmalaya diprakirakan cerah berawan hingga berawan sepanjang hari. Suhu udara berkisar antara 22°C hingga 24°C, kondisi cukup nyaman untuk beraktivitas di luar tanpa risiko hujan.",
-    "batasWaktu": "2026-12-15",
-    "expires_at": "2026-12-15T23:59:00+07:00",
-    "cocokUntuk": "Warga yang beraktivitas di luar ruangan",
-    "panduanAI": [
-      "Siapkan jaket tipis untuk pagi hari karena suhu 22°C",
-      "Tidak perlu membawa payung, namun tetap awas perubahan cuaca mendadak"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://www.bmkg.go.id/",
-    "image_url": "",
-    "waKontak": "",
-    "urgency_score": 5,
-    "created_at": "2026-12-15T00:18:36.492065+07:00"
-  },
-  {
     "id": 1797170956769,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
@@ -88,28 +19,6 @@
     "linkResmi": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mb29UOHBxazQtZXN2eEZ4cFdfTUpaOGc2RDRmSlBKTlJUSFNVRkpLdE1HNHBLVURJeHhlTWltbkU4ZW5qT3Naa0tXUGFwV2M0MmpaQWJBV1ZQT3B6Wmd5SUh5aGR4VHN0ZEhZekRaelIyVnJkWmc?oc=5",
     "waKontak": "",
     "urgency_score": 5,
-    "created_at": "2026-12-13T21:09:16.759116+07:00"
-  },
-  {
-    "id": 1797170956768,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
-    "sifatInfo": "tetap",
-    "kategori": "Aturan & Umum",
-    "kecamatan": "Cikurubuk",
-    "judul": "Tarif Retribusi Kios Pasar Cikurubuk Naik 25%",
-    "ringkasan": "Pedagang di Pasar Cikurubuk perlu menyesuaikan anggaran karena tarif retribusi kios resmi naik sebesar 25%. Kenaikan ini sudah disepakati dan berlaku untuk pengelolaan pasar.",
-    "batasWaktu": "2027-02-11",
-    "expires_at": "2027-02-11T23:59:00+07:00",
-    "cocokUntuk": "Pedagang dan pemilik kios di Pasar Cikurubuk",
-    "panduanAI": [
-      "Cek besaran tagihan retribusi terbaru di loket pasar",
-      "Sesuaikan modal usaha dengan kenaikan biaya sewa kios"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mb29UOHBxazQtZXN2eEZ4cFdfTUpaOGc2RDRmSlBKTlJUSFNVRkpLdE1HNHBLVURJeHhlTWltbkU4ZW5qT3Naa0tXUGFwV2M0MmpaQWJBV1ZQT3B6Wmd5SUh5aGR4VHN0ZEhZekRaelIyVnJkWmc?oc=5",
-    "waKontak": "",
-    "urgency_score": 6,
     "created_at": "2026-12-13T21:09:16.759116+07:00"
   },
   {
