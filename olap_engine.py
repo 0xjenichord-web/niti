@@ -215,7 +215,7 @@ def main():
 
     cur.row_factory = sqlite3.Row
     stats = [dict(r) for r in cur.execute("SELECT * FROM agregat_hierarki WHERE total_unit > 0 ORDER BY total_unit DESC LIMIT 400")]
-    with open("niti_hirarki_stats.json", "w", encoding="utf-8") as f:
+    with open("data_olap/niti_hirarki_stats.json", "w", encoding="utf-8") as f:
         json.dump(stats, f, ensure_ascii=False, indent=2)
 
     print(f"\n✅ Kalibrasi Selesai! Database: {DB_PATH} | niti_hirarki_stats.json ({len(stats)} baris agregat)")

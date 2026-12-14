@@ -6,7 +6,9 @@ import urllib.parse
 QUERY = """
 [out:json][timeout:20];
 (
-  nwr["amenity"~"restaurant|fast_food|cafe|pharmacy|hospital|clinic|doctors|fuel|bank|marketplace"](-7.38,108.16,-7.29,108.26);
+  nwr["amenity"~"restaurant|fast_food|cafe|pharmacy|hospital|clinic|doctors|fuel|bank|marketplace|bus_station|taxi|ferry_terminal"](-7.38,108.16,-7.29,108.26);
+  nwr["railway"="station"](-7.38,108.16,-7.29,108.26);
+  nwr["aeroway"="aerodrome"](-7.42,108.14,-7.26,108.29);
   nwr["shop"~"car_repair|motorcycle|supermarket|bakery"](-7.38,108.16,-7.29,108.26);
 );
 out center 400;
@@ -53,7 +55,7 @@ for url in MIRRORS:
                 lon = el.get("lon") or (el.get("center") or {}).get("lon")
                 tambah_tempat(
                     tags.get("name", ""),
-                    tags.get("amenity") or tags.get("shop"),
+                    tags.get("amenity") or tags.get("shop") or tags.get("railway") or tags.get("aeroway"),
                     tags.get("addr:street") or tags.get("addr:full") or tags.get("addr:suburb"),
                     tags.get("phone") or tags.get("contact:phone") or tags.get("contact:whatsapp"),
                     lat, lon
@@ -74,7 +76,11 @@ kata_kunci = [
     ("puskesmas", "klinik"),
     ("bengkel", "bengkel"),
     ("spbu", "spbu"),
-    ("pasar", "pasar")
+    ("pasar", "pasar"),
+    ("stasiun", "stasiun"),
+    ("terminal", "terminal"),
+    ("bandara", "bandara"),
+    ("pelabuhan", "pelabuhan")
 ]
 
 print("Melengkapi data spesifik via Nominatim (~12 detik)...")

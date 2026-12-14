@@ -200,7 +200,7 @@ export default {
       }
 
       // 4. Konteks Hasil Mesin Hitung Hierarkis (Indonesia -> Pulau -> Prov -> Kota -> Kec x Sektor -> Sub)
-      const hirarkiAll = (await fetchJson(`${GITHUB_BASE}/niti_hirarki_stats.json`, 300)) || [];
+      const hirarkiAll = (await []) || [];
       const hirarkiCocok = hirarkiAll.filter(h => {
         const s = JSON.stringify(h).toLowerCase();
         if (kec !== "Semua" && !s.includes(kec.toLowerCase()) && h.pulau !== "INDONESIA") return false;

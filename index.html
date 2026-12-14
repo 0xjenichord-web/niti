@@ -418,7 +418,7 @@
   <section id="dataSection" style="margin-top:26px;">
     <div class="sec-head">
       <h2 id="headData"></h2>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn-mini" onclick="bukaModalHirarki()">📊 Penjelajah Hierarki</button><button class="btn-mini" onclick="bukaModalPeta()">Buka Pencari Peta →</button></div>
+      <button class="btn-mini" onclick="bukaModalPeta()">Buka Pencari Peta →</button>
     </div>
     <div class="data-strip" id="dataStrip"></div>
   </section>
@@ -598,10 +598,8 @@
   Promise.all([
     fetch("niti_publik.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []),
     fetch("niti_direktori.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []),
-    fetch("niti_opendata.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []),
-    fetch("niti_hirarki_stats.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])
-  ]).then(([pub, dir, op, hStats]) => {
-    dataHirarki = Array.isArray(hStats) ? hStats : [];
+    fetch("niti_opendata.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])
+  ]).then(([pub, dir, op]) => {
     dataInfo = Array.isArray(pub) ? pub : [];
     dataDirektori = Array.isArray(dir) ? dir : [];
     dataOpen = Array.isArray(op) ? op : [];
@@ -1041,20 +1039,32 @@
     document.getElementById("petaModal").classList.add("open");
   }
 
+  let gpsPetaAktif = false;
+
   function urutGPSDirektori() {
     if (!navigator.geolocation) return alert("Browser tidak mendukung GPS.");
     navigator.geolocation.getCurrentPosition(p => {
       cachedGPS = { lat: p.coords.latitude, lon: p.coords.longitude };
+      gpsPetaAktif = true;
       renderModalPeta();
     });
   }
 
   function renderModalPeta() {
-    const q = (document.getElementById("dirSearchInput").value || "").toLowerCase();
+    const q = (document.getElementById("dirSearchInput").value || "").trim().toLowerCase();
+    const box = document.getElementById("dirModalList");
+    if (q.length < 2 && !gpsPetaAktif) {
+      box.innerHTML = `<p style="color:var(--muted); font-size:0.84rem; padding:12px 0;">Ketik minimal 2 huruf lokasi/tempat (misal: <strong>stasiun</strong>, <strong>terminal</strong>, <strong>apotek</strong>, <strong>baso</strong>) atau klik <strong>GPS Terdekat</strong>. Hasil dibatasi maksimal 6 lokasi paling relevan.</p>`;
+      return;
+    }
+    let qNorm = q;
+    if (qNorm.includes("bakso")) qNorm += " baso";
+    if (qNorm.includes("baso")) qNorm += " bakso";
+    const kata = qNorm.split(/\s+/).filter(k => k.length >= 2);
     const rLat = cachedGPS ? cachedGPS.lat : -7.3332, rLon = cachedGPS ? cachedGPS.lon : 108.2174;
-    const list = dataDirektori.filter(d => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(q))
+    const list = dataDirektori.filter(d => !kata.length || kata.some(k => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(k)))
       .map(d => ({ ...d, km: jarakKm(rLat, rLon, d.la, d.lo) }))
-      .sort((a, b) => a.km - b.km).slice(0, 25);
+      .sort((a, b) => a.km - b.km).slice(0, 6);
 
     document.getElementById("dirModalList").innerHTML = list.map(d => `
       <div style="padding:10px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px;">
