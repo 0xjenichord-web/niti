@@ -124,6 +124,35 @@
     .side-lbl { font-size: 0.71rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
     .side-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 3px; }
     .side-desc { font-size: 0.79rem; color: var(--text2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    /* Android Material You Weather Widget */
+    .weather-widget {
+      border-radius: 22px; padding: 16px 18px; cursor: pointer; position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14); transition: transform 0.18s, box-shadow 0.18s;
+      box-shadow: var(--shadow); color: #ffffff;
+      background: linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
+    }
+    [data-theme="light"] .weather-widget {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);
+      color: #0f172a; border-color: #bae6fd;
+    }
+    .weather-widget.w-rain { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%); }
+    [data-theme="light"] .weather-widget.w-rain { background: linear-gradient(135deg, #dbeafe 0%, #bae6fd 55%, #ccfbf1 100%); }
+    .weather-widget.w-clear { background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%); }
+    [data-theme="light"] .weather-widget.w-clear { background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 100%); }
+    .weather-widget:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .ww-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .ww-temp-row { display: flex; align-items: flex-start; gap: 10px; }
+    .ww-temp { font-size: 2.55rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .ww-cond { font-size: 0.92rem; font-weight: 700; margin-top: 2px; }
+    .ww-loc { font-size: 0.74rem; opacity: 0.82; font-weight: 600; margin-top: 2px; }
+    .ww-svg { width: 58px; height: 58px; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.18)); }
+    .ww-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .ww-pill {
+      font-size: 0.7rem; font-weight: 700; padding: 4px 9px; border-radius: 99px;
+      background: rgba(255,255,255,0.16); backdrop-filter: blur(6px);
+    }
+    [data-theme="light"] .ww-pill { background: rgba(255,255,255,0.68); color: #0f172a; }
 
     /* PENATAAN BERITA & INFORMASI TERSTRUKTUR */
     .news-controls {
@@ -301,10 +330,22 @@
 
       <!-- Panel Kanan Hero: Cuaca & Ringkasan Wilayah -->
       <div class="hero-side">
-        <div class="side-box" id="sideWeatherBox" onclick="klikCuacaHero()">
-          <div class="side-lbl"><span>Cuaca Terkini</span><span id="sideCloudIco"></span></div>
-          <div class="side-title" id="sideWeatherTitle">Memuat prakiraan...</div>
-          <div class="side-desc" id="sideWeatherDesc">Data cuaca otomatis diperbarui.</div>
+        <div class="weather-widget" id="androidWeatherWidget" onclick="klikCuacaHero()">
+          <div class="ww-top">
+            <div>
+              <div class="ww-temp-row">
+                <span class="ww-temp" id="wwTemp">--°</span>
+                <div>
+                  <div class="ww-cond" id="wwCond">Memuat Cuaca</div>
+                  <div class="ww-loc" id="wwLoc">Kota Tasikmalaya</div>
+                </div>
+              </div>
+            </div>
+            <div class="ww-svg" id="wwIcon"></div>
+          </div>
+          <div class="ww-pills" id="wwPills">
+            <span class="ww-pill">Sumber: BMKG</span>
+          </div>
         </div>
         <div class="side-box" onclick="bukaModalPeta()">
           <div class="side-lbl"><span>Direktori & Peta Lokal</span><span id="sidePinIco"></span></div>
@@ -504,7 +545,6 @@
     document.getElementById("speechTag").innerHTML = `${ICONS.sparkles()} Si Niti • Asisten Informasi`;
     document.getElementById("askIco").innerHTML = ICONS.bot("icon-lg");
     document.getElementById("btnSendChat").innerHTML = `${ICONS.sparkles()} Tanya`;
-    document.getElementById("sideCloudIco").innerHTML = ICONS.cloud();
     document.getElementById("sidePinIco").innerHTML = ICONS.pin();
     document.getElementById("searchIco").innerHTML = ICONS.search();
 
@@ -565,11 +605,70 @@
     return dataInfo.filter(x => !x.expires_at || isNaN(new Date(x.expires_at)) || new Date(x.expires_at) > now);
   }
 
+  function getAndroidWeatherSVG(teks) {
+    const t = teks.toLowerCase();
+    const isNight = new Date().getHours() >= 18 || new Date().getHours() < 5;
+    const isRain = /(hujan|gerimis|lebat|petir)/.test(t);
+    const isThunder = /petir|kilat/.test(t);
+    const isCloudy = /berawan|mendung/.test(t);
+
+    const orb = isNight
+      ? `<circle cx="38" cy="20" r="10" fill="#fde047"/><circle cx="42" cy="17" r="8" fill="#1e3a8a" opacity="0.35"/>`
+      : `<circle cx="38" cy="20" r="11" fill="#fbbf24"/>`;
+    const cloud = `<path d="M18 42h24a8 8 0 0 0 1-15.9 11 11 0 0 0-21.3-2.5A7.5 7.5 0 0 0 18 42Z" fill="#f8fafc"/>`;
+    const rain = isRain
+      ? `<line x1="22" y1="46" x2="20" y2="53" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/><line x1="30" y1="46" x2="28" y2="55" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/><line x1="38" y1="46" x2="36" y2="53" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>`
+      : "";
+    const bolt = isThunder
+      ? `<polygon points="33,42 27,50 31,50 29,57 37,48 33,48" fill="#facc15"/>`
+      : "";
+
+    if (!isRain && !isCloudy) {
+      return `<svg viewBox="0 0 60 60" width="58" height="58" fill="none">${orb.replace('cx="38" cy="20" r="11"', 'cx="30" cy="30" r="15"')}</svg>`;
+    }
+    return `<svg viewBox="0 0 60 60" width="58" height="58" fill="none">${orb}${cloud}${rain}${bolt}</svg>`;
+  }
+
   function renderHeroSide() {
     const aktif = kartuAktif();
-    const cuaca = aktif.find(x => x.kategori === "Cuaca & Jalan");
-    document.getElementById("sideWeatherTitle").textContent = cuaca ? cuaca.judul : "Info Cuaca Terkini";
-    document.getElementById("sideWeatherDesc").textContent = cuaca ? cuaca.ringkasan : "Prakiraan wilayah diperbarui otomatis setiap pagi.";
+    const cuaca = aktif.find(x => x.kategori === "Cuaca & Jalan" || (x.sumberLabel || "").includes("BMKG"));
+    const wBox = document.getElementById("androidWeatherWidget");
+
+    if (cuaca) {
+      const gab = (cuaca.judul + " " + cuaca.ringkasan);
+      const mSuhu = gab.match(/(\d{2})\s*[–\-]?\s*(\d{2})?\s*°?\s*C/i);
+      const s1 = mSuhu ? mSuhu[1] : "24";
+      const s2 = (mSuhu && mSuhu[2]) ? mSuhu[2] : s1;
+      const suhuUtama = Math.round((Number(s1) + Number(s2)) / 2);
+
+      let kondisi = "Berawan";
+      if (/petir/i.test(gab)) kondisi = "Waspada Petir";
+      else if (/hujan lebat/i.test(gab)) kondisi = "Hujan Lebat";
+      else if (/hujan sedang/i.test(gab)) kondisi = "Hujan Sedang";
+      else if (/hujan ringan|gerimis/i.test(gab)) kondisi = "Hujan Ringan";
+      else if (/cerah berawan/i.test(gab)) kondisi = "Cerah Berawan";
+      else if (/cerah/i.test(gab)) kondisi = "Cerah";
+
+      const mJam = gab.match(/(\d{2}:\d{2}\s*[–\-]\s*\d{2}:\d{2}\s*WIB)/i);
+      wBox.classList.remove("w-rain", "w-clear");
+      if (/hujan|petir/i.test(gab)) wBox.classList.add("w-rain");
+      else if (/cerah/i.test(gab)) wBox.classList.add("w-clear");
+
+      document.getElementById("wwTemp").textContent = `${suhuUtama}°`;
+      document.getElementById("wwCond").textContent = kondisi;
+      document.getElementById("wwLoc").textContent = cuaca.kecamatan === "Semua" ? "10 Kec. Tasikmalaya" : `Kec. ${cuaca.kecamatan}`;
+      document.getElementById("wwIcon").innerHTML = getAndroidWeatherSVG(gab);
+      document.getElementById("wwPills").innerHTML = `
+        <span class="ww-pill">${s1}°–${s2}°C</span>
+        ${mJam ? `<span class="ww-pill">${esc(mJam[1])}</span>` : ""}
+        <span class="ww-pill">Detail BMKG →</span>
+      `;
+    } else {
+      document.getElementById("wwTemp").textContent = "24°";
+      document.getElementById("wwCond").textContent = "Cerah Berawan";
+      document.getElementById("wwIcon").innerHTML = getAndroidWeatherSVG("cerah berawan");
+    }
+
     document.getElementById("sideDirTitle").textContent = `${dataDirektori.length} Titik Peta & ${dataOpen.length} Dataset`;
   }
 
@@ -647,7 +746,9 @@
     const kw = (document.getElementById("searchInput").value || "").toLowerCase();
     const sortBy = document.getElementById("sortSelect").value;
 
-    const aktifSemua = kartuAktif();
+    const kwNow = (document.getElementById("searchInput").value || "").toLowerCase();
+    const isSearchingWeather = /(cuaca|hujan|suhu|petir|bmkg)/i.test(kwNow);
+    const aktifSemua = kartuAktif().filter(x => isSearchingWeather || !((x.sumberLabel || "").includes("BMKG") && x.kategori === "Cuaca & Jalan"));
     const aktifWilayah = aktifSemua.filter(x => matchDaerah(x, daerah, kec));
 
     // Render Chips Kategori
