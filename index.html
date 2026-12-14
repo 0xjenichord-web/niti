@@ -17,241 +17,222 @@
   </script>
   <style>
     :root, [data-theme="light"] {
-      --bg: #f6f8fb; --surface: #ffffff; --soft: #f1f5f9; --glass: rgba(255, 255, 255, 0.9);
+      --bg: #f6f8fb;
+      --bg-mesh: radial-gradient(circle at 10% 5%, rgba(20, 184, 166, 0.11), transparent 34%),
+                 radial-gradient(circle at 90% 8%, rgba(245, 158, 11, 0.08), transparent 32%);
+      --surface: #ffffff; --soft: #f1f5f9; --glass: rgba(255, 255, 255, 0.9);
       --primary: #0d9488; --primary-dark: #0f766e; --primary-soft: #ccfbf1; --primary-ink: #0f766e;
       --accent: #f59e0b; --accent-soft: #fef3c7; --text: #0f172a; --text2: #475569; --muted: #64748b;
       --border: #e2e8f0; --resmi-bg: #eff6ff; --resmi-text: #1d4ed8; --warga-bg: #fff7ed; --warga-text: #c2410c;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05); --dock: rgba(255, 255, 255, 0.9);
+      --hero-grad: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05); --shadow-md: 0 10px 26px -6px rgba(15, 23, 42, 0.09);
+      --dock: rgba(255, 255, 255, 0.9);
     }
     [data-theme="dark"] {
-      --bg: #090d16; --surface: #111827; --soft: #1e293b; --glass: rgba(17, 24, 39, 0.88);
+      --bg: #090d16;
+      --bg-mesh: radial-gradient(circle at 10% 5%, rgba(20, 184, 166, 0.14), transparent 36%),
+                 radial-gradient(circle at 90% 8%, rgba(245, 158, 11, 0.09), transparent 34%);
+      --surface: #111827; --soft: #1e293b; --glass: rgba(17, 24, 39, 0.88);
       --primary: #14b8a6; --primary-dark: #2dd4bf; --primary-soft: rgba(20, 184, 166, 0.16); --primary-ink: #5eead4;
       --accent: #fbbf24; --accent-soft: rgba(251, 191, 36, 0.15); --text: #f8fafc; --text2: #cbd5e1; --muted: #94a3b8;
       --border: #1f2937; --resmi-bg: rgba(59, 130, 246, 0.16); --resmi-text: #93c5fd; --warga-bg: rgba(249, 115, 22, 0.16); --warga-text: #fdba74;
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35); --dock: rgba(17, 24, 39, 0.88);
+      --hero-grad: linear-gradient(145deg, #111827 0%, #0f292a 100%);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35); --shadow-md: 0 14px 32px -8px rgba(0, 0, 0, 0.55);
+      --dock: rgba(17, 24, 39, 0.88);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 92px; transition: background 0.2s, color 0.2s; -webkit-font-smoothing: antialiased; }
-    .container { max-width: 820px; margin: 0 auto; padding: 0 14px; }
-    .icon-svg { width: 16px; height: 16px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    body {
+      background-color: var(--bg); background-image: var(--bg-mesh); background-attachment: fixed;
+      color: var(--text); line-height: 1.5; padding-bottom: 96px; transition: background 0.2s, color 0.2s;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    .icon-svg { width: 15px; height: 15px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
     .icon-lg { width: 19px; height: 19px; }
 
-    /* Header Ultra-Ramping */
+    /* Header Ramping */
     header {
       background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30;
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; height: 56px; gap: 8px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 56px; gap: 10px; }
     .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
-    .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.03em; }
-    .nav-actions { display: flex; align-items: center; gap: 6px; }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .pill-btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      padding: 6px 11px; border-radius: 99px; font-size: 0.77rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
-      max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      padding: 6px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
     .pill-btn:hover { border-color: var(--primary); color: var(--primary-ink); }
-    .icon-btn {
-      width: 34px; height: 34px; border-radius: 99px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); display: inline-flex; align-items: center;
-      justify-content: center; cursor: pointer; transition: all 0.15s; flex-shrink: 0;
-    }
-    .icon-btn:hover { border-color: var(--primary); color: var(--primary-ink); }
 
-    /* Collapsible Search Drawer */
-    .search-drawer {
-      display: none; padding: 10px 0 12px; border-top: 1px solid var(--border); gap: 8px; flex-wrap: wrap;
+    /* HERO IDENTITAS NITI (Kembali di Halaman Depan!) */
+    .niti-hero {
+      background: var(--hero-grad); border: 1px solid var(--border); border-radius: 22px;
+      padding: 20px; margin: 16px 0 22px; box-shadow: var(--shadow-md);
     }
-    .search-drawer.open { display: flex; }
-    .search-input-wrap {
-      flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px;
-      background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 0 10px;
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 820px) { .hero-grid { grid-template-columns: 1.65fr 1fr; } }
+
+    .mascot-row { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+    .mascot-wrap { width: 56px; height: 56px; flex-shrink: 0; animation: floatM 3.2s ease-in-out infinite; }
+    @keyframes floatM { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .mascot-eye { transform-origin: center; animation: blinkE 4s infinite; }
+    @keyframes blinkE { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
+    .speech-tag { font-size: 0.7rem; font-weight: 800; color: var(--primary-ink); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 4px; }
+    .speech-text { font-size: 0.96rem; font-weight: 700; color: var(--text); }
+
+    .ask-capsule {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 5px 5px 5px 12px; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow);
     }
-    .search-input-wrap input {
-      border: none; outline: none; background: transparent; width: 100%; padding: 8px 0; font-size: 0.88rem; color: var(--text);
+    .ask-capsule:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .ask-capsule input { border: none; outline: none; flex: 1; background: transparent; color: var(--text); font-size: 0.92rem; min-width: 0; }
+    .ask-btn {
+      background: var(--primary); color: white; border: none; padding: 9px 16px; border-radius: 10px;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
-    .sort-select {
+    .ask-btn:hover { background: var(--primary-dark); }
+
+    .quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .quick-pill {
+      background: var(--surface); color: var(--text2); border: 1px solid var(--border); border-radius: 99px;
+      padding: 5px 11px; font-size: 0.75rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .quick-pill:hover { border-color: var(--primary); color: var(--primary-ink); }
+
+    /* Chat Thread Inline di Hero */
+    .chat-box { display: none; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .chat-box.open { display: block; }
+    .chat-msgs { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+    .msg-user {
+      align-self: flex-end; background: var(--primary); color: white;
+      padding: 8px 13px; border-radius: 14px 14px 4px 14px; max-width: 85%; font-size: 0.86rem; font-weight: 600;
+    }
+    .msg-bot {
+      align-self: flex-start; background: var(--surface); border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 14px 14px 14px 4px; width: 100%; font-size: 0.86rem; white-space: pre-line;
+    }
+
+    /* Panel Samping Hero (Cuaca + Ringkas Wilayah) */
+    .hero-side { display: flex; flex-direction: column; gap: 10px; }
+    .side-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; cursor: pointer; transition: border-color 0.15s;
+    }
+    .side-box:hover { border-color: var(--primary); }
+    .side-lbl { font-size: 0.71rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .side-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 3px; }
+    .side-desc { font-size: 0.79rem; color: var(--text2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* PENATAAN BERITA & INFORMASI TERSTRUKTUR */
+    .news-controls {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+    }
+    .filter-top { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .select-clean {
       border: 1px solid var(--border); background: var(--soft); color: var(--text);
-      border-radius: 10px; padding: 8px 10px; font-size: 0.8rem; font-weight: 600; outline: none; cursor: pointer;
+      border-radius: 10px; padding: 8px 11px; font-size: 0.82rem; font-weight: 700; outline: none; cursor: pointer;
     }
+    .search-inline {
+      flex: 1; min-width: 180px; display: flex; align-items: center; gap: 7px;
+      background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 0 11px;
+    }
+    .search-inline input { border: none; outline: none; background: transparent; width: 100%; padding: 8px 0; font-size: 0.85rem; color: var(--text); }
 
-    /* Views / Tabs */
-    .view { display: none; padding-top: 14px; }
-    .view.active { display: block; animation: fadeIn 0.2s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* 1-Line Ticker Status Cuaca & Kota */
-    .ticker-bar {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between;
-      align-items: center; gap: 10px; cursor: pointer; box-shadow: var(--shadow);
-    }
-    .ticker-bar:hover { border-color: var(--primary); }
-    .ticker-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .ticker-ico {
-      width: 30px; height: 30px; border-radius: 9px; background: var(--resmi-bg); color: var(--resmi-text);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .ticker-txt { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ticker-badge {
-      font-size: 0.72rem; font-weight: 700; color: var(--primary-ink); background: var(--primary-soft);
-      padding: 3px 9px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
-    }
-
-    /* Category Chips */
-    .chips-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .chips { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; flex: 1; }
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
-      padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface);
+      padding: 6px 13px; border-radius: 99px; border: 1px solid var(--border); background: var(--soft);
       font-size: 0.78rem; cursor: pointer; white-space: nowrap; color: var(--text2); font-weight: 600;
-      display: inline-flex; align-items: center; gap: 5px;
     }
     .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-    /* Social-Style Feed Cards (Threads/X inspired) */
-    .feed-list { display: flex; flex-direction: column; gap: 12px; }
+    /* Seksi Berita */
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 12px; gap: 10px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: 1.04rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .sec-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    /* Seksi 1: Sorotan Utama (Editorial Split) */
+    .featured-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 10px; }
+    @media (min-width: 760px) { .featured-grid.two-cols { grid-template-columns: 1.45fr 1fr; } }
+
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.15s, border-color 0.15s;
+      padding: 17px; cursor: pointer; box-shadow: var(--shadow); transition: transform 0.18s, border-color 0.18s;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .card.card-sorot { border-left: 4px solid var(--accent); }
-    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-    .card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .card.card-featured { border-left: 4px solid var(--accent); background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 160%); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
     .badge { font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
     .b-cat { background: var(--primary-soft); color: var(--primary-ink); }
     .b-sorot { background: var(--accent-soft); color: var(--accent); }
     .b-resmi { background: var(--resmi-bg); color: var(--resmi-text); }
     .b-warga { background: var(--warga-bg); color: var(--warga-text); }
-    .card h3 { font-size: 1rem; font-weight: 700; line-height: 1.35; margin-bottom: 6px; }
-    .card p { font-size: 0.87rem; color: var(--text2); margin-bottom: 10px; }
+
+    .card h3 { font-size: 1rem; font-weight: 700; line-height: 1.35; margin-bottom: 7px; }
+    .card.card-featured h3 { font-size: 1.12rem; }
+    .card p { font-size: 0.85rem; color: var(--text2); margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .card-foot {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 9px;
     }
-    .card-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+    .card-meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-weight: 600; }
     .card-meta span { display: inline-flex; align-items: center; gap: 4px; }
-    .btn-mini {
-      border: 1px solid var(--border); background: var(--soft); color: var(--text);
-      padding: 4px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
 
-    /* Tab 2: Tanya NITI (Perplexity / ChatGPT Full View) */
-    .chat-welcome {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
-    }
-    .mascot-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    .mascot-wrap { width: 54px; height: 54px; flex-shrink: 0; animation: floatM 3.2s ease-in-out infinite; }
-    @keyframes floatM { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    .mascot-eye { transform-origin: center; animation: blinkE 4s infinite; }
-    @keyframes blinkE { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
-    .quick-grid { display: flex; gap: 7px; flex-wrap: wrap; }
-    .quick-pill {
-      background: var(--soft); color: var(--text2); border: 1px solid var(--border); border-radius: 99px;
-      padding: 6px 12px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
-    }
-    .quick-pill:hover { border-color: var(--primary); color: var(--primary-ink); }
+    /* Seksi 2: Grid Majalah 2-3 Kolom */
+    .news-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .news-grid { grid-template-columns: repeat(3, 1fr); } }
 
-    .chat-thread { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
-    .msg-user {
-      align-self: flex-end; background: var(--primary); color: white;
-      padding: 10px 14px; border-radius: 16px 16px 4px 16px; max-width: 85%; font-size: 0.89rem; font-weight: 600;
+    /* Seksi 3: Strip Horizontal Kilas Data Resmi & Peta */
+    .data-strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; }
+    .mini-data-card {
+      min-width: 240px; max-width: 260px; flex-shrink: 0; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 15px; padding: 14px; cursor: pointer;
+      box-shadow: var(--shadow); transition: border-color 0.15s;
     }
-    .msg-bot {
-      align-self: flex-start; background: var(--surface); border: 1px solid var(--border);
-      padding: 14px 16px; border-radius: 16px 16px 16px 4px; width: 100%; font-size: 0.88rem;
-      box-shadow: var(--shadow); white-space: pre-line;
-    }
-    .src-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .src-chip {
-      font-size: 0.69rem; font-weight: 700; background: var(--soft); color: var(--muted);
-      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border);
-    }
+    .mini-data-card:hover { border-color: var(--primary); }
+    .mini-data-card h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+    .tot-pill { background: var(--primary-soft); color: var(--primary-ink); font-size: 0.71rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; display: inline-block; margin: 2px 3px 0 0; }
 
-    .chat-input-bar {
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
-      padding: 5px 5px 5px 14px; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow);
-      position: sticky; bottom: 78px; z-index: 15;
-    }
-    .chat-input-bar:focus-within { border-color: var(--primary); }
-    .chat-input-bar input { border: none; outline: none; flex: 1; background: transparent; color: var(--text); font-size: 0.9rem; }
-    .btn-send {
-      background: var(--primary); color: white; border: none; padding: 9px 15px; border-radius: 10px;
-      font-weight: 700; font-size: 0.83rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-    }
+    /* Buttons & Dock */
+    .btn { padding: 8px 13px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.81rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-wa { background: #16a34a; color: white; }
+    .btn-tg { background: #0284c7; color: white; }
+    .btn-soft { background: var(--soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-mini { border: 1px solid var(--border); background: var(--soft); color: var(--text); padding: 4px 9px; border-radius: 8px; font-size: 0.73rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
-    /* Tab 3: Data & Peta */
-    .subtabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .subtab {
-      flex: 1; padding: 9px; border-radius: 11px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text2); font-weight: 700; font-size: 0.83rem; cursor: pointer;
-    }
-    .subtab.active { background: var(--primary); color: white; border-color: var(--primary); }
-    .data-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
-    }
-    .data-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
-    .tot-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .tot-pill { background: var(--primary-soft); color: var(--primary-ink); font-size: 0.73rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
-    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 8px; }
-    .mini-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); color: var(--text2); }
-
-    /* Floating Bottom Dock */
     .dock-wrap { position: fixed; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; z-index: 40; pointer-events: none; padding: 0 12px; }
     .dock {
       pointer-events: auto; background: var(--dock); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border); border-radius: 99px; padding: 5px; display: flex; gap: 4px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.18);
     }
-    .dock-btn {
-      border: none; background: transparent; color: var(--text2); padding: 8px 14px; border-radius: 99px;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700;
-    }
-    .dock-btn.active { background: var(--primary); color: white; }
+    .dock-btn { border: none; background: transparent; color: var(--text2); padding: 8px 13px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 0.77rem; font-weight: 700; }
+    .dock-btn:hover { background: var(--soft); color: var(--text); }
+    .dock-btn.dock-pri { background: var(--primary); color: white; }
     .dock-lbl { display: none; }
-    @media (min-width: 440px) { .dock-lbl { display: inline; } }
+    @media (min-width: 480px) { .dock-lbl { display: inline; } }
 
     /* Modal */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65);
-      backdrop-filter: blur(4px); z-index: 60; align-items: flex-end; justify-content: center;
-    }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.65); backdrop-filter: blur(4px); z-index: 60; align-items: flex-end; justify-content: center; }
     .modal-bg.open { display: flex; }
     @media (min-width: 640px) { .modal-bg { align-items: center; padding: 16px; } }
-    .modal {
-      background: var(--surface); color: var(--text); width: 100%; max-width: 580px; max-height: 88vh;
-      overflow-y: auto; border-radius: 20px 20px 0 0; padding: 22px 18px; position: relative; border: 1px solid var(--border);
-    }
+    .modal { background: var(--surface); color: var(--text); width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 22px 18px; position: relative; border: 1px solid var(--border); }
     @media (min-width: 640px) { .modal { border-radius: 20px; padding: 24px; } }
-    .modal-close {
-      position: absolute; top: 14px; right: 14px; background: var(--soft); border: 1px solid var(--border);
-      width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--text2);
-    }
-    .btn {
-      padding: 9px 14px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.83rem;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-wa { background: #16a34a; color: white; }
-    .btn-tg { background: #0284c7; color: white; }
-    .btn-soft { background: var(--soft); color: var(--text); border: 1px solid var(--border); }
-    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .modal-close { position: absolute; top: 14px; right: 14px; background: var(--soft); border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; color: var(--text2); }
     .section-box { background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 12px 0; font-size: 0.86rem; }
     .checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
     .checklist li { display: flex; gap: 7px; align-items: flex-start; color: var(--text2); }
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 8px; }
+    .mini-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); color: var(--text2); }
     .share-preview { background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 0.82rem; white-space: pre-line; margin: 10px 0; max-height: 200px; overflow-y: auto; }
-    .region-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
-    .region-opt {
-      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--soft);
-      color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: left;
-    }
-    .region-opt.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-ink); }
   </style>
 </head>
 <body>
@@ -259,118 +240,154 @@
 <header>
   <div class="container">
     <div class="nav">
-      <div class="brand" onclick="pindahView('kabar')">
-        <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
-          <defs>
-            <linearGradient id="ng" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f766e"/><stop offset="60%" stop-color="#0d9488"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
-          </defs>
+      <div class="brand" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <svg viewBox="0 0 40 40" width="35" height="35" fill="none">
+          <defs><linearGradient id="ng" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f766e"/><stop offset="60%" stop-color="#0d9488"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
           <rect width="40" height="40" rx="12" fill="url(#ng)"/>
           <path d="M11.5 29V12L28.5 29V19.5" stroke="white" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M28.5 6.5L29.9 10.1L33.5 11.5L29.9 12.9L28.5 16.5L27.1 12.9L23.5 11.5L27.1 10.1Z" fill="#fbbf24"/>
         </svg>
         <h1>NITI</h1>
       </div>
-
       <div class="nav-actions">
-        <button class="pill-btn" id="btnWilayah" onclick="bukaModalWilayah()"></button>
-        <button class="icon-btn" id="btnToggleSearch" onclick="toggleSearch()" title="Cari & Urutkan"></button>
-        <button class="pill-btn" id="btnCycleTheme" onclick="cycleTheme()" title="Ganti Mode Tema"></button>
+        <button class="pill-btn" onclick="bukaModalPeta()" id="btnNavPeta"></button>
+        <button class="pill-btn" onclick="cycleTheme()" id="btnCycleTheme"></button>
       </div>
-    </div>
-
-    <div class="search-drawer" id="searchDrawer">
-      <div class="search-input-wrap">
-        <span id="searchIco"></span>
-        <input type="text" id="searchInput" placeholder="Cari kata kunci info atau wilayah..." oninput="renderFeed()" />
-      </div>
-      <select id="sortSelect" class="sort-select" onchange="renderFeed()">
-        <option value="sorot">Prioritas & Sorotan</option>
-        <option value="terbaru">Terbaru</option>
-        <option value="segera">Segera Berakhir</option>
-      </select>
     </div>
   </div>
 </header>
 
 <main class="container">
-  <!-- VIEW 1: KABAR (Gaya Feed Threads/X — Bersih & Lega) -->
-  <section id="view-kabar" class="view active">
-    <div class="ticker-bar" onclick="klikTickerCuaca()">
-      <div class="ticker-left">
-        <div class="ticker-ico" id="tickerIco"></div>
-        <div class="ticker-txt" id="tickerTxt">Memuat kabar terbaru...</div>
-      </div>
-      <span class="ticker-badge" id="tickerCount">0 Info</span>
-    </div>
+  <!-- 1. IDENTITAS NITI DI HALAMAN DEPAN (Bento Hero + Chat Si Niti) -->
+  <section class="niti-hero" id="heroSection">
+    <div class="hero-grid">
+      <div>
+        <div class="mascot-row">
+          <div class="mascot-wrap">
+            <svg viewBox="0 0 80 80" width="56" height="56" fill="none">
+              <line x1="40" y1="6" x2="40" y2="16" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="40" cy="6" r="4" fill="#f59e0b"/>
+              <rect x="12" y="16" width="56" height="52" rx="22" fill="#0d9488"/>
+              <path d="M14 29 C28 21, 52 21, 66 29" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="20" y="31" width="40" height="24" rx="12" fill="#0f172a"/>
+              <circle class="mascot-eye" cx="31" cy="43" r="3.8" fill="#5eead4"/>
+              <circle class="mascot-eye" cx="49" cy="43" r="3.8" fill="#5eead4"/>
+              <path d="M35 50 Q40 53.5 45 50" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="speech-tag" id="speechTag"></div>
+            <div class="speech-text" id="speechText">Wilujeng! Mau cek informasi daerah apa hari ini?</div>
+          </div>
+        </div>
 
-    <div class="chips-row">
+        <div class="ask-capsule">
+          <span id="askIco" style="color:var(--primary); display:flex;"></span>
+          <input type="text" id="chatInput" placeholder="Tanya info kota, layanan, wisata, atau tempat sekitar..." onkeydown="if(event.key==='Enter') kirimChatAI()" />
+          <button class="ask-btn" onclick="kirimChatAI()" id="btnSendChat"></button>
+        </div>
+
+        <div class="quick-row" id="quickGrid"></div>
+
+        <div class="chat-box" id="chatBox">
+          <div class="chat-msgs" id="chatThread"></div>
+          <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+            <button class="btn-mini" onclick="resetChat()">Reset Obrolan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Kanan Hero: Cuaca & Ringkasan Wilayah -->
+      <div class="hero-side">
+        <div class="side-box" id="sideWeatherBox" onclick="klikCuacaHero()">
+          <div class="side-lbl"><span>Cuaca Terkini</span><span id="sideCloudIco"></span></div>
+          <div class="side-title" id="sideWeatherTitle">Memuat prakiraan...</div>
+          <div class="side-desc" id="sideWeatherDesc">Data cuaca otomatis diperbarui.</div>
+        </div>
+        <div class="side-box" onclick="bukaModalPeta()">
+          <div class="side-lbl"><span>Direktori & Peta Lokal</span><span id="sidePinIco"></span></div>
+          <div class="side-title" id="sideDirTitle">Memuat direktori...</div>
+          <div class="side-desc">Klik untuk mencari lokasi kuliner, apotek, klinik & fasilitas terdekat.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PENATAAN BERITA & INFORMASI TERSTRUKTUR -->
+  <section id="newsSection">
+    <!-- Filter 2-Tingkat Terpisah (Daerah ≠ Kecamatan!) -->
+    <div class="news-controls">
+      <div class="filter-top">
+        <select id="daerahSelect" class="select-clean" onchange="onUbahDaerah()">
+          <option value="Semua">🌏 Semua Daerah</option>
+          <option value="Kota Tasikmalaya">Kota Tasikmalaya</option>
+          <option value="Kab. Tasikmalaya">Kab. Tasikmalaya</option>
+          <option value="Kab. Garut">Kab. Garut</option>
+          <option value="Kab. Ciamis">Kab. Ciamis</option>
+          <option value="Kota Banjar">Kota Banjar</option>
+          <option value="Kab. Pangandaran">Kab. Pangandaran</option>
+          <option value="Jawa Barat">Jawa Barat</option>
+        </select>
+
+        <select id="kecSelect" class="select-clean" onchange="renderSemuaBerita()" style="display:none;">
+          <option value="Semua">Semua Kecamatan</option>
+        </select>
+
+        <div class="search-inline">
+          <span id="searchIco" style="color:var(--muted); display:flex;"></span>
+          <input type="text" id="searchInput" placeholder="Filter berita / layanan..." oninput="renderSemuaBerita()" />
+        </div>
+
+        <select id="sortSelect" class="select-clean" onchange="renderSemuaBerita()">
+          <option value="sorot">Urut: Sorotan</option>
+          <option value="terbaru">Urut: Terbaru</option>
+          <option value="segera">Urut: Segera Habis</option>
+        </select>
+      </div>
       <div class="chips" id="categoryChips"></div>
     </div>
 
-    <div class="feed-list" id="feedList"></div>
-  </section>
-
-  <!-- VIEW 2: TANYA NITI (Gaya Perplexity/ChatGPT — Fokus Percakapan) -->
-  <section id="view-tanya" class="view">
-    <div class="chat-welcome">
-      <div class="mascot-row">
-        <div class="mascot-wrap">
-          <svg viewBox="0 0 80 80" width="54" height="54" fill="none">
-            <line x1="40" y1="6" x2="40" y2="16" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="40" cy="6" r="4" fill="#f59e0b"/>
-            <rect x="12" y="16" width="56" height="52" rx="22" fill="#0d9488"/>
-            <path d="M14 29 C28 21, 52 21, 66 29" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
-            <rect x="20" y="31" width="40" height="24" rx="12" fill="#0f172a"/>
-            <circle class="mascot-eye" cx="31" cy="43" r="3.8" fill="#5eead4"/>
-            <circle class="mascot-eye" cx="49" cy="43" r="3.8" fill="#5eead4"/>
-            <path d="M35 50 Q40 53.5 45 50" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div>
-          <div style="font-size:0.72rem; font-weight:800; color:var(--primary-ink); text-transform:uppercase;">Si Niti • Asisten Info Daerah</div>
-          <div style="font-size:0.93rem; font-weight:700;" id="chatGreeting">Wilujeng! Mau cek informasi daerah apa hari ini?</div>
-        </div>
-      </div>
-      <div class="quick-grid" id="quickGrid"></div>
+    <!-- Seksi A: Sorotan Utama -->
+    <div class="sec-head">
+      <h2 id="headSorot"></h2>
+      <button class="btn-mini" onclick="bagikanRingkasan()" id="btnShareTop"></button>
     </div>
+    <div class="featured-grid two-cols" id="featuredGrid"></div>
 
-    <div class="chat-thread" id="chatThread"></div>
+    <!-- Seksi B: Kabar & Layanan Lainnya (Grid 2-3 Kolom) -->
+    <div class="sec-head">
+      <h2 id="headFeed"></h2>
+      <span class="sec-sub" id="feedCountLabel"></span>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
 
-    <div class="chat-input-bar">
-      <input type="text" id="chatInput" placeholder="Tanya info kota, layanan, wisata, atau tempat sekitar..." onkeydown="if(event.key==='Enter') kirimChatAI()" />
-      <button class="btn-soft" style="padding:7px 10px; font-size:0.75rem;" onclick="resetChat()">Reset</button>
-      <button class="btn-send" onclick="kirimChatAI()" id="btnSendChat"></button>
+    <!-- Seksi Anti-Sepi (Otomatis muncul jika hasil filter sedikit < 3 kartu) -->
+    <div id="extraSection" style="display:none;">
+      <div class="sec-head">
+        <h2 id="headExtra"></h2>
+        <span class="sec-sub">Informasi daerah terkait lainnya</span>
+      </div>
+      <div class="news-grid" id="extraGrid"></div>
     </div>
   </section>
 
-  <!-- VIEW 3: DATA & PETA (Eksplorasi Open Data & Direktori Tempat) -->
-  <section id="view-data" class="view">
-    <div class="subtabs">
-      <button class="subtab active" id="subOpenData" onclick="pilihSubData('opendata')">📊 Open Data Resmi</button>
-      <button class="subtab" id="subPeta" onclick="pilihSubData('peta')">📍 Direktori Peta</button>
+  <!-- 3. KILAS DATA RESMI DAERAH (Strip Horizontal Ringkas) -->
+  <section id="dataSection" style="margin-top:26px;">
+    <div class="sec-head">
+      <h2 id="headData"></h2>
+      <button class="btn-mini" onclick="bukaModalPeta()">Buka Pencari Peta →</button>
     </div>
-
-    <div id="panelOpenData"></div>
-    <div id="panelPeta" style="display:none;">
-      <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <div class="search-input-wrap" style="background:var(--surface);">
-          <span id="dirSearchIco"></span>
-          <input type="text" id="dirSearchInput" placeholder="Cari tempat (baso, apotek, klinik, spbu)..." oninput="renderDirektoriTab()" />
-        </div>
-        <button class="btn btn-primary" onclick="urutGPSDirektori()" id="btnGpsDir">GPS</button>
-      </div>
-      <div id="dirCardsList"></div>
-    </div>
+    <div class="data-strip" id="dataStrip"></div>
   </section>
 </main>
 
 <!-- Floating Bottom Dock -->
 <div class="dock-wrap">
   <nav class="dock">
-    <button class="dock-btn active" id="dockKabar" onclick="pindahView('kabar')"></button>
-    <button class="dock-btn" id="dockTanya" onclick="pindahView('tanya')"></button>
-    <button class="dock-btn" id="dockData" onclick="pindahView('data')"></button>
-    <button class="dock-btn" id="dockShare" onclick="bagikanRingkasan()"></button>
+    <button class="dock-btn" onclick="window.scrollTo({top:0, behavior:'smooth'}); setTimeout(()=>document.getElementById('chatInput').focus(), 250);" id="dockAI"></button>
+    <button class="dock-btn" onclick="document.getElementById('newsSection').scrollIntoView({behavior:'smooth'})" id="dockNews"></button>
+    <button class="dock-btn" onclick="document.getElementById('dataSection').scrollIntoView({behavior:'smooth'})" id="dockData"></button>
+    <button class="dock-btn dock-pri" onclick="bagikanRingkasan()" id="dockShare"></button>
   </nav>
 </div>
 
@@ -382,13 +399,25 @@
   </div>
 </div>
 
-<!-- MODAL PILIH WILAYAH DINAMIS -->
-<div class="modal-bg" id="wilayahModal" onclick="if(event.target===this) tutupModal('wilayahModal')">
+<!-- MODAL OPEN DATA DETAIL -->
+<div class="modal-bg" id="openDataModal" onclick="if(event.target===this) tutupModal('openDataModal')">
   <div class="modal">
-    <button class="modal-close" onclick="tutupModal('wilayahModal')">&times;</button>
-    <h3 style="font-size:1.08rem; margin-bottom:4px;">Pilih Cakupan Wilayah</h3>
-    <p style="font-size:0.8rem; color:var(--muted);">Saring kabar dan jawaban AI sesuai daerah Anda.</p>
-    <div class="region-grid" id="regionGrid"></div>
+    <button class="modal-close" onclick="tutupModal('openDataModal')">&times;</button>
+    <div id="openDataContent"></div>
+  </div>
+</div>
+
+<!-- MODAL DIREKTORI PETA -->
+<div class="modal-bg" id="petaModal" onclick="if(event.target===this) tutupModal('petaModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="tutupModal('petaModal')">&times;</button>
+    <h3 style="font-size:1.1rem; margin-bottom:4px;">Direktori Tempat & Peta</h3>
+    <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">Cari langsung tempat makan, apotek, klinik, SPBU, atau layanan sekitar.</p>
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <div class="search-inline" style="flex:1;"><input type="text" id="dirSearchInput" placeholder="Ketik baso, apotek, spbu..." oninput="renderModalPeta()" /></div>
+      <button class="btn btn-primary" onclick="urutGPSDirektori()">GPS Terdekat</button>
+    </div>
+    <div id="dirModalList"></div>
   </div>
 </div>
 
@@ -413,8 +442,8 @@
     monitor: (c) => svg(`<rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>`, c),
     sun: (c) => svg(`<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`, c),
     moon: (c) => svg(`<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`, c),
-    home: (c) => svg(`<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`, c),
     bot: (c) => svg(`<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>`, c),
+    news: (c) => svg(`<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>`, c),
     db: (c) => svg(`<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>`, c),
     share: (c) => svg(`<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>`, c),
     send: (c) => svg(`<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>`, c),
@@ -428,7 +457,6 @@
     copy: (c) => svg(`<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>`, c)
   };
 
-  // === 3-MODE THEME CYCLER (1 Tombol Ringkas) ===
   const THEME_ORDER = ["system", "light", "dark"];
   function applyTheme(pref) {
     const dark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -448,19 +476,11 @@
     if ((localStorage.getItem("niti_theme") || "system") === "system") applyTheme("system");
   });
 
-  // === STATE & DATA ===
-  let dataInfo = [];
-  let dataDirektori = [];
-  let dataOpen = [];
-  let kategoriAktif = "Semua";
-  let wilayahAktif = "Semua";
-  let chatHistory = [];
-  let cachedGPS = null;
+  // Pemetaan Kecamatan Resmi hanya muncul bila Daerah yang dipilih cocok (tidak tercampur!)
+  const SUB_WILAYAH_MAP = {
+    "Kota Tasikmalaya": ["Cihideung", "Cipedes", "Tawang", "Indihiang", "Kawalu", "Cibeureum", "Tamansari", "Mangkubumi", "Bungursari", "Purbaratu"]
+  };
 
-  const WILAYAH_DASAR = [
-    "Semua", "Kota Tasikmalaya", "Kab. Tasikmalaya", "Kab. Ciamis",
-    "Kab. Garut", "Kota Banjar", "Kab. Pangandaran", "Jawa Barat"
-  ];
   const KATEGORI_LIST = [
     { key: "Semua", label: "Semua" },
     { key: "UMKM", label: "UMKM" },
@@ -471,18 +491,30 @@
     { key: "Loker", label: "Loker" }
   ];
 
+  let dataInfo = [], dataDirektori = [], dataOpen = [];
+  let kategoriAktif = "Semua", chatHistory = [], cachedGPS = null;
+
   function esc(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
 
   function initUI() {
     applyTheme(localStorage.getItem("niti_theme") || "system");
-    document.getElementById("btnToggleSearch").innerHTML = ICONS.search();
-    document.getElementById("searchIco").innerHTML = ICONS.search();
-    document.getElementById("dirSearchIco").innerHTML = ICONS.search();
-    document.getElementById("tickerIco").innerHTML = ICONS.cloud();
+    document.getElementById("btnNavPeta").innerHTML = `${ICONS.pin()} Peta Tempat`;
+    document.getElementById("speechTag").innerHTML = `${ICONS.sparkles()} Si Niti • Asisten Informasi`;
+    document.getElementById("askIco").innerHTML = ICONS.bot("icon-lg");
     document.getElementById("btnSendChat").innerHTML = `${ICONS.sparkles()} Tanya`;
-    document.getElementById("dockKabar").innerHTML = `${ICONS.home()} <span class="dock-lbl">Kabar</span>`;
-    document.getElementById("dockTanya").innerHTML = `${ICONS.bot()} <span class="dock-lbl">Tanya NITI</span>`;
-    document.getElementById("dockData").innerHTML = `${ICONS.db()} <span class="dock-lbl">Data & Peta</span>`;
+    document.getElementById("sideCloudIco").innerHTML = ICONS.cloud();
+    document.getElementById("sidePinIco").innerHTML = ICONS.pin();
+    document.getElementById("searchIco").innerHTML = ICONS.search();
+
+    document.getElementById("headSorot").innerHTML = `${ICONS.sparkles()} Sorotan Utama`;
+    document.getElementById("btnShareTop").innerHTML = `${ICONS.share()} Bagikan Ringkasan`;
+    document.getElementById("headFeed").innerHTML = `${ICONS.news()} Kabar & Layanan Daerah`;
+    document.getElementById("headExtra").innerHTML = `${ICONS.news()} Info Terkait Lainnya`;
+    document.getElementById("headData").innerHTML = `${ICONS.db()} Kilas Data Resmi Daerah`;
+
+    document.getElementById("dockAI").innerHTML = `${ICONS.bot()} <span class="dock-lbl">Tanya AI</span>`;
+    document.getElementById("dockNews").innerHTML = `${ICONS.news()} <span class="dock-lbl">Berita</span>`;
+    document.getElementById("dockData").innerHTML = `${ICONS.db()} <span class="dock-lbl">Data</span>`;
     document.getElementById("dockShare").innerHTML = `${ICONS.share()} <span class="dock-lbl">Bagikan</span>`;
 
     const jam = new Date().getHours();
@@ -490,7 +522,7 @@
     if (jam >= 11 && jam < 15) sapa = "Wilujeng siang!";
     else if (jam >= 15 && jam < 18) sapa = "Wilujeng sonten!";
     else if (jam >= 18 || jam < 4) sapa = "Wilujeng wengi!";
-    document.getElementById("chatGreeting").textContent = `${sapa} Tanya apa saja seputar wilayah & data publik.`;
+    document.getElementById("speechText").textContent = `${sapa} Mau cek informasi daerah apa hari ini?`;
 
     const quicks = [
       { txt: "Cuaca hari ini", q: "Bagaimana prakiraan cuaca hari ini?" },
@@ -501,7 +533,6 @@
     document.getElementById("quickGrid").innerHTML = quicks.map(x =>
       `<button class="quick-pill" onclick="pakaiQuick('${x.q}')">${ICONS.sparkles()} ${x.txt}</button>`
     ).join("");
-    updateWilayahLabel();
   }
 
   initUI();
@@ -514,7 +545,9 @@
     dataInfo = Array.isArray(pub) ? pub : [];
     dataDirektori = Array.isArray(dir) ? dir : [];
     dataOpen = Array.isArray(op) ? op : [];
-    renderAll();
+    renderHeroSide();
+    renderSemuaBerita();
+    renderDataStrip();
     cekDeepLink();
   });
 
@@ -525,97 +558,106 @@
     }
   }
 
-  function pindahView(nama) {
-    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-    document.getElementById("view-" + nama).classList.add("active");
-    document.getElementById("dockKabar").classList.toggle("active", nama === "kabar");
-    document.getElementById("dockTanya").classList.toggle("active", nama === "tanya");
-    document.getElementById("dockData").classList.toggle("active", nama === "data");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    if (nama === "tanya") setTimeout(() => document.getElementById("chatInput").focus(), 250);
-  }
-
-  function toggleSearch() {
-    const d = document.getElementById("searchDrawer");
-    d.classList.toggle("open");
-    if (d.classList.contains("open")) document.getElementById("searchInput").focus();
-  }
-
-  function updateWilayahLabel() {
-    const lbl = wilayahAktif === "Semua" ? "Semua Wilayah" : wilayahAktif;
-    document.getElementById("btnWilayah").innerHTML = `${ICONS.pin()} ${esc(lbl)}`;
-  }
-
-  function bukaModalWilayah() {
-    const dinamis = new Set(WILAYAH_DASAR);
-    dataInfo.forEach(x => { if (x.kecamatan && x.kecamatan !== "Semua") dinamis.add(x.kecamatan); });
-    document.getElementById("regionGrid").innerHTML = [...dinamis].map(w => `
-      <button class="region-opt ${wilayahAktif === w ? 'active' : ''}" onclick="pilihWilayah('${esc(w)}')">
-        ${w === 'Semua' ? '🌏 Semua Wilayah' : '📍 ' + esc(w)}
-      </button>
-    `).join("");
-    document.getElementById("wilayahModal").classList.add("open");
-  }
-
-  function pilihWilayah(w) {
-    wilayahAktif = w;
-    updateWilayahLabel();
-    tutupModal("wilayahModal");
-    renderAll();
-  }
-
-  function renderAll() {
-    renderTicker();
-    renderChips();
-    renderFeed();
-    renderOpenDataTab();
-    renderDirektoriTab();
-  }
-
-  function kartuAktifSekarang() {
+  function kartuAktif() {
     const now = new Date();
     return dataInfo.filter(x => !x.expires_at || isNaN(new Date(x.expires_at)) || new Date(x.expires_at) > now);
   }
 
-  function renderTicker() {
-    const aktif = kartuAktifSekarang();
+  function renderHeroSide() {
+    const aktif = kartuAktif();
     const cuaca = aktif.find(x => x.kategori === "Cuaca & Jalan");
-    document.getElementById("tickerCount").textContent = `${aktif.length} Info`;
-    document.getElementById("tickerTxt").textContent = cuaca ? cuaca.judul : "Pantau kabar resmi & info wilayah terkini";
+    document.getElementById("sideWeatherTitle").textContent = cuaca ? cuaca.judul : "Info Cuaca Terkini";
+    document.getElementById("sideWeatherDesc").textContent = cuaca ? cuaca.ringkasan : "Prakiraan wilayah diperbarui otomatis setiap pagi.";
+    document.getElementById("sideDirTitle").textContent = `${dataDirektori.length} Titik Peta & ${dataOpen.length} Dataset`;
   }
 
-  function klikTickerCuaca() {
-    const cuaca = kartuAktifSekarang().find(x => x.kategori === "Cuaca & Jalan");
+  function klikCuacaHero() {
+    const cuaca = kartuAktif().find(x => x.kategori === "Cuaca & Jalan");
     if (cuaca) bukaDetail(cuaca.id);
-    else { kategoriAktif = "Cuaca & Jalan"; renderChips(); renderFeed(); }
   }
 
-  function matchWilayahItem(item) {
-    if (wilayahAktif === "Semua") return true;
-    const w = wilayahAktif.toLowerCase();
-    const gab = `${item.kecamatan || ""} ${item.judul || ""} ${item.ringkasan || ""}`.toLowerCase();
-    return (item.kecamatan || "") === "Semua" || gab.includes(w);
+  function onUbahDaerah() {
+    const daerah = document.getElementById("daerahSelect").value;
+    const kecEl = document.getElementById("kecSelect");
+    const subList = SUB_WILAYAH_MAP[daerah];
+    if (subList) {
+      kecEl.style.display = "inline-block";
+      kecEl.innerHTML = `<option value="Semua">Semua Kecamatan</option>` + subList.map(k => `<option value="${k}">Kec. ${k}</option>`).join("");
+    } else {
+      kecEl.style.display = "none";
+      kecEl.value = "Semua";
+    }
+    renderSemuaBerita();
   }
 
-  function renderChips() {
-    const aktif = kartuAktifSekarang().filter(matchWilayahItem);
-    document.getElementById("categoryChips").innerHTML = KATEGORI_LIST.map(c => {
-      const cnt = c.key === "Semua" ? aktif.length : aktif.filter(x => x.kategori === c.key).length;
-      if (cnt === 0 && c.key !== "Semua") return "";
-      return `<button class="chip ${kategoriAktif === c.key ? 'active' : ''}" onclick="kategoriAktif='${c.key}'; renderChips(); renderFeed();">${c.label} (${cnt})</button>`;
-    }).join("");
+  function matchDaerah(item, daerah, kec) {
+    const teks = `${item.kecamatan || ""} ${item.judul || ""} ${item.ringkasan || ""} ${item.sumberLabel || ""}`.toLowerCase();
+    if (daerah !== "Semua") {
+      const d = daerah.toLowerCase();
+      // Cek kecocokan daerah; kartu "Kota Tasikmalaya" biasanya memakai nama kecamatan atau "Tasik"
+      const tasikKec = SUB_WILAYAH_MAP["Kota Tasikmalaya"].map(x => x.toLowerCase());
+      const itemIsKotaTasik = teks.includes("tasikmalaya") || teks.includes("tasik") || tasikKec.some(k => (item.kecamatan || "").toLowerCase() === k) || (item.kecamatan || "") === "Semua";
+      if (d === "kota tasikmalaya" && !itemIsKotaTasik) return false;
+      if (d !== "kota tasikmalaya" && !teks.includes(d) && (item.kecamatan || "") !== "Semua") return false;
+    }
+    if (kec !== "Semua") {
+      return (item.kecamatan || "") === "Semua" || teks.includes(kec.toLowerCase());
+    }
+    return true;
   }
 
-  function renderFeed() {
-    const kw = (document.getElementById("searchInput").value || "").toLowerCase();
-    const sortBy = (document.getElementById("sortSelect") || {}).value || "sorot";
+  function buildCardHTML(item, isFeatured = false) {
     const now = new Date();
+    const isResmi = item.sumberTipe === "resmi";
+    const sisaJam = item.expires_at ? (new Date(item.expires_at) - now) / 3600000 : 999;
+    const isSorot = (item.urgency_score || 5) >= 8 || item.sifatInfo === "sesaat";
+    const waktuTag = item.sifatInfo === "tetap"
+      ? `<span class="badge b-resmi">Tetap</span>`
+      : (sisaJam <= 24 ? `<span class="badge b-warga">Hari Ini</span>` : (isSorot ? `<span class="badge b-sorot">Sorotan</span>` : ""));
 
-    let list = kartuAktifSekarang().filter(item => {
-      const mKat = kategoriAktif === "Semua" || item.kategori === kategoriAktif;
-      const mWil = matchWilayahItem(item);
-      const mKey = !kw || `${item.judul} ${item.ringkasan} ${item.kecamatan}`.toLowerCase().includes(kw);
-      return mKat && mWil && mKey;
+    return `
+      <article class="card ${isFeatured ? 'card-featured' : ''}" onclick="bukaDetail(${item.id})">
+        <div>
+          <div class="card-top">
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <span class="badge b-cat">${esc(item.kategori)}</span>
+              ${waktuTag}
+            </div>
+            <span class="badge ${isResmi ? 'b-resmi' : 'b-warga'}">${ICONS.shield()} ${esc((item.sumberLabel || "").replace(/^[^\w\s•]+\s*/, ""))}</span>
+          </div>
+          <h3>${esc(item.judul)}</h3>
+          <p>${esc(item.ringkasan)}</p>
+        </div>
+        <div class="card-foot">
+          <div class="card-meta">
+            <span>${ICONS.pin()} ${esc(item.kecamatan)}</span>
+            <span>${ICONS.clock()} s/d ${esc(item.batasWaktu)}</span>
+          </div>
+          <button class="btn-mini" onclick="bagikanKartu(event, ${item.id})">${ICONS.share()} Bagikan</button>
+        </div>
+      </article>`;
+  }
+
+  function renderSemuaBerita() {
+    const daerah = document.getElementById("daerahSelect").value;
+    const kec = document.getElementById("kecSelect").value;
+    const kw = (document.getElementById("searchInput").value || "").toLowerCase();
+    const sortBy = document.getElementById("sortSelect").value;
+
+    const aktifSemua = kartuAktif();
+    const aktifWilayah = aktifSemua.filter(x => matchDaerah(x, daerah, kec));
+
+    // Render Chips Kategori
+    document.getElementById("categoryChips").innerHTML = KATEGORI_LIST.map(c => {
+      const cnt = c.key === "Semua" ? aktifWilayah.length : aktifWilayah.filter(x => x.kategori === c.key).length;
+      if (cnt === 0 && c.key !== "Semua") return "";
+      return `<button class="chip ${kategoriAktif === c.key ? 'active' : ''}" onclick="kategoriAktif='${c.key}'; renderSemuaBerita();">${c.label} (${cnt})</button>`;
+    }).join("");
+
+    let list = aktifWilayah.filter(x => {
+      const mKat = kategoriAktif === "Semua" || x.kategori === kategoriAktif;
+      const mKey = !kw || `${x.judul} ${x.ringkasan} ${x.kecamatan}`.toLowerCase().includes(kw);
+      return mKat && mKey;
     });
 
     list.sort((a, b) => {
@@ -626,40 +668,76 @@
       return sB - sA;
     });
 
-    const el = document.getElementById("feedList");
+    // Seksi 1: Sorotan Utama (1-2 kartu pertama)
+    const featEl = document.getElementById("featuredGrid");
+    const newsEl = document.getElementById("newsGrid");
+    const extraWrap = document.getElementById("extraSection");
+
     if (list.length === 0) {
-      el.innerHTML = `<div class="card" style="text-align:center; padding:28px;"><p>Belum ada info pada filter ini.</p><button class="btn btn-soft" onclick="kategoriAktif='Semua'; wilayahAktif='Semua'; document.getElementById('searchInput').value=''; updateWilayahLabel(); renderAll();">Tampilkan Semua</button></div>`;
-      return;
+      featEl.className = "featured-grid";
+      featEl.innerHTML = `<div class="card" style="text-align:center;"><p>Belum ada informasi pada filter ini.</p><button class="btn btn-soft" style="margin:0 auto;" onclick="kategoriAktif='Semua'; document.getElementById('searchInput').value=''; document.getElementById('daerahSelect').value='Semua'; onUbahDaerah();">Tampilkan Semua</button></div>`;
+      newsEl.innerHTML = "";
+      document.getElementById("feedCountLabel").textContent = "0 kabar";
+    } else if (list.length <= 2) {
+      featEl.className = list.length === 2 ? "featured-grid two-cols" : "featured-grid";
+      featEl.innerHTML = list.map((it, idx) => buildCardHTML(it, idx === 0)).join("");
+      newsEl.innerHTML = "";
+      document.getElementById("feedCountLabel").textContent = `${list.length} kabar terpilih`;
+    } else {
+      featEl.className = "featured-grid two-cols";
+      featEl.innerHTML = buildCardHTML(list[0], true) + buildCardHTML(list[1], false);
+      const sisa = list.slice(2);
+      newsEl.innerHTML = sisa.map(it => buildCardHTML(it, false)).join("");
+      document.getElementById("feedCountLabel").textContent = `${list.length} informasi aktif`;
     }
 
-    el.innerHTML = list.map(item => {
-      const isResmi = item.sumberTipe === "resmi";
-      const isSorot = (item.urgency_score || 5) >= 8 || item.sifatInfo === "sesaat";
-      const sisaJam = item.expires_at ? (new Date(item.expires_at) - now) / 3600000 : 999;
-      const waktuTag = item.sifatInfo === "tetap"
-        ? `<span class="badge b-resmi">Tetap</span>`
-        : (sisaJam <= 24 ? `<span class="badge b-warga">Hari Ini</span>` : (isSorot ? `<span class="badge b-sorot">Sorotan</span>` : ""));
+    // Anti-Sepi Otomatis: jika filter menghasilkan <= 2 kartu, tampilkan info daerah lain di bawahnya!
+    if (list.length > 0 && list.length <= 2) {
+      const idsTampil = new Set(list.map(x => x.id));
+      const lainnya = aktifSemua.filter(x => !idsTampil.has(x.id)).slice(0, 6);
+      if (lainnya.length > 0) {
+        extraWrap.style.display = "block";
+        document.getElementById("extraGrid").innerHTML = lainnya.map(it => buildCardHTML(it, false)).join("");
+      } else {
+        extraWrap.style.display = "none";
+      }
+    } else {
+      extraWrap.style.display = "none";
+    }
+  }
 
+  function renderDataStrip() {
+    const el = document.getElementById("dataStrip");
+    if (!dataOpen.length) { el.innerHTML = `<div class="mini-data-card">Belum ada dataset Open Data.</div>`; return; }
+    el.innerHTML = dataOpen.map((ds, idx) => {
+      const pills = Object.entries(ds.ringkasan_total || {}).slice(0, 2).map(([k, v]) =>
+        `<span class="tot-pill">${esc(k.replace(/_/g, " "))}: ${Number(v).toLocaleString("id-ID")}</span>`
+      ).join("");
       return `
-      <article class="card ${isSorot ? 'card-sorot' : ''}" onclick="bukaDetail(${item.id})">
-        <div class="card-head">
-          <div class="card-badges">
-            <span class="badge b-cat">${esc(item.kategori)}</span>
-            ${waktuTag}
-          </div>
-          <span class="badge ${isResmi ? 'b-resmi' : 'b-warga'}">${ICONS.shield()} ${esc((item.sumberLabel || "").replace(/^[^\w\s•]+\s*/, ""))}</span>
-        </div>
-        <h3>${esc(item.judul)}</h3>
-        <p>${esc(item.ringkasan)}</p>
-        <div class="card-foot">
-          <div class="card-meta">
-            <span>${ICONS.pin()} ${esc(item.kecamatan)}</span>
-            <span>${ICONS.clock()} s/d ${esc(item.batasWaktu)}</span>
-          </div>
-          <button class="btn-mini" onclick="bagikanKartu(event, ${item.id})">${ICONS.share()} Bagikan</button>
-        </div>
-      </article>`;
+      <div class="mini-data-card" onclick="bukaOpenData(${idx})">
+        <h4>${esc(ds.judul)}</h4>
+        <div>${pills || `<span class="tot-pill">${ds.total_baris} baris resmi</span>`}</div>
+        <div style="font-size:0.74rem; color:var(--primary-ink); font-weight:700; margin-top:10px;">Lihat Tabel →</div>
+      </div>`;
     }).join("");
+  }
+
+  function bukaOpenData(idx) {
+    const ds = dataOpen[idx];
+    if (!ds) return;
+    const rows = (ds.data || []).slice(0, 15).map(r =>
+      `<tr>${Object.values(r).slice(0, 4).map(v => `<td>${esc(String(v))}</td>`).join("")}</tr>`
+    ).join("");
+    const pills = Object.entries(ds.ringkasan_total || {}).map(([k, v]) =>
+      `<span class="tot-pill">${esc(k.replace(/_/g, " "))}: ${Number(v).toLocaleString("id-ID")}</span>`
+    ).join("");
+    document.getElementById("openDataContent").innerHTML = `
+      <h3 style="font-size:1.1rem; margin-bottom:8px;">${esc(ds.judul)}</h3>
+      <div style="margin-bottom:10px;">${pills}</div>
+      <table class="mini-table"><tbody>${rows}</tbody></table>
+      <div class="action-row"><a href="${esc(ds.sumber)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.ext()} Sumber Resmi Portal Open Data</a></div>
+    `;
+    document.getElementById("openDataModal").classList.add("open");
   }
 
   function bukaDetail(id) {
@@ -675,13 +753,13 @@
       <div class="action-row">
         <button class="btn btn-wa" onclick="bagikanKartu(event, ${item.id})">${ICONS.share()} Bagikan</button>
         ${item.linkResmi ? `<a href="${esc(item.linkResmi)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.ext()} Sumber Resmi</a>` : ""}
-        <button class="btn btn-soft" onclick="tutupModal('detailModal'); pindahView('tanya'); pakaiQuick('Jelaskan lebih lanjut tentang ${esc(item.judul)}');">${ICONS.bot()} Tanya NITI</button>
+        <button class="btn btn-soft" onclick="tutupModal('detailModal'); window.scrollTo({top:0, behavior:'smooth'}); pakaiQuick('Jelaskan lebih lanjut tentang ${esc(item.judul)}');">${ICONS.bot()} Tanya AI</button>
       </div>
     `;
     document.getElementById("detailModal").classList.add("open");
   }
 
-  // === TAB 2: TANYA NITI (Chat Bubbles + Sumber Rujukan) ===
+  // === CHAT AI DI HERO HALAMAN DEPAN ===
   function ambilGPS(pertanyaan) {
     return new Promise((resolve) => {
       if (!/(sekitar|terdekat|dekat|sini|lokasi saya)/i.test(pertanyaan) || !navigator.geolocation) return resolve(cachedGPS);
@@ -720,6 +798,7 @@
   function resetChat() {
     chatHistory = [];
     document.getElementById("chatThread").innerHTML = "";
+    document.getElementById("chatBox").classList.remove("open");
   }
 
   async function kirimChatAI() {
@@ -728,16 +807,22 @@
     if (!q) return;
     inp.value = "";
 
+    const box = document.getElementById("chatBox");
     const thread = document.getElementById("chatThread");
+    box.classList.add("open");
     thread.innerHTML += `<div class="msg-user">${esc(q)}</div>`;
     const loadId = "ld-" + Date.now();
-    thread.innerHTML += `<div class="msg-bot" id="${loadId}">Si Niti sedang menelaah data...</div>`;
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    thread.innerHTML += `<div class="msg-bot" id="${loadId}">Si Niti sedang menelaah informasi...</div>`;
+    thread.scrollTop = thread.scrollHeight;
+
+    const daerah = document.getElementById("daerahSelect").value;
+    const kec = document.getElementById("kecSelect").value;
+    const wilayahKirim = kec !== "Semua" ? kec : daerah;
 
     const gps = await ambilGPS(q);
     const gabCari = (q + " " + chatHistory.map(h => h.text).join(" ")).toLowerCase();
     const kata = gabCari.split(/\s+/).filter(k => k.length > 2);
-    const konteks = kartuAktifSekarang().filter(x => kata.some(k => `${x.judul} ${x.ringkasan} ${x.kecamatan}`.toLowerCase().includes(k))).slice(0, 4);
+    const konteks = kartuAktif().filter(x => kata.some(k => `${x.judul} ${x.ringkasan} ${x.kecamatan}`.toLowerCase().includes(k))).slice(0, 4);
     const dirPeta = cariDirektoriPeta(gabCari, gps);
 
     try {
@@ -746,7 +831,7 @@
         body: JSON.stringify({
           action: "tanya_ai",
           pertanyaan: q,
-          kecamatan: wilayahAktif,
+          kecamatan: wilayahKirim,
           lat: gps ? gps.lat : null,
           lon: gps ? gps.lon : null,
           history: chatHistory.slice(-4),
@@ -757,11 +842,6 @@
       const data = await res.json();
       const jawaban = data.jawaban_warga || "Maaf, terjadi gangguan sementara.";
       chatHistory.push({ role: "user", text: q }, { role: "assistant", text: jawaban });
-
-      let sumberChips = [];
-      if (konteks.length) sumberChips.push(`Info Terkini (${konteks.length})`);
-      if (dirPeta.length) sumberChips.push(`Peta Direktori (${dirPeta.length})`);
-      if (data.is_demand_gap === false && !konteks.length && !dirPeta.length) sumberChips.push("Open Data / Kamus Wilayah");
 
       let aksi = "";
       if (Array.isArray(data.kontak_ditemukan)) {
@@ -778,70 +858,46 @@
       }
 
       document.getElementById(loadId).innerHTML = `
-        ${sumberChips.length ? `<div class="src-pills">${sumberChips.map(s => `<span class="src-chip">${esc(s)}</span>`).join("")}</div>` : ""}
-        <div>${esc(jawaban).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
+        <div><strong>NITI:</strong> ${esc(jawaban).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
         ${aksi ? `<div class="action-row">${aksi}</div>` : ""}
       `;
     } catch (e) {
       document.getElementById(loadId).textContent = "Maaf, koneksi ke server AI sedang terganggu.";
     }
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    thread.scrollTop = thread.scrollHeight;
   }
 
-  // === TAB 3: DATA & PETA ===
-  function pilihSubData(sub) {
-    document.getElementById("subOpenData").classList.toggle("active", sub === "opendata");
-    document.getElementById("subPeta").classList.toggle("active", sub === "peta");
-    document.getElementById("panelOpenData").style.display = sub === "opendata" ? "block" : "none";
-    document.getElementById("panelPeta").style.display = sub === "peta" ? "block" : "none";
-  }
-
-  function renderOpenDataTab() {
-    const el = document.getElementById("panelOpenData");
-    if (!dataOpen.length) { el.innerHTML = `<div class="data-card">Data resmi belum dimuat.</div>`; return; }
-    el.innerHTML = dataOpen.map(ds => {
-      const totPills = Object.entries(ds.ringkasan_total || {}).map(([k, v]) =>
-        `<span class="tot-pill">${esc(k.replace(/_/g, " "))}: ${Number(v).toLocaleString("id-ID")}</span>`
-      ).join("");
-      const previewRows = (ds.data || []).slice(0, 6).map(row => {
-        const vals = Object.values(row).slice(0, 4).map(v => `<td>${esc(String(v))}</td>`).join("");
-        return `<tr>${vals}</tr>`;
-      }).join("");
-      return `
-      <div class="data-card">
-        <h4>${esc(ds.judul)}</h4>
-        <div class="tot-pills">${totPills || `<span class="tot-pill">${ds.total_baris} baris resmi</span>`}</div>
-        <table class="mini-table"><tbody>${previewRows}</tbody></table>
-        <div class="action-row"><a href="${esc(ds.sumber)}" target="_blank" rel="noopener" class="btn btn-soft">${ICONS.ext()} Sumber Portal Open Data</a></div>
-      </div>`;
-    }).join("");
+  // === DIREKTORI PETA MODAL ===
+  function bukaModalPeta() {
+    renderModalPeta();
+    document.getElementById("petaModal").classList.add("open");
   }
 
   function urutGPSDirektori() {
     if (!navigator.geolocation) return alert("Browser tidak mendukung GPS.");
     navigator.geolocation.getCurrentPosition(p => {
       cachedGPS = { lat: p.coords.latitude, lon: p.coords.longitude };
-      renderDirektoriTab();
+      renderModalPeta();
     });
   }
 
-  function renderDirektoriTab() {
+  function renderModalPeta() {
     const q = (document.getElementById("dirSearchInput").value || "").toLowerCase();
     const rLat = cachedGPS ? cachedGPS.lat : -7.3332, rLon = cachedGPS ? cachedGPS.lon : 108.2174;
     const list = dataDirektori.filter(d => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(q))
       .map(d => ({ ...d, km: jarakKm(rLat, rLon, d.la, d.lo) }))
-      .sort((a, b) => a.km - b.km).slice(0, 30);
+      .sort((a, b) => a.km - b.km).slice(0, 25);
 
-    document.getElementById("dirCardsList").innerHTML = list.map(d => `
-      <div class="data-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+    document.getElementById("dirModalList").innerHTML = list.map(d => `
+      <div style="padding:10px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:10px;">
         <div>
-          <div style="font-size:0.72rem; color:var(--primary-ink); font-weight:700;">${esc(d.k)} • ${d.km.toFixed(1)} km</div>
-          <h4>${esc(d.n)}</h4>
-          <div style="font-size:0.8rem; color:var(--muted);">${esc(d.a)} ${d.t ? "• " + esc(d.t) : ""}</div>
+          <div style="font-size:0.71rem; color:var(--primary-ink); font-weight:700;">${esc(d.k)} • ${d.km.toFixed(1)} km</div>
+          <div style="font-weight:700; font-size:0.9rem;">${esc(d.n)}</div>
+          <div style="font-size:0.78rem; color:var(--muted);">${esc(d.a)} ${d.t ? "• " + esc(d.t) : ""}</div>
         </div>
         <a href="https://www.google.com/maps/search/?api=1&query=${d.la},${d.lo}" target="_blank" rel="noopener" class="btn btn-soft">${ICONS.pin()} Maps</a>
       </div>
-    `).join("") || `<div class="data-card">Tidak ada tempat cocok.</div>`;
+    `).join("") || `<p style="color:var(--muted);">Tidak ada tempat cocok.</p>`;
   }
 
   // === SHARE ORGANIK ===
@@ -869,7 +925,7 @@
   }
 
   function bagikanRingkasan() {
-    const aktif = kartuAktifSekarang().slice(0, 4);
+    const aktif = kartuAktif().slice(0, 4);
     if (!aktif.length) return alert("Belum ada info aktif.");
     const url = `${location.origin}${location.pathname}`;
     const sorot = aktif.map((it, i) => `${i+1}. *[${it.kecamatan}] ${it.judul}*\n   ${it.ringkasan}`).join("\n\n");
