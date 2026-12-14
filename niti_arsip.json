@@ -1,5 +1,31 @@
 [
   {
+    "id": 1797096300212,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Cuaca Tasikmalaya Berawan Sepanjang Pagi, Suhu 22-24°C",
+    "ringkasan": "Cuaca di Kota Tasikmalaya diprakirakan berawan dari dini hari hingga pagi dengan suhu 22-24°C. BMKG memperbarui prediksi: hujan ringan akan turun di seluruh 10 kecamatan pada pukul 21:00 hingga 22:00 WIB (sebelumnya diprediksi pukul 17:00). Suhu saat hujan berkisar 22-23°C. Cuaca akan kembali berangsur berawan dan cerah berawan mulai pukul 20:00 hingga 23:00 WIB.",
+    "batasWaktu": "2026-12-13",
+    "expires_at": "2026-12-13T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah",
+    "panduanAI": [
+      "Siapkan jaket tipis jika keluar rumah saat subuh",
+      "Siapkan payung atau jas hujan jika keluar rumah malam ini (pukul 21:00-22:00)",
+      "Perhatikan kondisi jalan yang mungkin licin saat hujan turun",
+      "Pastikan atap rumah tidak bocor saat hujan turun"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "waKontak": "",
+    "urgency_score": 5,
+    "created_at": "2026-12-13T00:25:00.204086+07:00",
+    "archived_at": "2026-12-14T17:04:09.395765+07:00",
+    "alasan_arsip": "Kedaluwarsa otomatis"
+  },
+  {
     "id": 1797076465441,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
