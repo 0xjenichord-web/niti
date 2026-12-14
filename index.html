@@ -418,7 +418,7 @@
   <section id="dataSection" style="margin-top:26px;">
     <div class="sec-head">
       <h2 id="headData"></h2>
-      <button class="btn-mini" onclick="bukaModalPeta()">Buka Pencari Peta →</button>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn-mini" onclick="bukaModalHirarki()">📊 Penjelajah Hierarki</button><button class="btn-mini" onclick="bukaModalPeta()">Buka Pencari Peta →</button></div>
     </div>
     <div class="data-strip" id="dataStrip"></div>
   </section>
@@ -447,6 +447,22 @@
   <div class="modal">
     <button class="modal-close" onclick="tutupModal('openDataModal')">&times;</button>
     <div id="openDataContent"></div>
+  </div>
+</div>
+
+<!-- MODAL PENJELAJAH HIERARKI DATA BESAR -->
+<div class="modal-bg" id="hirarkiModal" onclick="if(event.target===this) tutupModal('hirarkiModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="tutupModal('hirarkiModal')">&times;</button>
+    <h3 style="font-size:1.1rem; margin-bottom:4px;">Penjelajah Hitung Hierarki Data</h3>
+    <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">Telusuri rekap jumlah unit dari Nasional → Pulau → Provinsi → Kota/Kab → Kecamatan & Sektor.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+      <select id="hPulau" class="select-clean" onchange="renderHirarkiModal()"></select>
+      <select id="hProv" class="select-clean" onchange="renderHirarkiModal()"></select>
+      <select id="hKota" class="select-clean" onchange="renderHirarkiModal()"></select>
+      <select id="hSektor" class="select-clean" onchange="renderHirarkiModal()"></select>
+    </div>
+    <div id="hirarkiResultList"></div>
   </div>
 </div>
 
@@ -534,7 +550,7 @@
     { key: "Loker", label: "Loker" }
   ];
 
-  let dataInfo = [], dataDirektori = [], dataOpen = [];
+  let dataInfo = [], dataDirektori = [], dataOpen = [], dataHirarki = [];
   let kategoriAktif = "Semua", chatHistory = [], cachedGPS = null;
 
   function esc(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
@@ -582,8 +598,10 @@
   Promise.all([
     fetch("niti_publik.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []),
     fetch("niti_direktori.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []),
-    fetch("niti_opendata.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])
-  ]).then(([pub, dir, op]) => {
+    fetch("niti_opendata.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []),
+    fetch("niti_hirarki_stats.json?v=" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => [])
+  ]).then(([pub, dir, op, hStats]) => {
+    dataHirarki = Array.isArray(hStats) ? hStats : [];
     dataInfo = Array.isArray(pub) ? pub : [];
     dataDirektori = Array.isArray(dir) ? dir : [];
     dataOpen = Array.isArray(op) ? op : [];
@@ -972,6 +990,52 @@
   }
 
   // === DIREKTORI PETA MODAL ===
+  function bukaModalHirarki() {
+    const uniq = (key, def) => [def, ...new Set(dataHirarki.map(x => x[key]).filter(v => v && v !== def && v !== "SEMUA" && v !== "SEMUA_SEKTOR"))];
+    document.getElementById("hPulau").innerHTML = uniq("pulau", "INDONESIA").map(v => `<option value="${esc(v)}">${v === "INDONESIA" ? "🌏 Indonesia (Nasional)" : "Pulau " + esc(v)}</option>`).join("");
+    document.getElementById("hProv").innerHTML = uniq("provinsi", "SEMUA").map(v => `<option value="${esc(v)}">${v === "SEMUA" ? "Semua Provinsi" : esc(v)}</option>`).join("");
+    document.getElementById("hKota").innerHTML = uniq("kab_kota", "SEMUA").map(v => `<option value="${esc(v)}">${v === "SEMUA" ? "Semua Kota/Kabupaten" : esc(v)}</option>`).join("");
+    document.getElementById("hSektor").innerHTML = uniq("sektor", "SEMUA_SEKTOR").map(v => `<option value="${esc(v)}">${v === "SEMUA_SEKTOR" ? "Semua Sektor/Lembaga" : esc(v)}</option>`).join("");
+    renderHirarkiModal();
+    document.getElementById("hirarkiModal").classList.add("open");
+  }
+
+  function renderHirarkiModal() {
+    const p = document.getElementById("hPulau").value;
+    const pr = document.getElementById("hProv").value;
+    const k = document.getElementById("hKota").value;
+    const s = document.getElementById("hSektor").value;
+
+    const list = dataHirarki.filter(x =>
+      x.pulau === p && x.provinsi === pr && x.kab_kota === k &&
+      (s === "SEMUA_SEKTOR" ? x.sektor !== "SEMUA_SEKTOR" : x.sektor === s) &&
+      x.kecamatan === "SEMUA" && x.skala === "SEMUA_SKALA"
+    ).slice(0, 30);
+
+    const el = document.getElementById("hirarkiResultList");
+    if (!list.length) {
+      el.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">Belum ada rincian data untuk kombinasi filter ini.</p>`;
+      return;
+    }
+    const maxU = Math.max(...list.map(x => x.total_unit || 1), 1);
+    el.innerHTML = list.map(x => {
+      const pct = Math.max(4, Math.round(((x.total_unit || 0) / maxU) * 100));
+      const labelKat = x.sub_kategori !== "SEMUA_SUB"
+        ? `${x.sektor} › ${x.kategori} › <strong>${x.sub_kategori.replace(/_/g, " ")}</strong>`
+        : (x.kategori !== "SEMUA_KATEGORI" ? `${x.sektor} › <strong>${x.kategori}</strong>` : `<strong>${x.sektor}</strong>`);
+      return `
+      <div style="padding:10px; border-bottom:1px solid var(--border);">
+        <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:5px; gap:8px;">
+          <span>${labelKat}</span>
+          <strong style="color:var(--primary-ink); white-space:nowrap;">${Number(x.total_unit).toLocaleString("id-ID")} unit (${x.total_objek} data)</strong>
+        </div>
+        <div style="height:6px; background:var(--soft); border-radius:99px; overflow:hidden;">
+          <div style="width:${pct}%; height:100%; background:var(--primary); border-radius:99px;"></div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
   function bukaModalPeta() {
     renderModalPeta();
     document.getElementById("petaModal").classList.add("open");

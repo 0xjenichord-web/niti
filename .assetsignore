@@ -13,3 +13,8 @@ fetch_opendata_tasik.py
 niti_raw.json
 niti_arsip.json
 README.md
+.venv_niti/
+data_olap/
+*.duckdb
+*.parquet
+*.db

@@ -199,6 +199,14 @@ export default {
         }
       }
 
+      // 4. Konteks Hasil Mesin Hitung Hierarkis (Indonesia -> Pulau -> Prov -> Kota -> Kec x Sektor -> Sub)
+      const hirarkiAll = (await fetchJson(`${GITHUB_BASE}/niti_hirarki_stats.json`, 300)) || [];
+      const hirarkiCocok = hirarkiAll.filter(h => {
+        const s = JSON.stringify(h).toLowerCase();
+        if (kec !== "Semua" && !s.includes(kec.toLowerCase()) && h.pulau !== "INDONESIA") return false;
+        return words.some(wd => s.includes(wd)) || /(sektor|pemerintah|swasta|bumn|umkm|jumlah|berapa|total|rekap|indonesia|jawa)/i.test(kataPencarian);
+      }).slice(0, 18);
+
       const userMsg = `
 Riwayat Obrolan:
 ${historyText || "(Belum ada)"}
@@ -208,6 +216,7 @@ Pertanyaan User (Kecamatan: ${kec}): "${pertanyaan}"
 [2. Tempat Nyata Sekitar (Peta Kota Tasikmalaya)]: ${JSON.stringify(tempatPeta)}
 [3. Data Resmi Open Data Kota Tasikmalaya]: ${JSON.stringify(opendataCocok.slice(0, 2))}
 [4. Kamus Fasilitas Kota]: ${brain.kamus_kota}
+[5. Hasil Mesin Hitung Hierarkis NITI]: ${JSON.stringify(hirarkiCocok)}
 `;
 
       const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {

@@ -24,10 +24,12 @@ jobs:
         run: |
           python3 fetch_opendata_tasik.py
           python3 fetch_direktori.py
+          python3 olap_wilayah.py --priangan
+          python3 olap_engine.py
 
       - name: Simpan hasil JSON terbaru
         run: |
           git config user.name "NITI Data Bot"
           git config user.email "bot@niti.local"
-          git add niti_opendata.json niti_direktori.json
+          git add niti_opendata.json niti_direktori.json niti_hirarki_stats.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "NITI: Update bulanan Open Data & Peta Tasikmalaya" && git push)
