@@ -31,6 +31,52 @@ export default {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
 
+    // Gambar AI Otomatis per Kartu/Kategori (Workers AI + Cache KV 7 Hari)
+    if (request.method === "GET" && url.pathname === "/api/img") {
+      if (!env.AI) return new Response("AI binding missing", { status: 404 });
+      const id = (url.searchParams.get("id") || "0").replace(/[^a-zA-Z0-9_-]/g, "");
+      const kat = url.searchParams.get("kat") || "Umum";
+      const judul = (url.searchParams.get("q") || "").slice(0, 80);
+      const cacheKey = `img:${id || kat}`;
+
+      if (env.NITI_KV) {
+        try {
+          const cachedB64 = await env.NITI_KV.get(cacheKey);
+          if (cachedB64) {
+            const bytes = Uint8Array.from(atob(cachedB64), c => c.charCodeAt(0));
+            return new Response(bytes, {
+              headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=604800", ...CORS_HEADERS }
+            });
+          }
+        } catch (e) {}
+      }
+
+      const styleMap = {
+        "Cuaca & Jalan": "modern clean editorial illustration of Indonesian tropical sky clouds rain and city street, soft teal and blue tones, no text",
+        "UMKM": "warm aesthetic modern photography style of Indonesian local artisan craft workshop and small business products, no text",
+        "Harga Pangan": "bright clean fresh Indonesian market vegetables rice chili baskets in natural morning light, editorial photo, no text",
+        "Layanan Publik": "modern clean minimalist public service center digital counter friendly bright atmosphere, teal accents, no text",
+        "Aturan & Umum": "clean minimalist modern Indonesian city hall architecture and legal document aesthetic, daylight, no text",
+        "Loker": "clean modern collaborative workspace desk laptop notebook bright minimal style, no text"
+      };
+      const baseStyle = styleMap[kat] || "modern clean minimalist Indonesian city editorial illustration, no text";
+      const prompt = `${baseStyle}, theme: ${judul || kat}, crisp 16:9 framing, strictly no text, no letters, no watermark`;
+
+      try {
+        const aiRes = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt, steps: 4 });
+        if (aiRes && aiRes.image) {
+          if (env.NITI_KV) {
+            try { await env.NITI_KV.put(cacheKey, aiRes.image, { expirationTtl: 604800 }); } catch (e) {}
+          }
+          const bytes = Uint8Array.from(atob(aiRes.image), c => c.charCodeAt(0));
+          return new Response(bytes, {
+            headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=604800", ...CORS_HEADERS }
+          });
+        }
+      } catch (e) {}
+      return new Response("Image unavailable", { status: 404 });
+    }
+
     // Health check
     if (request.method === "GET" && (url.pathname === "/api/health" || url.pathname === "/api")) {
       return jsonResponse({

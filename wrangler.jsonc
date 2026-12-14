@@ -11,5 +11,8 @@
       "binding": "NITI_KV",
       "id": "3b14383f4d184c10838c125048100b18"
     }
-  ]
+  ],
+  "ai": {
+    "binding": "AI"
+  }
 }

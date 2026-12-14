@@ -107,6 +107,17 @@ def bersihkan_token(teks):
     bersih = re.sub(r"[^a-z0-9\s]", " ", (teks or "").lower())
     return {w for w in bersih.split() if len(w) > 2 and w not in STOPWORDS}
 
+def ekstrak_gambar_markdown(teks):
+    """Ambil URL gambar artikel pertama yang valid (abaikan logo/ikon kecil)"""
+    urls = re.findall(r"!\[[^\]]*\]\((https?://[^\)\s]+)\)", teks)
+    for u in urls:
+        low = u.lower()
+        if any(skip in low for skip in ("logo", "icon", "avatar", "favicon", ".svg", "badge")):
+            continue
+        if any(ext in low for ext in (".jpg", ".jpeg", ".png", ".webp")):
+            return u
+    return ""
+
 def bersihkan_teks_web(teks):
     teks = re.sub(r"\[!\[.*?\]\(.*?\)\]\(.*?\)", " ", teks)
     teks = re.sub(r"!\[.*?\]\(.*?\)", " ", teks)
@@ -178,7 +189,7 @@ def ambil_sumber_web():
             r = requests.get(f"https://r.jina.ai/{url}", timeout=25)
             teks_bersih = bersihkan_teks_web(r.text)
             if r.status_code == 200 and len(teks_bersih) > 120:
-                hasil.append({"sumber_nama": nama, "sumber_tipe": "resmi", "source_url": url, "teks_mentah": teks_bersih})
+                hasil.append({"sumber_nama": nama, "sumber_tipe": "resmi", "source_url": url, "image_url": ekstrak_gambar_markdown(r.text), "teks_mentah": teks_bersih})
             time.sleep(1.2)
         except Exception as e:
             print(f"Skip web {nama}: {e}")
@@ -332,6 +343,7 @@ def main():
                 "panduanAI": d.get("panduan_checklist", []),
                 "catatanWarga": [],
                 "linkResmi": item["source_url"] or "",
+                "image_url": item.get("image_url", ""),
                 "waKontak": d.get("wa_kontak") or "",
                 "urgency_score": d.get("urgency_score", 5),
                 "created_at": NOW_WIB.isoformat()

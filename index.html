@@ -175,6 +175,8 @@
 
     .card h3 { font-size: 1rem; font-weight: 700; line-height: 1.35; margin-bottom: 7px; }
     .card.card-featured h3 { font-size: 1.12rem; }
+    .card-cover { width: 100%; height: 146px; object-fit: cover; border-radius: 11px; margin-bottom: 11px; background: var(--soft); display: block; border: 1px solid var(--border); }
+    .card.card-featured .card-cover { height: 184px; }
     .card p { font-size: 0.85rem; color: var(--text2); margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .card-foot {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -618,6 +620,7 @@
     return `
       <article class="card ${isFeatured ? 'card-featured' : ''}" onclick="bukaDetail(${item.id})">
         <div>
+          <img class="card-cover" loading="lazy" src="${esc(item.image_url || (APPS_SCRIPT_URL + '/img?id=' + item.id + '&kat=' + encodeURIComponent(item.kategori) + '&q=' + encodeURIComponent(item.judul)))}" data-ai="${esc(APPS_SCRIPT_URL + '/img?id=' + item.id + '&kat=' + encodeURIComponent(item.kategori) + '&q=' + encodeURIComponent(item.judul))}" onerror="if(this.src !== this.dataset.ai){this.src=this.dataset.ai;}else{this.style.display='none';}" alt="" />
           <div class="card-top">
             <div style="display:flex; gap:5px; flex-wrap:wrap;">
               <span class="badge b-cat">${esc(item.kategori)}</span>
