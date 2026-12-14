@@ -129,27 +129,6 @@
     "urgency_score": 4
   },
   {
-    "id": 1796948597027,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • DKP3 Pangan Tasik (Skor 95)",
-    "kategori": "Harga Pangan",
-    "kecamatan": "Semua",
-    "judul": "Gerakan Pangan Murah 2026: Belanja Sembako Lebih Hemat",
-    "ringkasan": "DKP3 Kota Tasikmalaya mengadakan Gerakan Pangan Murah (GPM) untuk membantu warga memenuhi kebutuhan dapur dengan harga terjangkau. Kegiatan ini juga digelar di halaman Kantor Kecamatan Indihiang dan Kelurahan Cibunigeulis, Bungursari.",
-    "batasWaktu": "2026-12-18",
-    "expires_at": "2026-12-18T07:23:17+07:00",
-    "cocokUntuk": "Ibu rumah tangga dan warga yang ingin belanja kebutuhan pokok lebih hemat",
-    "panduanAI": [
-      "Cek jadwal dan lokasi GPM terdekat di lingkungan Anda",
-      "Siapkan KTP dan uang tunai secukupnya",
-      "Datang lebih awal untuk mendapatkan stok terbaik"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://dkp3.tasikmalayakota.go.id/",
-    "waKontak": "",
-    "urgency_score": 8
-  },
-  {
     "id": 1796948597026,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Diskominfo Tasik (Skor 95)",
@@ -189,26 +168,5 @@
     "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
     "waKontak": "",
     "urgency_score": 6
-  },
-  {
-    "id": 1796948597024,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • LPSE Pengadaan Tasik (Skor 95)",
-    "kategori": "UMKM",
-    "kecamatan": "Semua",
-    "judul": "Market Sounding Katalog Elektronik TA 2027: Kertas, Keamanan, Kebersihan",
-    "ringkasan": "UKPBJ Kota Tasikmalaya membuka Market Sounding untuk konsolidasi pengadaan barang/jasa TA 2027. Fokusnya pada Kertas HVS, Jasa Keamanan, Kebersihan, dan Pengemudi. Kegiatan berlangsung 7-11 Desember 2026 di Setda Kota Tasikmalaya.",
-    "batasWaktu": "2026-12-18",
-    "expires_at": "2026-12-18T07:23:17+07:00",
-    "cocokUntuk": "UMKM, vendor jasa, dan penyedia barang di Kota Tasikmalaya",
-    "panduanAI": [
-      "Siapkan dokumen perusahaan (NIB, SBU jika konstruksi, dll).",
-      "Daftarkan perusahaan melalui link yang tersedia di portal LPSE.",
-      "Hadir di Bagian Pengadaan Barang/Jasa Setda Kota Tasikmalaya pada 7-11 Des 2026, 09.00-15.00 WIB."
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://lpse.tasikmalayakota.go.id/",
-    "waKontak": "0813-3334-4850",
-    "urgency_score": 8
   }
 ]
