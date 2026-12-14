@@ -897,17 +897,49 @@
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
+  const WILAYAH_KOORD = {
+    "Kota Tasikmalaya": [-7.3274, 108.2207],
+    "Cihideung": [-7.3340, 108.2146], "Tawang": [-7.3285, 108.2230], "Cipedes": [-7.3130, 108.2220],
+    "Indihiang": [-7.2950, 108.1980], "Kawalu": [-7.3720, 108.2080], "Tamansari": [-7.3750, 108.2320],
+    "Cibeureum": [-7.3480, 108.2480], "Mangkubumi": [-7.3450, 108.1855], "Bungursari": [-7.3080, 108.1830],
+    "Purbaratu": [-7.3420, 108.2680], "Kab. Tasikmalaya": [-7.3510, 108.1110],
+    "Kab. Garut": [-7.2278, 107.9087], "Kab. Ciamis": [-7.3257, 108.3514],
+    "Kota Banjar": [-7.3698, 108.5321], "Kab. Pangandaran": [-7.6844, 108.6494]
+  };
+
+  function getPusatAktif(gps) {
+    if (gps) return [gps.lat, gps.lon];
+    const kec = (document.getElementById("kecSelect") || {}).value || "Semua";
+    const dae = (document.getElementById("daerahSelect") || {}).value || "Semua";
+    if (kec !== "Semua" && WILAYAH_KOORD[kec]) return WILAYAH_KOORD[kec];
+    if (dae !== "Semua" && WILAYAH_KOORD[dae]) return WILAYAH_KOORD[dae];
+    return [-7.3274, 108.2207];
+  }
+
   function cariDirektoriPeta(query, gps) {
     if (!dataDirektori.length) return [];
     let q = query.toLowerCase();
     if (q.includes("bakso")) q += " baso";
     if (q.includes("baso")) q += " bakso";
-    const kata = q.split(/\s+/).filter(k => k.length > 2 && !["infokan","murah","sekitar","saya","yang","ada","kontak","dekat","terdekat","dimana","cari"].includes(k));
+    if (q.includes("rs") || q.includes("rumah sakit")) q += " hospital klinik";
+    if (q.includes("puskesmas") || q.includes("klinik")) q += " hospital clinic doctors centre";
+    const kata = q.split(/\s+/).filter(k => k.length >= 2 && !["infokan","murah","sekitar","saya","yang","ada","kontak","dekat","terdekat","dimana","cari","kota","kab","tasikmalaya","di","ke"].includes(k));
     if (!kata.length) return [];
-    const rLat = gps ? gps.lat : -7.3332, rLon = gps ? gps.lon : 108.2174;
-    return dataDirektori.filter(d => kata.some(k => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(k)))
-      .map(d => ({ nama: d.n, jenis: d.k, alamat: d.a, telp: d.t, jarak_km: Number(jarakKm(rLat, rLon, d.la, d.lo).toFixed(1)) }))
-      .sort((a, b) => a.jarak_km - b.jarak_km).slice(0, 6);
+
+    const [rLat, rLon] = getPusatAktif(gps);
+    const dae = (document.getElementById("daerahSelect") || {}).value || "Semua";
+
+    const semua = dataDirektori.filter(d => {
+      if (dae === "Kota Tasikmalaya" && d.w && d.w !== "Kota Tasikmalaya") return false;
+      return kata.some(k => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(k));
+    }).map(d => ({
+      nama: d.n, jenis: d.k, alamat: d.a, wilayah: d.w || "Tasikmalaya", telp: d.t,
+      jarak_km: Number(jarakKm(rLat, rLon, d.la, d.lo).toFixed(1))
+    })).sort((a, b) => a.jarak_km - b.jarak_km);
+
+    // Batasi ketat radius <= 6 km agar tidak melempar ke daerah luar yang jauh!
+    const dekat = semua.filter(x => x.jarak_km <= 6.0);
+    return (dekat.length > 0 ? dekat : semua.filter(x => x.jarak_km <= 9.0)).slice(0, 6);
   }
 
   function pakaiQuick(q) {
@@ -971,9 +1003,8 @@
         });
       }
       if (data.maps_query) {
-        const mUrl = gps
-          ? `https://www.google.com/maps/search/${encodeURIComponent(data.maps_query)}/@${gps.lat},${gps.lon},15z`
-          : `https://www.google.com/maps/search/${encodeURIComponent(data.maps_query)}`;
+        const [mLat, mLon] = getPusatAktif(gps);
+        const mUrl = `https://www.google.com/maps/search/${encodeURIComponent(data.maps_query)}/@${mLat},${mLon},15z`;
         aksi += `<a href="${mUrl}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.pin()} Buka di Maps</a>`;
       }
 
@@ -1061,7 +1092,7 @@
     if (qNorm.includes("bakso")) qNorm += " baso";
     if (qNorm.includes("baso")) qNorm += " bakso";
     const kata = qNorm.split(/\s+/).filter(k => k.length >= 2);
-    const rLat = cachedGPS ? cachedGPS.lat : -7.3332, rLon = cachedGPS ? cachedGPS.lon : 108.2174;
+    const [rLat, rLon] = getPusatAktif(cachedGPS);
     const list = dataDirektori.filter(d => !kata.length || kata.some(k => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(k)))
       .map(d => ({ ...d, km: jarakKm(rLat, rLon, d.la, d.lo) }))
       .sort((a, b) => a.km - b.km).slice(0, 6);
