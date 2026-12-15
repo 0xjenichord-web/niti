@@ -1005,7 +1005,11 @@
           else if (k.telp) aksi += `<a href="tel:${esc(k.telp)}" class="btn btn-soft">${ICONS.msg()} Telp: ${esc(k.nama)}</a>`;
         });
       }
-      if (data.maps_query) {
+      if (Array.isArray(data.mitra_maps) && data.mitra_maps.length > 0) {
+        data.mitra_maps.forEach(mm => {
+          aksi += `<a href="${esc(mm.url)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.pin()} Lokasi: ${esc(mm.nama)}</a>`;
+        });
+      } else if (data.maps_query) {
         const [mLat, mLon] = getPusatAktif(gps);
         const mUrl = `https://www.google.com/maps/search/${encodeURIComponent(data.maps_query)}/@${mLat},${mLon},15z`;
         aksi += `<a href="${mUrl}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.pin()} Buka di Maps</a>`;

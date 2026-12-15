@@ -4,7 +4,16 @@
     "status": "AKTIF",
     "nama": "TO (Tutug Oncom) Bude",
     "kategori": "Kuliner & Wisata",
-    "kata_kunci": ["to", "tutug oncom", "nasi to", "sarapan", "kuliner", "makan", "bantar", "bantarsari"],
+    "kata_kunci": [
+      "to",
+      "tutug oncom",
+      "nasi to",
+      "sarapan",
+      "kuliner",
+      "makan",
+      "bantar",
+      "bantarsari"
+    ],
     "daerah": "Kota Tasikmalaya",
     "kecamatan": "Bungursari",
     "kelurahan": "Bantarsari",
@@ -13,6 +22,7 @@
     "jam_buka": "Konfirmasi via WhatsApp",
     "wa": "6281320502763",
     "paket": "Uji Coba 14 Hari",
-    "aktif_sampai": "2026-12-29"
+    "aktif_sampai": "2026-12-29",
+    "maps_url": ""
   }
 ]

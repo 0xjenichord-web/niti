@@ -273,6 +273,12 @@ Pertanyaan User (Kecamatan: ${kec}): "${pertanyaan}"
         hasil.maps_query = pertanyaan + " Tasikmalaya";
       }
       if (!Array.isArray(hasil.kontak_ditemukan)) hasil.kontak_ditemukan = [];
+      const mitraMaps = mitraCocok.filter(m => m.maps_url).map(m => ({ nama: m.nama, url: m.maps_url }));
+      if (mitraMaps.length > 0) {
+        hasil.mitra_maps = mitraMaps;
+      } else if (mitraCocok.length > 0 && mitraCocok[0].alamat) {
+        hasil.maps_query = mitraCocok[0].alamat;
+      }
 
       // Catat Statistik Topik Anonim + Demand Gap di latar belakang (non-blocking)
       if (env.NITI_KV) {
