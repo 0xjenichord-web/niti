@@ -998,7 +998,10 @@
       let aksi = "";
       if (Array.isArray(data.kontak_ditemukan)) {
         data.kontak_ditemukan.forEach(k => {
-          if (k.wa) aksi += `<a href="https://wa.me/${esc(k.wa)}" target="_blank" class="btn btn-wa">${ICONS.msg()} WA: ${esc(k.nama)}</a>`;
+          if (k.wa) {
+            const salamWA = encodeURIComponent(`Halo ${k.nama}, saya lihat info usaha Anda di NITI. Apakah hari ini masih buka dan bisa memesan?`);
+            aksi += `<a href="https://wa.me/${esc(k.wa)}?text=${salamWA}" target="_blank" rel="noopener" class="btn btn-wa">${ICONS.msg()} WA: ${esc(k.nama)}</a>`;
+          }
           else if (k.telp) aksi += `<a href="tel:${esc(k.telp)}" class="btn btn-soft">${ICONS.msg()} Telp: ${esc(k.nama)}</a>`;
         });
       }

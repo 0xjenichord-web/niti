@@ -96,6 +96,17 @@ export default {
       return jsonResponse({ configured: true, stats });
     }
 
+    if (request.method === "GET" && url.pathname === "/api/mitra-stats") {
+      if (!env.NITI_KV) return jsonResponse({ configured: false, stats: {} });
+      const list = await env.NITI_KV.list({ prefix: "mitra_hit:" });
+      const stats = {};
+      for (const k of list.keys.slice(0, 100)) {
+        const val = await env.NITI_KV.get(k.name);
+        stats[k.name.replace("mitra_hit:", "")] = Number(val || 0);
+      }
+      return jsonResponse({ configured: true, stats });
+    }
+
     if (request.method === "GET" && (url.pathname === "/gaps" || url.pathname === "/api/gaps")) {
       if (!env.NITI_KV) return jsonResponse({ configured: false, items: [] });
       const list = await env.NITI_KV.list({ prefix: "gap:" });
@@ -207,6 +218,30 @@ export default {
         return words.some(wd => s.includes(wd)) || /(sektor|pemerintah|swasta|bumn|umkm|jumlah|berapa|total|rekap|indonesia|jawa)/i.test(kataPencarian);
       }).slice(0, 18);
 
+      // 2B. Mitra Terverifikasi NITI (Cek status AKTIF & tanggal aktif_sampai WIB)
+      const mitraAll = (await fetchJson(`${GITHUB_BASE}/niti_mitra.json`, 30)) || [];
+      const todayWIB = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+      const mitraCocok = mitraAll.filter(m => {
+        if (String(m.status || "").toUpperCase() !== "AKTIF") return false;
+        if (m.aktif_sampai && m.aktif_sampai < todayWIB) return false;
+        if (kec !== "Semua") {
+          const wilGab = `${m.daerah || ""} ${m.kecamatan || ""} ${m.kelurahan || ""}`.toLowerCase();
+          if (!wilGab.includes(kec.toLowerCase())) return false;
+        }
+        const mText = `${m.nama} ${m.kategori} ${(m.kata_kunci || []).join(" ")} ${m.alamat} ${m.menu_harga}`.toLowerCase();
+        return words.some(wd => mText.includes(wd)) || (m.kata_kunci || []).some(kw => kataPencarian.includes(kw.toLowerCase()));
+      }).slice(0, 4);
+
+      if (mitraCocok.length > 0 && env.NITI_KV) {
+        for (const mc of mitraCocok) {
+          try {
+            const kHit = `mitra_hit:${mc.id}`;
+            const curHit = Number((await env.NITI_KV.get(kHit)) || 0);
+            await env.NITI_KV.put(kHit, String(curHit + 1));
+          } catch (e) {}
+        }
+      }
+
       const userMsg = `
 Riwayat Obrolan:
 ${historyText || "(Belum ada)"}
@@ -214,6 +249,7 @@ ${historyText || "(Belum ada)"}
 Pertanyaan User (Kecamatan: ${kec}): "${pertanyaan}"
 [1. Info Terkini NITI]: ${JSON.stringify(konteks)}
 [2. Tempat Nyata Sekitar (Peta Kota Tasikmalaya)]: ${JSON.stringify(tempatPeta)}
+[2B. Mitra Terverifikasi NITI (Jika ada dan relevan, PRIORITASKAN tampilkan dengan label '✓ Mitra Terverifikasi', sebutkan alamat lengkap/kelurahan/kecamatan, menu/harga, jam buka, dan WAJIB masukkan nama & wa ke kontak_ditemukan)]: ${JSON.stringify(mitraCocok)}
 [3. Data Resmi Open Data Kota Tasikmalaya]: ${JSON.stringify(opendataCocok.slice(0, 2))}
 [4. Kamus Fasilitas Kota]: ${brain.kamus_kota}
 [5. Hasil Mesin Hitung Hierarkis NITI]: ${JSON.stringify(hirarkiCocok)}
