@@ -930,7 +930,7 @@
     const dae = (document.getElementById("daerahSelect") || {}).value || "Semua";
 
     const semua = dataDirektori.filter(d => {
-      if (dae === "Kota Tasikmalaya" && d.w && d.w !== "Kota Tasikmalaya") return false;
+      if (dae !== "Semua" && dae !== "Jawa Barat" && d.w && d.w !== dae) return false;
       return kata.some(k => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(k));
     }).map(d => ({
       nama: d.n, jenis: d.k, alamat: d.a, wilayah: d.w || "Tasikmalaya", telp: d.t,
@@ -1093,7 +1093,8 @@
     if (qNorm.includes("baso")) qNorm += " bakso";
     const kata = qNorm.split(/\s+/).filter(k => k.length >= 2);
     const [rLat, rLon] = getPusatAktif(cachedGPS);
-    const list = dataDirektori.filter(d => !kata.length || kata.some(k => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(k)))
+    const dae = (document.getElementById("daerahSelect") || {}).value || "Semua";
+    const list = dataDirektori.filter(d => (dae === "Semua" || dae === "Jawa Barat" || !d.w || d.w === dae) && (!kata.length || kata.some(k => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(k))))
       .map(d => ({ ...d, km: jarakKm(rLat, rLon, d.la, d.lo) }))
       .sort((a, b) => a.km - b.km).slice(0, 6);
 

@@ -58,7 +58,12 @@ def main():
                 kode_kat, skala = klasifikasi_otomatis(nama, d.get("k", ""))
                 teks_wil = f" {nama} {alamat} ".lower()
 
-                kode_wil = "32.78" # Default pusat Kota Tasikmalaya
+                WILAYAH_KODE_MAP = {
+                    "Kota Tasikmalaya": "32.78", "Kab. Tasikmalaya": "32.06",
+                    "Kab. Garut": "32.05", "Kab. Ciamis": "32.07",
+                    "Kota Banjar": "32.79", "Kab. Pangandaran": "32.18"
+                }
+                kode_wil = WILAYAH_KODE_MAP.get(d.get("w", ""), "32.78")
                 matched = False
                 for k_name, k_code in kec_map.items():
                     if len(k_name) >= 5 and re.search(r"\b" + re.escape(k_name) + r"\b", teks_wil):
