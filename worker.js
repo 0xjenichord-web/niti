@@ -96,6 +96,19 @@ export default {
       return jsonResponse({ configured: true, stats });
     }
 
+    if (request.method === "GET" && url.pathname === "/api/visits") {
+      if (!env.NITI_KV) return jsonResponse({ configured: false, today: 0, month: 0, total: 0 });
+      const nowWIB = new Date(Date.now() + 7 * 3600000);
+      const dayKey = "visit:day:" + nowWIB.toISOString().slice(0, 10);
+      const monKey = "visit:mon:" + nowWIB.toISOString().slice(0, 7);
+      const [t, m, tot] = await Promise.all([
+        env.NITI_KV.get(dayKey),
+        env.NITI_KV.get(monKey),
+        env.NITI_KV.get("visit:total")
+      ]);
+      return jsonResponse({ configured: true, today: Number(t || 0), month: Number(m || 0), total: Number(tot || 0) });
+    }
+
     if (request.method === "GET" && url.pathname === "/api/mitra-stats") {
       if (!env.NITI_KV) return jsonResponse({ configured: false, stats: {} });
       const list = await env.NITI_KV.list({ prefix: "mitra_hit:" });
@@ -130,6 +143,25 @@ export default {
     try {
       const rawBody = await request.text();
       const body = rawBody ? JSON.parse(rawBody) : {};
+
+      if (url.pathname === "/api/visit" || body.action === "visit") {
+        if (env.NITI_KV) {
+          const nowWIB = new Date(Date.now() + 7 * 3600000);
+          const dayKey = "visit:day:" + nowWIB.toISOString().slice(0, 10);
+          const monKey = "visit:mon:" + nowWIB.toISOString().slice(0, 7);
+          const [t, m, tot] = await Promise.all([
+            env.NITI_KV.get(dayKey),
+            env.NITI_KV.get(monKey),
+            env.NITI_KV.get("visit:total")
+          ]);
+          await Promise.all([
+            env.NITI_KV.put(dayKey, String(Number(t || 0) + 1), { expirationTtl: 2592000 }),
+            env.NITI_KV.put(monKey, String(Number(m || 0) + 1), { expirationTtl: 7776000 }),
+            env.NITI_KV.put("visit:total", String(Number(tot || 0) + 1))
+          ]);
+        }
+        return jsonResponse({ ok: true });
+      }
 
       // Tandai/hapus 1 celah info di KV
       if (url.pathname === "/stats/reset" || url.pathname === "/api/stats/reset" || body.action === "reset_stats") {

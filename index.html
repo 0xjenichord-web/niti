@@ -14,7 +14,15 @@
       const dark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     })();
-  </script>
+  
+  // Catat kunjungan unik per sesi secara senyap
+  if (!sessionStorage.getItem("niti_visited") && location.hostname !== "127.0.0.1") {
+    sessionStorage.setItem("niti_visited", "1");
+    setTimeout(() => {
+      fetch(APPS_SCRIPT_URL + "/visit", { method: "POST", body: JSON.stringify({ action: "visit" }) }).catch(() => {});
+    }, 1200);
+  }
+</script>
   <style>
     :root, [data-theme="light"] {
       --bg: #f6f8fb;
@@ -201,6 +209,8 @@
     .b-sorot { background: var(--accent-soft); color: var(--accent); }
     .b-resmi { background: var(--resmi-bg); color: var(--resmi-text); }
     .b-warga { background: var(--warga-bg); color: var(--warga-text); }
+    .b-mitra { background: rgba(168, 85, 247, 0.14); color: #9333ea; }
+    [data-theme="dark"] .b-mitra { color: #d8b4fe; }
 
     .card h3 { font-size: 1rem; font-weight: 700; line-height: 1.35; margin-bottom: 7px; }
     .card.card-featured h3 { font-size: 1.12rem; }
@@ -726,6 +736,9 @@
   function buildCardHTML(item, isFeatured = false) {
     const now = new Date();
     const isResmi = item.sumberTipe === "resmi";
+    const isMitra = item.sumberTipe === "mitra";
+    const tipeCls = isMitra ? "b-mitra" : (isResmi ? "b-resmi" : "b-warga");
+    const tipeIco = isMitra ? ICONS.sparkles() : ICONS.shield();
     const sisaJam = item.expires_at ? (new Date(item.expires_at) - now) / 3600000 : 999;
     const isSorot = (item.urgency_score || 5) >= 8 || item.sifatInfo === "sesaat";
     const waktuTag = item.sifatInfo === "tetap"
@@ -741,7 +754,7 @@
               <span class="badge b-cat">${esc(item.kategori)}</span>
               ${waktuTag}
             </div>
-            <span class="badge ${isResmi ? 'b-resmi' : 'b-warga'}">${ICONS.shield()} ${esc((item.sumberLabel || "").replace(/^[^\w\s•]+\s*/, ""))}</span>
+            <span class="badge ${tipeCls}">${tipeIco} ${esc((item.sumberLabel || "").replace(/^[^\w\s•]+\s*/, ""))}</span>
           </div>
           <h3>${esc(item.judul)}</h3>
           <p>${esc(item.ringkasan)}</p>
@@ -865,7 +878,7 @@
     if (!item) return;
     const panduan = (item.panduanAI || []).map(p => `<li><span>${ICONS.check()}</span><span>${esc(p)}</span></li>`).join("");
     document.getElementById("detailContent").innerHTML = `
-      <span class="badge ${item.sumberTipe === 'resmi' ? 'b-resmi' : 'b-warga'}">${ICONS.shield()} ${esc((item.sumberLabel || "").replace(/^[^\w\s•]+\s*/, ""))}</span>
+      <span class="badge ${item.sumberTipe === 'mitra' ? 'b-mitra' : (item.sumberTipe === 'resmi' ? 'b-resmi' : 'b-warga')}">${item.sumberTipe === 'mitra' ? ICONS.sparkles() : ICONS.shield()} ${esc((item.sumberLabel || "").replace(/^[^\w\s•]+\s*/, ""))}</span>
       <h2 style="margin:10px 0 6px; font-size:1.15rem;">${esc(item.judul)}</h2>
       <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">${esc(item.kategori)} • ${esc(item.kecamatan)} • Berlaku s/d ${esc(item.batasWaktu)}</p>
       <p style="font-size:0.9rem; color:var(--text2);">${esc(item.ringkasan)}</p>

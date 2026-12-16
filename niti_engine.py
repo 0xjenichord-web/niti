@@ -256,6 +256,8 @@ def cari_kandidat_mirip(item_baru, smart_db):
     if not token_baru:
         return None, None
     for idx, lama in enumerate(smart_db):
+        if lama.get("sumberTipe") == "mitra":
+            continue
         if lama.get("kecamatan") not in (item_baru.get("kecamatan"), "Semua") and item_baru.get("kecamatan") != "Semua":
             continue
         token_lama = bersihkan_token(lama.get("judul", "") + " " + lama.get("ringkasan", ""))
