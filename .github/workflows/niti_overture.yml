@@ -1,0 +1,32 @@
+name: NITI Tarik Overture Maps
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tarik-overture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python & DuckDB
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install DuckDB
+        run: pip install duckdb
+
+      - name: Tarik Overture Maps Priangan Timur
+        run: python3 fetch_overture.py
+
+      - name: Simpan niti_direktori.json terbaru
+        run: |
+          git config user.name "NITI Maps Bot"
+          git config user.email "bot@niti.local"
+          git add niti_direktori.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Perkaya peta dengan Overture Maps (Meta/Microsoft)" && git push)
