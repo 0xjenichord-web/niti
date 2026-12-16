@@ -1,5 +1,28 @@
 [
   {
+    "id": 1797399315730,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Hujan Ringan Siang Ini di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siang ini (13:00) hujan ringan turun di 10 kecamatan dengan suhu 28-29°C. Sore hari (16:00) cuaca berawan dan suhu turun ke 24°C. Siapkan payung jika keluar rumah.",
+    "batasWaktu": "2026-12-16",
+    "expires_at": "2026-12-16T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah",
+    "panduanAI": [
+      "Bawa payung atau jas hujan saat keluar rumah",
+      "Hati-hati jalan licin saat berkendara"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 6,
+    "created_at": "2026-12-16T12:35:15.723315+07:00"
+  },
+  {
     "id": 1797170956769,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
