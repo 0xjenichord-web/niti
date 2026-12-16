@@ -121,6 +121,22 @@
       align-self: flex-start; background: var(--surface); border: 1px solid var(--border);
       padding: 12px 14px; border-radius: 14px 14px 14px 4px; width: 100%; font-size: 0.86rem; white-space: pre-line;
     }
+    .place-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .place-item {
+      background: var(--soft); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .place-item.is-mitra { border-left: 3.5px solid var(--primary); }
+    .place-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .place-name { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+    .place-meta { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+    .place-btns { display: flex; flex-direction: row; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
+    .gps-pill-btn {
+      background: var(--soft); border: 1px solid var(--border); color: var(--text2);
+      border-radius: 99px; padding: 4px 11px; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+    }
+    .gps-pill-btn.gps-on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-ink); }
 
     /* Panel Samping Hero (Cuaca + Ringkas Wilayah) */
     .hero-side { display: flex; flex-direction: column; gap: 10px; }
@@ -329,6 +345,7 @@
         </div>
 
         <div class="quick-row" id="quickGrid"></div>
+        <div><button class="gps-pill-btn" id="btnGpsHero" onclick="aktifkanGpsManual()"></button></div>
 
         <div class="chat-box" id="chatBox">
           <div class="chat-msgs" id="chatThread"></div>
@@ -564,6 +581,29 @@
   let kategoriAktif = "Semua", chatHistory = [], cachedGPS = null;
 
   function esc(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+
+  function updateGpsPill() {
+    const el = document.getElementById("btnGpsHero");
+    if (!el) return;
+    if (cachedGPS) {
+      el.classList.add("gps-on");
+      el.innerHTML = `${ICONS.pin()} GPS Akurat Aktif (${cachedGPS.lat.toFixed(3)}, ${cachedGPS.lon.toFixed(3)})`;
+    } else {
+      el.classList.remove("gps-on");
+      el.innerHTML = `${ICONS.pin()} Aktifkan GPS Akurat (Saat ini pakai pusat daerah)`;
+    }
+  }
+
+  function aktifkanGpsManual() {
+    if (!navigator.geolocation) return alert("Browser tidak mendukung GPS.");
+    const el = document.getElementById("btnGpsHero");
+    el.textContent = "Mendeteksi lokasi GPS Anda...";
+    navigator.geolocation.getCurrentPosition(
+      p => { cachedGPS = { lat: p.coords.latitude, lon: p.coords.longitude }; updateGpsPill(); },
+      () => { alert("Izin lokasi ditolak. Aktifkan izin Lokasi di pengaturan browser HP Anda."); updateGpsPill(); },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  }
 
   function initUI() {
     applyTheme(localStorage.getItem("niti_theme") || "system");
@@ -899,7 +939,7 @@
       if (cachedGPS) return resolve(cachedGPS);
       navigator.geolocation.getCurrentPosition(
         p => { cachedGPS = { lat: p.coords.latitude, lon: p.coords.longitude }; resolve(cachedGPS); },
-        () => resolve(null), { timeout: 4000, maximumAge: 300000 }
+        () => resolve(null), { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
       );
     });
   }
@@ -947,7 +987,7 @@
       return kata.some(k => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(k));
     }).map(d => ({
       nama: d.n, jenis: d.k, alamat: d.a, wilayah: d.w || "Tasikmalaya", telp: d.t,
-      jarak_km: Number(jarakKm(rLat, rLon, d.la, d.lo).toFixed(1))
+      la: d.la, lo: d.lo, jarak_km: Number(jarakKm(rLat, rLon, d.la, d.lo).toFixed(1))
     })).sort((a, b) => a.jarak_km - b.jarak_km);
 
     // Batasi ketat radius <= 6 km agar tidak melempar ke daerah luar yang jauh!
@@ -1008,21 +1048,48 @@
       const jawaban = data.jawaban_warga || "Maaf, terjadi gangguan sementara.";
       chatHistory.push({ role: "user", text: q }, { role: "assistant", text: jawaban });
 
+      if (gps) updateGpsPill();
+      let stackHtml = "";
+      if (Array.isArray(data.kartu_tempat) && data.kartu_tempat.length > 0) {
+        stackHtml = `<div class="place-stack">` + data.kartu_tempat.map(pt => {
+          const isM = pt.tipe === "mitra";
+          const distBadge = pt.jarak_km !== null && pt.jarak_km !== undefined
+            ? `<span class="badge b-resmi">${pt.jarak_km} km</span>`
+            : (isM ? `<span class="badge b-cat">✓ Mitra Terverifikasi</span>` : "");
+          let btns = "";
+          if (pt.wa) {
+            const salamWA = encodeURIComponent(`Halo ${pt.nama}, saya lihat info usaha Anda di NITI. Apakah hari ini masih buka dan bisa memesan?`);
+            btns += `<a href="https://wa.me/${esc(pt.wa)}?text=${salamWA}" target="_blank" rel="noopener" class="btn btn-wa" style="padding:6px 11px; font-size:0.76rem;">${ICONS.msg()} WA</a>`;
+          } else if (pt.telp) {
+            btns += `<a href="tel:${esc(pt.telp)}" class="btn btn-soft" style="padding:6px 11px; font-size:0.76rem;">${ICONS.msg()} Telp</a>`;
+          }
+          if (pt.maps_url) {
+            btns += `<a href="${esc(pt.maps_url)}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:6px 11px; font-size:0.76rem;">${ICONS.pin()} Maps</a>`;
+          }
+          return `
+            <div class="place-item ${isM ? 'is-mitra' : ''}">
+              <div class="place-top">
+                <div class="place-name">${esc(pt.nama)}</div>
+                ${distBadge}
+              </div>
+              <div class="place-meta">📍 ${esc(pt.alamat)}${pt.sub ? ' • ' + esc(pt.sub) : ''}${pt.jam ? ' • ⏰ ' + esc(pt.jam) : ''}</div>
+              ${btns ? `<div class="place-btns">${btns}</div>` : ""}
+            </div>`;
+        }).join("") + `</div>`;
+      }
+
       let aksi = "";
-      if (Array.isArray(data.kontak_ditemukan)) {
+      if (!stackHtml && Array.isArray(data.kontak_ditemukan)) {
         data.kontak_ditemukan.forEach(k => {
           if (k.wa) {
-            const salamWA = encodeURIComponent(`Halo ${k.nama}, saya lihat info usaha Anda di NITI. Apakah hari ini masih buka dan bisa memesan?`);
+            const salamWA = encodeURIComponent(`Halo ${k.nama}, saya lihat info usaha Anda di NITI.`);
             aksi += `<a href="https://wa.me/${esc(k.wa)}?text=${salamWA}" target="_blank" rel="noopener" class="btn btn-wa">${ICONS.msg()} WA: ${esc(k.nama)}</a>`;
+          } else if (k.telp) {
+            aksi += `<a href="tel:${esc(k.telp)}" class="btn btn-soft">${ICONS.msg()} Telp: ${esc(k.nama)}</a>`;
           }
-          else if (k.telp) aksi += `<a href="tel:${esc(k.telp)}" class="btn btn-soft">${ICONS.msg()} Telp: ${esc(k.nama)}</a>`;
         });
       }
-      if (Array.isArray(data.mitra_maps) && data.mitra_maps.length > 0) {
-        data.mitra_maps.forEach(mm => {
-          aksi += `<a href="${esc(mm.url)}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.pin()} Lokasi: ${esc(mm.nama)}</a>`;
-        });
-      } else if (data.maps_query) {
+      if (!stackHtml && data.maps_query) {
         const [mLat, mLon] = getPusatAktif(gps);
         const mUrl = `https://www.google.com/maps/search/${encodeURIComponent(data.maps_query)}/@${mLat},${mLon},15z`;
         aksi += `<a href="${mUrl}" target="_blank" rel="noopener" class="btn btn-primary">${ICONS.pin()} Buka di Maps</a>`;
@@ -1030,7 +1097,8 @@
 
       document.getElementById(loadId).innerHTML = `
         <div><strong>NITI:</strong> ${esc(jawaban).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
-        ${aksi ? `<div class="action-row">${aksi}</div>` : ""}
+        ${stackHtml}
+        ${aksi ? `<div class="action-row" style="flex-direction:row;">${aksi}</div>` : ""}
       `;
     } catch (e) {
       document.getElementById(loadId).textContent = "Maaf, koneksi ke server AI sedang terganggu.";

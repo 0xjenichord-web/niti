@@ -281,6 +281,7 @@ ${historyText || "(Belum ada)"}
 Pertanyaan User (Kecamatan: ${kec}): "${pertanyaan}"
 [1. Info Terkini NITI]: ${JSON.stringify(konteks)}
 [2. Tempat Nyata Sekitar (Peta Kota Tasikmalaya)]: ${JSON.stringify(tempatPeta)}
+[Catatan Tampilan: Jika di bawah ada Mitra atau Tempat Peta yang cocok, cukup tulis 1-2 kalimat pengantar ramah di jawaban_warga karena kartu detail + tombol WA/Maps akan otomatis dirender berderet di bawah teks Anda.]
 [2B. Mitra Terverifikasi NITI (Jika ada dan relevan, PRIORITASKAN tampilkan dengan label '✓ Mitra Terverifikasi', sebutkan alamat lengkap/kelurahan/kecamatan, menu/harga, jam buka, dan WAJIB masukkan nama & wa ke kontak_ditemukan)]: ${JSON.stringify(mitraCocok)}
 [3. Data Resmi Open Data Kota Tasikmalaya]: ${JSON.stringify(opendataCocok.slice(0, 2))}
 [4. Kamus Fasilitas Kota]: ${brain.kamus_kota}
@@ -311,6 +312,40 @@ Pertanyaan User (Kecamatan: ${kec}): "${pertanyaan}"
       } else if (mitraCocok.length > 0 && mitraCocok[0].alamat) {
         hasil.maps_query = mitraCocok[0].alamat;
       }
+
+      // Susun daftar kartu terstruktur berderet ke bawah (Mitra di atas + Tempat Peta terdekat)
+      const kartuTempat = [];
+      for (const m of mitraCocok) {
+        const mUrl = m.maps_url || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(m.alamat || m.nama));
+        kartuTempat.push({
+          nama: m.nama,
+          tipe: "mitra",
+          sub: m.menu_harga || m.kategori,
+          alamat: m.alamat,
+          jam: m.jam_buka || "",
+          jarak_km: null,
+          wa: m.wa || "",
+          telp: "",
+          maps_url: mUrl
+        });
+      }
+      for (const tp of tempatPeta.slice(0, 4)) {
+        const mUrl = (tp.la && tp.lo)
+          ? `https://www.google.com/maps/search/?api=1&query=${tp.la},${tp.lo}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(tp.nama + " " + (tp.alamat || ""))}`;
+        kartuTempat.push({
+          nama: tp.nama,
+          tipe: "peta",
+          sub: tp.jenis || "Lokasi Peta",
+          alamat: tp.alamat || "Tasikmalaya",
+          jam: "",
+          jarak_km: tp.jarak_km ?? null,
+          wa: "",
+          telp: tp.telp || "",
+          maps_url: mUrl
+        });
+      }
+      if (kartuTempat.length > 0) hasil.kartu_tempat = kartuTempat;
 
       // Catat Statistik Topik Anonim + Demand Gap di latar belakang (non-blocking)
       if (env.NITI_KV) {
