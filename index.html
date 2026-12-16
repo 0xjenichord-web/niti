@@ -972,10 +972,11 @@
   function cariDirektoriPeta(query, gps) {
     if (!dataDirektori.length) return [];
     let q = query.toLowerCase();
-    if (q.includes("bakso")) q += " baso";
-    if (q.includes("baso")) q += " bakso";
-    if (q.includes("rs") || q.includes("rumah sakit")) q += " hospital klinik";
-    if (q.includes("puskesmas") || q.includes("klinik")) q += " hospital clinic doctors centre";
+    if (/\b(bakso|baso)\b/.test(q)) q += " bakso baso";
+    if (/\b(apotek|apotik)\b/.test(q)) q += " apotek apotik pharmacy";
+    if (/\b(spbu|bensin|pom)\b/.test(q)) q += " spbu fuel pertamina";
+    if (/\b(rs|rumah sakit)\b/.test(q)) q += " hospital klinik";
+    if (/\b(puskesmas|klinik)\b/.test(q)) q += " hospital clinic doctors centre puskesmas";
     const kata = q.split(/[^a-z0-9]+/).filter(k => k.length >= 2 && !["infokan","info","murah","enak","bagus","sekitar","saya","aku","kamu","yang","ada","kontak","dekat","terdekat","dimana","mana","cari","lokasi","tempat","alamat","daftar","kota","kab","kabupaten","tasikmalaya","tasik","di","ke","dan","atau","tolong"].includes(k));
     if (!kata.length) return [];
 
@@ -1026,10 +1027,13 @@
     const wilayahKirim = kec !== "Semua" ? kec : daerah;
 
     const gps = await ambilGPS(q);
-    const gabCari = (q + " " + chatHistory.map(h => h.text).join(" ")).toLowerCase();
+    const lastUserMsg = ([...chatHistory].reverse().find(h => h.role === "user") || {}).text || "";
+    const isFollowUp = /^(ada|apakah|berapa|jam|kontak|nomor|wa|telp|lokasi|alamat|yang)/i.test(q) && q.split(/\s+/).length <= 5;
+    const gabCari = (isFollowUp && lastUserMsg ? q + " " + lastUserMsg : q).toLowerCase();
     const kata = gabCari.split(/\s+/).filter(k => k.length > 2);
     const konteks = kartuAktif().filter(x => kata.some(k => `${x.judul} ${x.ringkasan} ${x.kecamatan}`.toLowerCase().includes(k))).slice(0, 4);
-    const dirPeta = cariDirektoriPeta(gabCari, gps);
+    const dirPetaLangsung = cariDirektoriPeta(q, gps);
+    const dirPeta = dirPetaLangsung.length > 0 ? dirPetaLangsung : (isFollowUp ? cariDirektoriPeta(lastUserMsg, gps) : []);
 
     try {
       const res = await fetch(APPS_SCRIPT_URL, {
