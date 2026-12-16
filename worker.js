@@ -223,23 +223,25 @@ export default {
         }).slice(0, 6).map(d => ({ nama: d.n, jenis: d.k, alamat: d.a, telp: d.t }));
       }
 
-      // 3. Konteks Open Data Kota Tasikmalaya
-      const opendataAll = (await fetchJson(`${GITHUB_BASE}/niti_opendata.json`, 300)) || [];
+      // 3. Konteks Open Data HANYA diambil jika pertanyaan terkait statistik/data daerah
       const opendataCocok = [];
-      for (const ds of opendataAll) {
-        const j = (ds.judul || "").toLowerCase();
-        const matchJudul = words.some(w => j.includes(w));
-        const matchRows = (ds.data || []).filter(r => {
-          const s = JSON.stringify(r).toLowerCase();
-          return (kec === "Semua" || s.includes(kec.toLowerCase())) && words.some(w => s.includes(w));
-        });
-        if (matchJudul || matchRows.length > 0) {
-          opendataCocok.push({
-            dataset: ds.judul,
-            ringkasan_total: ds.ringkasan_total || null,
-            sumber: ds.sumber,
-            baris: (matchRows.length > 0 ? matchRows : ds.data).slice(0, 12)
+      const butuhOpenData = /(penduduk|jiwa|warga|angkot|trayek|armada|parkir|wisata|pengunjung|umkm|komoditas|puskesmas|data|jumlah|berapa|daftar|rekap)/i.test(kataPencarian);
+      if (butuhOpenData) {
+        const opendataAll = (await fetchJson(`${GITHUB_BASE}/niti_opendata.json`, 300)) || [];
+        for (const ds of opendataAll) {
+          const j = (ds.judul || "").toLowerCase();
+          const matchJudul = words.some(wd => j.includes(wd));
+          const matchRows = (ds.data || []).filter(r => {
+            const s = JSON.stringify(r).toLowerCase();
+            return (kec === "Semua" || s.includes(kec.toLowerCase())) && words.some(wd => s.includes(wd));
           });
+          if (matchJudul || matchRows.length > 0) {
+            opendataCocok.push({
+              dataset: ds.judul,
+              ringkasan_total: ds.ringkasan_total || null,
+              baris: (matchRows.length > 0 ? matchRows : ds.data).slice(0, 8)
+            });
+          }
         }
       }
 
@@ -284,24 +286,31 @@ Pertanyaan User (Kecamatan: ${kec}): "${pertanyaan}"
 [2. Tempat Nyata Sekitar (Peta Kota Tasikmalaya)]: ${JSON.stringify(tempatPeta)}
 [ATURAN TAMPILAN KETAT: Jika [2] atau [2B] ada datanya, DILARANG menulis daftar tempat/alamat bernomor di jawaban_warga! Tulis HANYA 1 kalimat pengantar singkat (maksimal 15 kata) karena kartu detail sudah otomatis tampil di bawahnya.]
 [2B. Mitra Terverifikasi NITI (Jika ada dan relevan, PRIORITASKAN tampilkan dengan label '✓ Mitra Terverifikasi', sebutkan alamat lengkap/kelurahan/kecamatan, menu/harga, jam buka, dan WAJIB masukkan nama & wa ke kontak_ditemukan)]: ${JSON.stringify(mitraCocok)}
-[3. Data Resmi Open Data Kota Tasikmalaya]: ${JSON.stringify(opendataCocok.slice(0, 2))}
-[4. Kamus Fasilitas Kota]: ${brain.kamus_kota}
+[3. Data Resmi Open Data Kota Tasikmalaya]: ${JSON.stringify(opendataCocok.slice(0, 1))}
+[4. Kamus Fasilitas Kota]: ${(tempatPeta.length > 0 && !/(rs|rumah sakit|puskesmas|sim|darurat|walikota|mpp|bale kota|wisata|penduduk|angkot)/i.test(kataPencarian)) ? 'Kota Tasikmalaya & Priangan Timur (gunakan data [2] dan [2B]).' : brain.kamus_kota}
 [5. Hasil Mesin Hitung Hierarkis NITI]: ${JSON.stringify(hirarkiCocok)}
 `;
 
-      const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${env.GROQ_API_KEY}` },
-        body: JSON.stringify({
-          model: brain.model || "qwen/qwen3.8-27b",
-          response_format: { type: "json_object" },
-          temperature: brain.temperature ?? 0.15,
-          messages: [{ role: "system", content: brain.system_prompt }, { role: "user", content: userMsg }]
-        })
-      });
-
-      if (!groqRes.ok) throw new Error(`Groq ${groqRes.status}: ${await groqRes.text()}`);
-      const hasil = JSON.parse((await groqRes.json()).choices[0].message.content);
+      const modelList = [...new Set([brain.model || "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"])];
+      let groqData = null;
+      let lastErr = "";
+      for (const mdl of modelList) {
+        const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${env.GROQ_API_KEY}` },
+          body: JSON.stringify({
+            model: mdl,
+            response_format: { type: "json_object" },
+            temperature: brain.temperature ?? 0.15,
+            messages: [{ role: "system", content: brain.system_prompt }, { role: "user", content: userMsg }]
+          })
+        });
+        if (groqRes.ok) { groqData = await groqRes.json(); break; }
+        lastErr = `Groq ${groqRes.status}: ${await groqRes.text()}`;
+        if (groqRes.status !== 429) break;
+      }
+      if (!groqData) throw new Error(lastErr);
+      const hasil = JSON.parse(groqData.choices[0].message.content);
 
       if (!hasil.maps_query && /(bakso|baso|mie|soto|sate|ayam|kopi|apotek|klinik|rs|puskesmas|bengkel|atm|spbu|masjid|pasar|parkir|sekitar|terdekat|dekat|cari)/i.test(kataPencarian)) {
         hasil.maps_query = pertanyaan + " Tasikmalaya";

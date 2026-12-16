@@ -975,6 +975,7 @@
     if (/\b(bakso|baso)\b/.test(q)) q += " bakso baso";
     if (/\b(apotek|apotik)\b/.test(q)) q += " apotek apotik pharmacy";
     if (/\b(spbu|bensin|pom)\b/.test(q)) q += " spbu fuel pertamina";
+    if (/\b(toko|warung|minimarket|swalayan)\b/.test(q)) q += " toko warung supermarket convenience";
     if (/\b(rs|rumah sakit)\b/.test(q)) q += " hospital klinik";
     if (/\b(puskesmas|klinik)\b/.test(q)) q += " hospital clinic doctors centre puskesmas";
     const kata = q.split(/[^a-z0-9]+/).filter(k => k.length >= 2 && !["infokan","info","murah","enak","bagus","sekitar","saya","aku","kamu","yang","ada","kontak","dekat","terdekat","dimana","mana","cari","lokasi","tempat","alamat","daftar","kota","kab","kabupaten","tasikmalaya","tasik","di","ke","dan","atau","tolong"].includes(k));
@@ -1028,7 +1029,7 @@
 
     const gps = await ambilGPS(q);
     const lastUserMsg = ([...chatHistory].reverse().find(h => h.role === "user") || {}).text || "";
-    const isFollowUp = /^(ada|apakah|berapa|jam|kontak|nomor|wa|telp|lokasi|alamat|yang)/i.test(q) && q.split(/\s+/).length <= 5;
+    const isFollowUp = !/(terdekat|sekitar|dekat|cari|dimana|apotek|apotik|spbu|toko|klinik|bakso|baso)/i.test(q) && /^(ada|apakah|berapa|jam|kontak|nomor|wa|telp|lokasi|alamat|yang)/i.test(q) && q.split(/\s+/).length <= 5;
     const gabCari = (isFollowUp && lastUserMsg ? q + " " + lastUserMsg : q).toLowerCase();
     const kata = gabCari.split(/\s+/).filter(k => k.length > 2);
     const konteks = kartuAktif().filter(x => kata.some(k => `${x.judul} ${x.ringkasan} ${x.kecamatan}`.toLowerCase().includes(k))).slice(0, 4);
@@ -1044,7 +1045,7 @@
           kecamatan: wilayahKirim,
           lat: gps ? gps.lat : null,
           lon: gps ? gps.lon : null,
-          history: chatHistory.slice(-4),
+          history: isFollowUp ? chatHistory.slice(-4) : [],
           direktori_peta: dirPeta,
           konteks: konteks.map(k => ({ judul: k.judul, kec: k.kecamatan, ringkasan: k.ringkasan, panduan: k.panduanAI }))
         })
