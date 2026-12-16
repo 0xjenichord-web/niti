@@ -281,7 +281,7 @@ ${historyText || "(Belum ada)"}
 Pertanyaan User (Kecamatan: ${kec}): "${pertanyaan}"
 [1. Info Terkini NITI]: ${JSON.stringify(konteks)}
 [2. Tempat Nyata Sekitar (Peta Kota Tasikmalaya)]: ${JSON.stringify(tempatPeta)}
-[Catatan Tampilan: Jika di bawah ada Mitra atau Tempat Peta yang cocok, cukup tulis 1-2 kalimat pengantar ramah di jawaban_warga karena kartu detail + tombol WA/Maps akan otomatis dirender berderet di bawah teks Anda.]
+[ATURAN TAMPILAN KETAT: Jika [2] atau [2B] ada datanya, DILARANG menulis daftar tempat/alamat bernomor di jawaban_warga! Tulis HANYA 1 kalimat pengantar singkat (maksimal 15 kata) karena kartu detail sudah otomatis tampil di bawahnya.]
 [2B. Mitra Terverifikasi NITI (Jika ada dan relevan, PRIORITASKAN tampilkan dengan label '✓ Mitra Terverifikasi', sebutkan alamat lengkap/kelurahan/kecamatan, menu/harga, jam buka, dan WAJIB masukkan nama & wa ke kontak_ditemukan)]: ${JSON.stringify(mitraCocok)}
 [3. Data Resmi Open Data Kota Tasikmalaya]: ${JSON.stringify(opendataCocok.slice(0, 2))}
 [4. Kamus Fasilitas Kota]: ${brain.kamus_kota}

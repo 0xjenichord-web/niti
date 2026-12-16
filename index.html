@@ -634,9 +634,9 @@
 
     const quicks = [
       { txt: "Cuaca hari ini", q: "Bagaimana prakiraan cuaca hari ini?" },
-      { txt: "Jadwal SIM", q: "Info syarat & lokasi perpanjangan SIM?" },
-      { txt: "Penduduk & Angkot", q: "Data jumlah penduduk dan angkutan umum?" },
-      { txt: "Tempat sekitar", q: "Cari tempat makan atau apotek terdekat di sekitar saya" }
+      { txt: "Harga pangan", q: "Bagaimana info harga kebutuhan pokok dan pangan murah hari ini?" },
+      { txt: "Info loker", q: "Adakah info lowongan kerja atau pelatihan usaha terbaru?" },
+      { txt: "Layanan & Darurat", q: "Info layanan publik, perpanjangan SIM, dan nomor darurat?" }
     ];
     document.getElementById("quickGrid").innerHTML = quicks.map(x =>
       `<button class="quick-pill" onclick="pakaiQuick('${x.q}')">${ICONS.sparkles()} ${x.txt}</button>`
@@ -990,9 +990,9 @@
       la: d.la, lo: d.lo, jarak_km: Number(jarakKm(rLat, rLon, d.la, d.lo).toFixed(1))
     })).sort((a, b) => a.jarak_km - b.jarak_km);
 
-    // Batasi ketat radius <= 6 km agar tidak melempar ke daerah luar yang jauh!
+    const sangatDekat = semua.filter(x => x.jarak_km <= 3.0);
     const dekat = semua.filter(x => x.jarak_km <= 6.0);
-    return (dekat.length > 0 ? dekat : semua.filter(x => x.jarak_km <= 9.0)).slice(0, 6);
+    return (sangatDekat.length >= 2 ? sangatDekat : (dekat.length > 0 ? dekat : semua.filter(x => x.jarak_km <= 9.0))).slice(0, 4);
   }
 
   function pakaiQuick(q) {
@@ -1096,7 +1096,7 @@
       }
 
       document.getElementById(loadId).innerHTML = `
-        <div><strong>NITI:</strong> ${esc(jawaban).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
+        <div><strong>NITI:</strong> ${esc((stackHtml && (jawaban.length > 160 || /\n\s*1\./.test(jawaban))) ? "Berikut lokasi terdekat yang paling sesuai di sekitar Anda:" : jawaban).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
         ${stackHtml}
         ${aksi ? `<div class="action-row" style="flex-direction:row;">${aksi}</div>` : ""}
       `;
