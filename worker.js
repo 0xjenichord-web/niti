@@ -264,7 +264,7 @@ export default {
           if (!wilGab.includes(kec.toLowerCase())) return false;
         }
         const mText = `${m.nama} ${m.kategori} ${(m.kata_kunci || []).join(" ")} ${m.alamat} ${m.menu_harga}`.toLowerCase();
-        return words.some(wd => mText.includes(wd)) || (m.kata_kunci || []).some(kw => kataPencarian.includes(kw.toLowerCase()));
+        return words.some(wd => new RegExp("\\b" + wd.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(mText)) || (m.kata_kunci || []).some(kw => new RegExp("\\b" + kw.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(kataPencarian));
       }).slice(0, 4);
 
       if (mitraCocok.length > 0 && env.NITI_KV) {
