@@ -1,5 +1,28 @@
 [
   {
+    "id": 1797414885662,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Cuaca Tasikmalaya Malam Ini: Berawan, Suhu 22-24°C",
+    "ringkasan": "Seluruh 10 kecamatan di Kota Tasikmalaya diprakirakan berawan sepanjang malam ini. Suhu udara berkisar antara 22°C hingga 24°C, cukup sejuk untuk beraktivitas di luar tanpa risiko hujan.",
+    "batasWaktu": "2026-12-16",
+    "expires_at": "2026-12-16T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah malam ini",
+    "panduanAI": [
+      "Siapkan jaket tipis jika keluar rumah setelah pukul 20:00",
+      "Tidak perlu membawa payung, kondisi langit berawan"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 5,
+    "created_at": "2026-12-16T16:54:45.654071+07:00"
+  },
+  {
     "id": 1797399315730,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
