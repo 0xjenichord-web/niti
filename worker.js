@@ -209,16 +209,17 @@ export default {
       }
 
       // 2. Konteks peta lokal
-      let tempatPeta = body.direktori_peta || [];
-      if (tempatPeta.length === 0) {
+      let tempatPeta = Array.isArray(body.direktori_peta) ? body.direktori_peta : null;
+      if (tempatPeta === null) {
+        tempatPeta = [];
         const dir = (await fetchJson(`${GITHUB_BASE}/niti_direktori.json`, 120)) || [];
         let qNorm = kataPencarian;
         if (qNorm.includes("bakso")) qNorm += " baso";
         if (qNorm.includes("baso")) qNorm += " bakso";
-        const dirWords = qNorm.split(/\s+/).filter(w => w.length > 2 && !["cari", "mana", "dimana", "yang", "ada", "infokan", "dekat", "sekitar", "saya", "atau", "tasikmalaya"].includes(w));
+        const dirWords = qNorm.split(/\s+/).filter(w => w.length > 2 && !["cari", "mana", "dimana", "yang", "ada", "infokan", "dekat", "terdekat", "sekitar", "saya", "atau", "tasikmalaya", "lokasi", "tempat", "alamat"].includes(w));
         tempatPeta = dir.filter(d => {
           const t = `${d.n} ${d.k} ${d.a}`.toLowerCase();
-          return dirWords.some(w => t.includes(w));
+          return dirWords.some(wd => new RegExp("\\b" + wd + "\\b", "i").test(t));
         }).slice(0, 6).map(d => ({ nama: d.n, jenis: d.k, alamat: d.a, telp: d.t }));
       }
 

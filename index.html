@@ -976,7 +976,7 @@
     if (q.includes("baso")) q += " bakso";
     if (q.includes("rs") || q.includes("rumah sakit")) q += " hospital klinik";
     if (q.includes("puskesmas") || q.includes("klinik")) q += " hospital clinic doctors centre";
-    const kata = q.split(/\s+/).filter(k => k.length >= 2 && !["infokan","murah","sekitar","saya","yang","ada","kontak","dekat","terdekat","dimana","cari","kota","kab","tasikmalaya","di","ke"].includes(k));
+    const kata = q.split(/[^a-z0-9]+/).filter(k => k.length >= 2 && !["infokan","info","murah","enak","bagus","sekitar","saya","aku","kamu","yang","ada","kontak","dekat","terdekat","dimana","mana","cari","lokasi","tempat","alamat","daftar","kota","kab","kabupaten","tasikmalaya","tasik","di","ke","dan","atau","tolong"].includes(k));
     if (!kata.length) return [];
 
     const [rLat, rLon] = getPusatAktif(gps);
@@ -984,7 +984,8 @@
 
     const semua = dataDirektori.filter(d => {
       if (dae !== "Semua" && dae !== "Jawa Barat" && d.w && d.w !== dae) return false;
-      return kata.some(k => `${d.n} ${d.k} ${d.a}`.toLowerCase().includes(k));
+      const teksD = `${d.n} ${d.k} ${d.a}`.toLowerCase();
+      return kata.some(k => new RegExp("\\b" + k + "\\b", "i").test(teksD));
     }).map(d => ({
       nama: d.n, jenis: d.k, alamat: d.a, wilayah: d.w || "Tasikmalaya", telp: d.t,
       la: d.la, lo: d.lo, jarak_km: Number(jarakKm(rLat, rLon, d.la, d.lo).toFixed(1))
