@@ -29,7 +29,7 @@ def map_kategori(cat_raw, nama):
     if any(k in c for k in ("hospital",)): return "hospital"
     if any(k in c for k in ("clinic", "medical", "doctor", "dentist", "health")): return "klinik"
     if any(k in c for k in ("coffee", "cafe", "tea")): return "cafe"
-    if any(k in c for k in ("restaurant", "food", "bakery", "eatery", "bistro", "diner")): return "restaurant"
+    if any(k in c for k in ("restaurant", "food", "bakery", "eatery", "bistro", "diner", "casual_eatery")): return "restaurant"
     if any(k in c for k in ("supermarket", "grocery", "convenience", "store", "shop", "retail", "mart")): return "convenience"
     if any(k in c for k in ("mall", "shopping_center")): return "mall"
     if any(k in c for k in ("gas_station", "fuel")): return "spbu"
@@ -65,7 +65,7 @@ def main():
     query = f"""
     SELECT
         names.primary AS nama,
-        categories.primary AS cat,
+        COALESCE(taxonomy.primary, '') || ' ' || COALESCE(basic_category, '') AS cat,
         addresses[1].freeform AS alamat,
         phones[1] AS telp,
         ROUND((bbox.ymin + bbox.ymax) / 2.0, 5) AS la,
@@ -76,6 +76,7 @@ def main():
       AND bbox.ymin BETWEEN -7.765 AND -7.145
       AND confidence >= 0.65
       AND names.primary IS NOT NULL
+      AND (operating_status IS NULL OR operating_status = 'open')
     ORDER BY confidence DESC
     LIMIT 1200;
     """
