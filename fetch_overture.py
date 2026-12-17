@@ -21,28 +21,56 @@ def get_latest_release():
         raise RuntimeError("Gagal mendeteksi rilis Overture Maps.")
     return rels[-1]
 
-def map_kategori(cat_raw, nama):
+def map_kategori_akurat(cat_raw, nama):
+    """Algoritma 3-Tahap: Exclusion Gate -> Taxonomy-First -> Word-Boundary Tokenization"""
     c = (cat_raw or "").lower()
     n = (nama or "").lower()
-    has = lambda pat, txt: bool(re.search(r"\b(" + pat + r")\b", txt))
-    if has("masjid|mushola|musala|mosque", n) or "mosque" in c: return "tempat_ibadah"
-    if has("raudhatul athfal|madrasah|pesantren|sdn|smpn|sman|smkn|paud|tk|sekolah|universitas|kampus", n) or "school" in c: return "pendidikan"
-    if has("baso|bakso", n): return "bakso"
-    if has("apotek|apotik|farma", n) or has("pharmacy|drugstore", c): return "apotek"
-    if has("rs|rsud|rsia|rumah sakit", n) or "hospital" in c: return "hospital"
-    if has("klinik|puskesmas|praktek dokter|bidan", n) or has("clinic|medical|doctor|dentist|health", c): return "klinik"
-    if has("kopi|coffee|kafe|cafe|koffie", n) or has("coffee|cafe|tea", c): return "cafe"
-    if has("warung|rm|rumah makan|seblak|martabak|soto|sate|ayam|geprek|pecel|tutug|kedai|kantin", n) or has("restaurant|food|bakery|eatery|bistro|diner|casual_eatery", c): return "restaurant"
-    if has("bengkel|motor|mobil|servis|ban|ahass|yamaha|honda|autocare|wash", n) or has("automotive|repair|tire|car_wash|motorcycle", c): return "bengkel"
-    if has("mall|plaza", n) or has("mall|shopping_center", c): return "mall"
-    if has("spbu|pertamina", n) or has("gas_station|fuel", c): return "spbu"
-    if has("toko|alfamart|indomaret|yomart|swalayan|cell|optik|laptop|komputer", n) or has("supermarket|grocery|convenience|store|shop|retail", c): return "convenience"
-    if has("bank|atm|financial", c): return "bank"
-    if has("train_station|railway", c): return "stasiun"
-    if has("bus_station|transit", c): return "terminal"
-    if "airport" in c: return "bandara"
-    if has("port|seaport|harbor|ferry|ferry_terminal|pelabuhan|dermaga", c): return "pelabuhan"
-    if has("market|marketplace", c): return "pasar"
+    # Pecah nama menjadi kata-kata UTUH (bukan potongan huruf!)
+    tokens = set(re.findall(r"[a-z0-9]+", n))
+
+    # TAHAP 1: Exclusion / Civic & Education Gate (Jangan pernah nyasar ke bengkel/toko!)
+    if (tokens & {"raudhatul", "paud", "tk", "sd", "sdn", "smp", "smpn", "sma", "sman", "smk", "smkn", "madrasah", "mts", "pesantren", "ponpes", "universitas", "kampus", "sekolah", "bimbel", "slb", "mi", "ma"}) or any(k in c for k in ("school", "kindergarten", "university", "college", "education")):
+        return "sekolah"
+    if (tokens & {"masjid", "mushola", "musholla", "gereja", "vihara", "pura"}) or any(k in c for k in ("mosque", "church", "place_of_worship")):
+        return "masjid"
+    if (tokens & {"kelurahan", "kecamatan", "pemkot", "pemkab", "balai", "bale", "polsek", "polres", "koramil", "samsat", "mpp", "dinas", "kua"}) or ("kantor" in tokens and not (tokens & {"bank", "pos", "asuransi", "travel"})) or any(k in c for k in ("government", "city_hall", "public_service")):
+        return "kantor_pemerintah"
+
+    # TAHAP 2: Kategori Spesifik Berbasis Kata Utuh (Token) & Taksonomi Sumber
+    if tokens & {"baso", "bakso"}:
+        return "bakso"
+    if (tokens & {"apotek", "apotik", "farma"}) or any(k in c for k in ("pharmacy", "drugstore")):
+        return "apotek"
+    if (tokens & {"rs", "rsud", "rsia", "rsu", "rsb"}) or "rumah sakit" in n or "hospital" in c:
+        return "hospital"
+    if (tokens & {"klinik", "puskesmas", "pustu", "bidan", "dokter", "praktek"}) or any(k in c for k in ("clinic", "medical", "doctor", "dentist")):
+        return "klinik"
+    if (tokens & {"bengkel", "ahass", "servis", "tambal", "otomotif", "oli", "spooring", "ban", "yamaha", "honda", "suzuki", "kawasaki"}) or any(k in c for k in ("automotive", "repair", "tire", "car_", "motorcycle")):
+        # Negative check tambahan: pastikan bukan toko baju / jualan umum
+        if not (tokens & {"kaos", "baju", "busana", "sepatu"}):
+            return "bengkel"
+    if (tokens & {"kopi", "coffee", "kafe", "cafe", "koffie", "boba"}) or any(k in c for k in ("coffee", "cafe", "tea")):
+        return "cafe"
+    if (tokens & {"warung", "rm", "seblak", "martabak", "soto", "sate", "ayam", "geprek", "pecel", "tutug", "kedai", "resto", "restoran", "kuliner", "catering", "nasi"}) or "rumah makan" in n or any(k in c for k in ("restaurant", "food", "bakery", "eatery", "bistro", "diner", "casual_eatery")):
+        return "restaurant"
+    if (tokens & {"mall", "plaza"}) or any(k in c for k in ("mall", "shopping_center")):
+        return "mall"
+    if (tokens & {"spbu", "pertamina", "pertashop"}) or any(k in c for k in ("gas_station", "fuel")):
+        return "spbu"
+    if (tokens & {"bank", "atm", "bri", "bca", "bni", "mandiri", "bjb", "bsi"}) or any(k in c for k in ("bank", "atm")):
+        return "bank"
+    if (tokens & {"stasiun"}) or any(k in c for k in ("train_station", "railway")):
+        return "stasiun"
+    if (tokens & {"terminal"}) or "bus_station" in c:
+        return "terminal"
+    if (tokens & {"bandara"}) or "airport" in c:
+        return "bandara"
+    if (tokens & {"pelabuhan", "dermaga"}) or any(k in c for k in ("port", "harbor", "ferry")):
+        return "pelabuhan"
+    if (tokens & {"pasar"}) or "market" in c:
+        return "pasar"
+    if (tokens & {"toko", "minimarket", "alfamart", "indomaret", "yomart", "swalayan", "optik", "laptop", "komputer", "fotokopi", "cell"}) or any(k in c for k in ("supermarket", "grocery", "convenience")):
+        return "convenience"
     return None
 
 def deteksi_daerah(la, lo):
@@ -82,18 +110,21 @@ def main():
       AND (operating_status IS NULL OR operating_status = 'open')
     ORDER BY confidence DESC;
     """
-    print("Menarik seluruh kandidat Overture Maps Priangan Timur (confidence >= 0.45)...")
     rows = con.execute(query).fetchall()
-    print(f"Total kandidat ditemukan di Overture: {len(rows)}")
+    print(f"Total kandidat Overture: {len(rows)}")
 
     with open("niti_direktori.json", "r", encoding="utf-8") as f:
         direktori_raw = json.load(f)
 
-    # Bersihkan titik nyasar yang hanya bernama jalan saja (misal "Jalan Rumah Sakit")
-    direktori = [
-        x for x in direktori_raw
-        if not (x["n"].lower().startswith(("jalan ", "jl. ")) and x["k"] in ("hospital", "klinik", "apotek", "pasar"))
-    ]
+    # Klasifikasi ulang data yang sudah ada agar yang salah kamar (seperti Sekolah/Kelurahan jadi Bengkel) langsung bersih!
+    direktori = []
+    for x in direktori_raw:
+        if x["n"].lower().startswith(("jalan ", "jl. ")):
+            continue
+        kat_baru = map_kategori_akurat(x.get("k", ""), x["n"])
+        if kat_baru:
+            x["k"] = kat_baru
+        direktori.append(x)
 
     kuota_region = {r[0]: r[5] for r in REGIONS}
     terisi_region = {r[0]: 0 for r in REGIONS}
@@ -103,10 +134,9 @@ def main():
         daerah = deteksi_daerah(la, lo)
         if not daerah or terisi_region[daerah] >= kuota_region[daerah]:
             continue
-        kat = map_kategori(cat, nama)
+        kat = map_kategori_akurat(cat, nama)
         if not kat:
             continue
-
         nama_low = nama.strip().lower()
         if nama_low.startswith(("jalan ", "jl. ")):
             continue
@@ -134,8 +164,7 @@ def main():
     with open("niti_direktori.json", "w", encoding="utf-8") as f:
         json.dump(direktori, f, ensure_ascii=False)
 
-    print(f"✅ +{ditambah} titik baru masuk! Rincian tambahan: {terisi_region}")
-    print(f"Total keseluruhan di niti_direktori.json sekarang: {len(direktori)} titik.")
+    print(f"✅ +{ditambah} titik baru | Total bersih sekarang: {len(direktori)} titik.")
 
 if __name__ == "__main__":
     main()
