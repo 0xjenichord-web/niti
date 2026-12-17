@@ -975,7 +975,8 @@
     if (/\b(bakso|baso)\b/.test(q)) q += " bakso baso";
     if (/\b(apotek|apotik)\b/.test(q)) q += " apotek apotik pharmacy";
     if (/\b(spbu|bensin|pom)\b/.test(q)) q += " spbu fuel pertamina";
-    if (/\b(toko|warung|minimarket|swalayan)\b/.test(q)) q += " toko warung supermarket convenience";
+    if (/\b(toko|minimarket|swalayan)\b/.test(q)) q += " toko convenience supermarket";
+    if (/\b(makan|warung|kuliner|restoran|nasi|soto|sate|ayam|seblak)\b/.test(q)) q += " restaurant fast_food warung kuliner bakso";
     if (/\b(rs|rumah sakit)\b/.test(q)) q += " hospital klinik";
     if (/\b(puskesmas|klinik)\b/.test(q)) q += " hospital clinic doctors centre puskesmas";
     const kata = q.split(/[^a-z0-9]+/).filter(k => k.length >= 2 && !["infokan","info","murah","enak","bagus","sekitar","saya","aku","kamu","yang","ada","kontak","dekat","terdekat","dimana","mana","cari","lokasi","tempat","alamat","daftar","kota","kab","kabupaten","tasikmalaya","tasik","di","ke","dan","atau","tolong"].includes(k));
@@ -1060,7 +1061,7 @@
         stackHtml = `<div class="place-stack">` + data.kartu_tempat.map(pt => {
           const isM = pt.tipe === "mitra";
           const distBadge = pt.jarak_km !== null && pt.jarak_km !== undefined
-            ? `<span class="badge b-resmi">${pt.jarak_km} km</span>`
+            ? `<span class="badge b-resmi">${pt.jarak_km} km • ${gps ? "GPS" : "Pusat"}</span>`
             : (isM ? `<span class="badge b-cat">✓ Mitra Terverifikasi</span>` : "");
           let btns = "";
           if (pt.wa) {
