@@ -24,22 +24,25 @@ def get_latest_release():
 def map_kategori(cat_raw, nama):
     c = (cat_raw or "").lower()
     n = (nama or "").lower()
-    if any(k in n for k in ("baso", "bakso")): return "bakso"
-    if any(k in n for k in ("apotek", "apotik", "farma")) or any(k in c for k in ("pharmacy", "drugstore")): return "apotek"
-    if any(k in n for k in ("rs ", "rs.", "rsud", "rsia", "rumah sakit")) or "hospital" in c: return "hospital"
-    if any(k in n for k in ("klinik", "puskesmas", "praktek dokter", "bidan")) or any(k in c for k in ("clinic", "medical", "doctor", "dentist", "health")): return "klinik"
-    if any(k in n for k in ("kopi", "coffee", "kafe", "cafe", "koffie")) or any(k in c for k in ("coffee", "cafe", "tea")): return "cafe"
-    if any(k in n for k in ("warung", "rm ", "rumah makan", "seblak", "martabak", "soto", "sate", "ayam", "geprek", "pecel", "tutug", "kedai")) or any(k in c for k in ("restaurant", "food", "bakery", "eatery", "bistro", "diner", "casual_eatery")): return "restaurant"
-    if any(k in n for k in ("bengkel", "motor", "mobil", "servis", "ban", "ahass", "yamaha", "honda")) or any(k in c for k in ("automotive", "repair", "tire", "car_", "motorcycle")): return "bengkel"
-    if any(k in n for k in ("mall", "plaza")) or any(k in c for k in ("mall", "shopping_center")): return "mall"
-    if any(k in n for k in ("spbu", "pertamina")) or any(k in c for k in ("gas_station", "fuel")): return "spbu"
-    if any(k in n for k in ("toko", "mart", "alfa", "indo", "swalayan", "cell", "optik", "laptop", "komputer")) or any(k in c for k in ("supermarket", "grocery", "convenience", "store", "shop", "retail", "mart")): return "convenience"
-    if any(k in c for k in ("bank", "atm", "financial")): return "bank"
-    if any(k in c for k in ("train_station", "railway")): return "stasiun"
-    if any(k in c for k in ("bus_station", "transit")): return "terminal"
-    if any(k in c for k in ("airport",)): return "bandara"
-    if any(k in c for k in ("port", "harbor", "ferry")): return "pelabuhan"
-    if any(k in c for k in ("market",)): return "pasar"
+    has = lambda pat, txt: bool(re.search(r"\b(" + pat + r")\b", txt))
+    if has("masjid|mushola|musala|mosque", n) or "mosque" in c: return "tempat_ibadah"
+    if has("raudhatul athfal|madrasah|pesantren|sdn|smpn|sman|smkn|paud|tk|sekolah|universitas|kampus", n) or "school" in c: return "pendidikan"
+    if has("baso|bakso", n): return "bakso"
+    if has("apotek|apotik|farma", n) or has("pharmacy|drugstore", c): return "apotek"
+    if has("rs|rsud|rsia|rumah sakit", n) or "hospital" in c: return "hospital"
+    if has("klinik|puskesmas|praktek dokter|bidan", n) or has("clinic|medical|doctor|dentist|health", c): return "klinik"
+    if has("kopi|coffee|kafe|cafe|koffie", n) or has("coffee|cafe|tea", c): return "cafe"
+    if has("warung|rm|rumah makan|seblak|martabak|soto|sate|ayam|geprek|pecel|tutug|kedai|kantin", n) or has("restaurant|food|bakery|eatery|bistro|diner|casual_eatery", c): return "restaurant"
+    if has("bengkel|motor|mobil|servis|ban|ahass|yamaha|honda|autocare|wash", n) or has("automotive|repair|tire|car_wash|motorcycle", c): return "bengkel"
+    if has("mall|plaza", n) or has("mall|shopping_center", c): return "mall"
+    if has("spbu|pertamina", n) or has("gas_station|fuel", c): return "spbu"
+    if has("toko|alfamart|indomaret|yomart|swalayan|cell|optik|laptop|komputer", n) or has("supermarket|grocery|convenience|store|shop|retail", c): return "convenience"
+    if has("bank|atm|financial", c): return "bank"
+    if has("train_station|railway", c): return "stasiun"
+    if has("bus_station|transit", c): return "terminal"
+    if "airport" in c: return "bandara"
+    if has("port|seaport|harbor|ferry|ferry_terminal|pelabuhan|dermaga", c): return "pelabuhan"
+    if has("market|marketplace", c): return "pasar"
     return None
 
 def deteksi_daerah(la, lo):

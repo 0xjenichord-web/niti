@@ -11,7 +11,7 @@ with open("niti_taksonomi.json", "r", encoding="utf-8") as f:
 def klasifikasi_otomatis(nama, jenis_hint=""):
     teks = f" {nama} {jenis_hint} ".lower()
     for t in TAKSONOMI:
-        if any(kw in teks for kw in t["keywords"]):
+        if any(re.search(r"\b" + re.escape(kw) + r"\b", teks) for kw in t["keywords"]):
             return t["kode_kat"], t["skala_default"]
     return "UMKM-GEN-LAIN", "Kecil"
 
