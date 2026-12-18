@@ -1029,14 +1029,6 @@
     const wilayahKirim = kec !== "Semua" ? kec : daerah;
 
     const gps = await ambilGPS(q);
-    const lastUserMsg = ([...chatHistory].reverse().find(h => h.role === "user") || {}).text || "";
-    const isFollowUp = !/(terdekat|sekitar|dekat|cari|dimana|apotek|apotik|spbu|toko|klinik|bakso|baso)/i.test(q) && /^(ada|apakah|berapa|jam|kontak|nomor|wa|telp|lokasi|alamat|yang)/i.test(q) && q.split(/\s+/).length <= 5;
-    const gabCari = (isFollowUp && lastUserMsg ? q + " " + lastUserMsg : q).toLowerCase();
-    const kata = gabCari.split(/\s+/).filter(k => k.length > 2);
-    const konteks = kartuAktif().filter(x => kata.some(k => `${x.judul} ${x.ringkasan} ${x.kecamatan}`.toLowerCase().includes(k))).slice(0, 4);
-    const dirPetaLangsung = cariDirektoriPeta(q, gps);
-    const dirPeta = dirPetaLangsung.length > 0 ? dirPetaLangsung : (isFollowUp ? cariDirektoriPeta(lastUserMsg, gps) : []);
-
     try {
       const res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
@@ -1046,9 +1038,7 @@
           kecamatan: wilayahKirim,
           lat: gps ? gps.lat : null,
           lon: gps ? gps.lon : null,
-          history: isFollowUp ? chatHistory.slice(-4) : [],
-          direktori_peta: dirPeta,
-          konteks: konteks.map(k => ({ judul: k.judul, kec: k.kecamatan, ringkasan: k.ringkasan, panduan: k.panduanAI }))
+          history: chatHistory.slice(-4)
         })
       });
       const data = await res.json();
@@ -1103,7 +1093,7 @@
       }
 
       document.getElementById(loadId).innerHTML = `
-        <div><strong>NITI:</strong> ${esc((stackHtml && (jawaban.length > 160 || /\n\s*1\./.test(jawaban))) ? "Berikut lokasi terdekat yang paling sesuai di sekitar Anda:" : jawaban).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
+        <div><strong>NITI:</strong> ${esc(jawaban).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</div>
         ${stackHtml}
         ${aksi ? `<div class="action-row" style="flex-direction:row;">${aksi}</div>` : ""}
       `;

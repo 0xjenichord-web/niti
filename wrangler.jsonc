@@ -14,5 +14,12 @@
   ],
   "ai": {
     "binding": "AI"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "niti_db",
+      "database_id": "3f6c7459-1617-4e5d-9236-cd68f2eba436"
+    }
+  ]
 }
