@@ -1,73 +1,75 @@
 [
   {
-    "id": 1797475013605,
+    "id": 1797557791278,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
     "sifatInfo": "sesaat",
     "kategori": "Harga Pangan",
-    "kecamatan": "Cikurubuk",
-    "judul": "Tahu Tempe Kembali Muncul, Harga Naik Ukuran Kecil",
-    "ringkasan": "Tahu dan tempe sudah kembali tersedia di Pasar Cikurubuk setelah sempat langka. Namun, harganya naik dan ukurannya cenderung lebih kecil dari biasanya, jadi perhatikan kualitas saat membeli.",
-    "batasWaktu": "2026-12-17",
-    "expires_at": "2026-12-17T23:59:00+07:00",
-    "cocokUntuk": "Konsumen produk olahan kedelai",
+    "kecamatan": "Semua",
+    "judul": "Harga Cabai Merah Melonjak Tembus Rp100.000/kg Jelang Nataru",
+    "ringkasan": "Harga cabai merah di Kota Tasikmalaya sedang naik drastis jelang Natal dan Tahun Baru, bahkan ada yang tembus Rp100.000 per kg. Warga disarankan membeli secukupnya atau mencari alternatif bumbu lain untuk menghemat pengeluaran.",
+    "batasWaktu": "2026-12-18",
+    "expires_at": "2026-12-18T23:59:00+07:00",
+    "cocokUntuk": "Ibu rumah tangga & pedagang pasar",
     "panduanAI": [
-      "Beli di pagi hari untuk mendapatkan ukuran yang lebih maksimal",
-      "Bandingkan harga antar pedagang di area pasar"
+      "Cek harga di pasar tradisional terdekat sebelum belanja besar",
+      "Siapkan stok bumbu dasar untuk mengurangi kebutuhan cabai segar"
     ],
     "catatanWarga": [],
-    "linkResmi": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMmpveFh2Y0xRRnBINDgzMlhrRkk2YjB0aEVjU0MxUjIxZU82TjhfbkZzNXZYMHdPdHJ4Vmc1cXEtZjZYMF93UV9CTlZ4ak5zanFNbllydkgteVhCT3BTR0JReTlDbThpcHQxazY1SnpDTW4tdTFRZDVQR2JZVUpzdHFiMm5vb01xWlZKYW94dk1jOGtrcF9QRmUydVZtaXMyNzM2TDRwNU0wSWdseGE5RUJvdXJZd9IBuwFBVV95cUxPR05zZC12ckQxaFFkMERSc3B4XzNLbnl5NzlCLVNYcVNCVWhkQzYxRjBTbGs4RnlKZ0hmbVVfYm9fM0Fxc3BNX3g5QnBkTVhjc1VaU1hTbmNTNUNOTVNoenpGT2pXS3lQN1pOWXp1US12TVBFdkZQN0Eya3Vqb25sLWZBS2V3QjlnNE9fQTZ6RmVDNFM2VTJkU3czV1lMc2pxVXFMdTM5cmtweFYwSjY3aXVJajYzM0pmVVJZ?oc=5",
-    "image_url": "",
-    "waKontak": "",
-    "urgency_score": 6,
-    "created_at": "2026-12-17T09:36:53.596749+07:00"
-  },
-  {
-    "id": 1797475013604,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
-    "sifatInfo": "sesaat",
-    "kategori": "Harga Pangan",
-    "kecamatan": "Cikurubuk",
-    "judul": "Harga Cabai Merah Melonjak Tajam di Pasar Cikurubuk",
-    "ringkasan": "Waspada, harga cabai merah di Pasar Cikurubuk sedang naik drastis, bahkan ada yang dibanderol Rp120.000 per kg. Ini bisa bikin biaya belanja dapur membengkak, jadi sebaiknya stok secukupnya atau cari alternatif bumbu lain.",
-    "batasWaktu": "2026-12-17",
-    "expires_at": "2026-12-17T23:59:00+07:00",
-    "cocokUntuk": "Ibu rumah tangga & pedagang kecil",
-    "panduanAI": [
-      "Cek harga cabai di pasar lain (Cihideung/Cikurubuk) sebelum belanja besar",
-      "Pertimbangkan stok cabai kering atau bumbu instan sementara waktu"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMmpveFh2Y0xRRnBINDgzMlhrRkk2YjB0aEVjU0MxUjIxZU82TjhfbkZzNXZYMHdPdHJ4Vmc1cXEtZjZYMF93UV9CTlZ4ak5zanFNbllydkgteVhCT3BTR0JReTlDbThpcHQxazY1SnpDTW4tdTFRZDVQR2JZVUpzdHFiMm5vb01xWlZKYW94dk1jOGtrcF9QRmUydVZtaXMyNzM2TDRwNU0wSWdseGE5RUJvdXJZd9IBuwFBVV95cUxPR05zZC12ckQxaFFkMERSc3B4XzNLbnl5NzlCLVNYcVNCVWhkQzYxRjBTbGs4RnlKZ0hmbVVfYm9fM0Fxc3BNX3g5QnBkTVhjc1VaU1hTbmNTNUNOTVNoenpGT2pXS3lQN1pOWXp1US12TVBFdkZQN0Eya3Vqb25sLWZBS2V3QjlnNE9fQTZ6RmVDNFM2VTJkU3czV1lMc2pxVXFMdTM5cmtweFYwSjY3aXVJajYzM0pmVVJZ?oc=5",
+    "linkResmi": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPOUxEaXl6bThlUUR3UGMwU2ZMamZNbXN1ZTBfS2s2NDg0OUxuaV85bURPd1RYemdnam02NFVONkg2Nk9aREVhdHI0alB5dGw2YTZ6U0dRMTFkcFRva3BwTDlzWnZQVlhwbnZGZmhmVjctU3VTNVFZMG1RMExoT3BBNmk2aENQNDI4RjlrWUZFQ05ob19vbGkyZlg2OXJkcGxjYVp5bnFUNWZrNmFSdExCcHMtazZJaW83NVc0bWJuZHZSU3hJWEUtVWtlUDNuUQ?oc=5",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 8,
-    "created_at": "2026-12-17T09:36:53.596749+07:00"
+    "created_at": "2026-12-18T08:36:31.270092+07:00"
   },
   {
-    "id": 1797475013603,
+    "id": 1797557791277,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Diskominfo Tasik (Skor 95)",
+    "sifatInfo": "tetap",
+    "kategori": "Layanan Publik",
+    "kecamatan": "Semua",
+    "judul": "Akses Super App & Layanan Digital Diskominfo Tasikmalaya",
+    "ringkasan": "Pemerintah Kota Tasikmalaya menyediakan portal terintegrasi untuk urus SKCK, bayar PBB/QRIS, dan akses darurat 112. Layanan ini tersedia 24/7 melalui aplikasi resmi, sementara kantor Diskominfo buka Senin-Jumat.",
+    "batasWaktu": "2027-02-16",
+    "expires_at": "2027-02-16T08:36:31+07:00",
+    "cocokUntuk": "Warga yang perlu mengurus dokumen, bayar pajak, atau akses layanan darurat",
+    "panduanAI": [
+      "Unduh aplikasi Super App resmi Kota Tasikmalaya",
+      "Gunakan fitur QRIS untuk pembayaran retribusi pasar",
+      "Cek tagihan PBB secara real-time di menu Info Pajak",
+      "Simpan nomor 112 untuk panggilan darurat"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
+    "image_url": "https://diskominfo.tasikmalayakota.go.id/images/tasikhub/dashboard-layanan.jpg",
+    "waKontak": "",
+    "urgency_score": 5,
+    "created_at": "2026-12-18T08:36:31.270092+07:00"
+  },
+  {
+    "id": 1797557791276,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
     "sifatInfo": "sesaat",
     "kategori": "Cuaca & Jalan",
     "kecamatan": "Semua",
-    "judul": "Waspada Hujan Lebat & Petir Sore Ini di Seluruh Kota Tasikmalaya",
-    "ringkasan": "BMKG mengeluarkan peringatan dini potensi hujan lebat disertai kilat/petir dan angin kencang di wilayah Jawa Barat, termasuk Kota Tasikmalaya. Kondisi cuaca diprediksi berubah dari hujan ringan siang ini menjadi hujan lebat mulai jam 13:00, dengan potensi hujan petir di sore hari (sekitar jam 16:00) di semua kecamatan. Suhu diperkirakan turun drastis dari 32°C menjadi 28°C. Warga diimbau waspada saat berkendara atau beraktivitas di luar ruangan.",
-    "batasWaktu": "2026-12-17",
-    "expires_at": "2026-12-17T23:59:00+07:00",
-    "cocokUntuk": "Warga yang beraktivitas di luar rumah, pengendara, dan petani",
+    "judul": "Hujan Ringan Siang Ini di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siang ini (12:00-15:00) diprediksi hujan ringan di semua kecamatan dengan suhu 25-26°C. Pagi hari masih berawan dan hangat (28-29°C).",
+    "batasWaktu": "2026-12-18",
+    "expires_at": "2026-12-18T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, pedagang, dan pengemudi",
     "panduanAI": [
-      "Siapkan payung atau jas hujan sebelum keluar rumah.",
-      "Hindari berteduh di bawah pohon besar atau tiang listrik saat hujan petir.",
-      "Perhatikan genangan air dan kondisi jalan licin saat berkendara sore hari."
+      "Siapkan payung atau jas hujan sebelum berangkat siang",
+      "Hati-hati jalan licin saat melintasi area terbuka",
+      "Cek kondisi atap rumah atau teras dari kebocoran"
     ],
     "catatanWarga": [],
     "linkResmi": "https://www.bmkg.go.id/",
     "image_url": "",
     "waKontak": "",
-    "urgency_score": 8,
-    "created_at": "2026-12-17T09:36:53.596749+07:00"
+    "urgency_score": 6,
+    "created_at": "2026-12-18T08:36:31.270092+07:00"
   },
   {
     "id": 1797170956769,
@@ -77,12 +79,13 @@
     "kategori": "Harga Pangan",
     "kecamatan": "Cikurubuk",
     "judul": "Harga Tahu Tempe Naik, Ukuran Menyusut di Pasar Cikurubuk",
-    "ringkasan": "Warga yang sering belanja tahu dan tempe di Pasar Cikurubuk perlu waspada karena harga naik dan ukuran produk cenderung mengecil. Ini dampak dari fluktuasi harga bahan baku kedelai.",
-    "batasWaktu": "2026-12-20",
-    "expires_at": "2026-12-20T23:59:00+07:00",
+    "ringkasan": "Produk tahu dan tempe kembali tersedia di Pasar Cikurubuk setelah sempat langka. Harga mengalami kenaikan dan ukuran produk cenderung menyusut dibanding biasanya, yang merupakan dampak dari fluktuasi harga bahan baku kedelai.",
+    "batasWaktu": "2026-12-18",
+    "expires_at": "2026-12-18T23:59:00+07:00",
     "cocokUntuk": "Ibu rumah tangga dan pembeli bahan pokok",
     "panduanAI": [
-      "Bandingkan harga di beberapa lapak sebelum membeli",
+      "Beli di pagi hari untuk mendapatkan ukuran lebih besar",
+      "Bandingkan harga di beberapa lapak/antar pedagang sebelum membeli",
       "Perhatikan ukuran produk agar tidak merasa dirugikan"
     ],
     "catatanWarga": [],
@@ -196,25 +199,5 @@
     "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
     "waKontak": "",
     "urgency_score": 5
-  },
-  {
-    "id": 1796948597025,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • Diskominfo Tasik (Skor 95)",
-    "kategori": "UMKM",
-    "kecamatan": "Tamansari",
-    "judul": "Pelatihan Konten Digital & Promosi Produk UMKM Gratis",
-    "ringkasan": "Diskominfo dan Kelurahan Mulyasari baru saja menggelar pelatihan bikin konten visual dan narasi promosi untuk UMKM. Ini kesempatan bagus buat belajar cara jualan online biar produk makin dikenal luas.",
-    "batasWaktu": "2026-12-18",
-    "expires_at": "2026-12-18T07:23:17+07:00",
-    "cocokUntuk": "Pelaku UMKM di wilayah Tamansari dan sekitarnya",
-    "panduanAI": [
-      "Cek jadwal pelatihan serupa di kelurahan masing-masing",
-      "Siapkan produk dan foto untuk praktik membuat konten"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
-    "waKontak": "",
-    "urgency_score": 6
   }
 ]
