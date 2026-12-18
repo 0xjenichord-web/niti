@@ -71,6 +71,32 @@ KELUARKAN HANYA JSON VALID:
   "topik_stat": "Layanan Publik & SIM | Kuliner & Tempat | Pemerintahan & Aturan | UMKM & Usaha | Cuaca & Jalan | Transportasi"
 }`;
 
+async function catatTelemetri(env, kec, topikStat, isGap, pertanyaan, topikGap) {
+  if (!env.NITI_KV) return;
+  try {
+    const stats = (await env.NITI_KV.get("stats:tasik", "json")) || { total: 0, terjawab: 0, gap: 0, topik: {}, kecamatan: {}, updated_at: null };
+    stats.total = (stats.total || 0) + 1;
+    if (isGap) stats.gap = (stats.gap || 0) + 1;
+    else stats.terjawab = (stats.terjawab || 0) + 1;
+    const tLabel = (topikStat || "Lainnya").split("|")[0].trim().slice(0, 40) || "Lainnya";
+    stats.topik[tLabel] = (stats.topik[tLabel] || 0) + 1;
+    stats.kecamatan[kec] = (stats.kecamatan[kec] || 0) + 1;
+    stats.updated_at = new Date().toISOString();
+    await env.NITI_KV.put("stats:tasik", JSON.stringify(stats));
+
+    if (isGap) {
+      const topik = (topikGap || pertanyaan).trim().slice(0, 80);
+      const slug = topik.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
+      const key = `gap:${slug || Date.now()}`;
+      const existing = await env.NITI_KV.get(key, "json");
+      await env.NITI_KV.put(key, JSON.stringify({
+        topik, pertanyaan_terakhir: pertanyaan, kecamatan: kec,
+        count: existing ? (existing.count || 1) + 1 : 1, last_asked: new Date().toISOString()
+      }));
+    }
+  } catch (e) {}
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -357,6 +383,7 @@ Jika data sumber kosong/tidak cukup untuk menjawab pertanyaan user, katakan deng
 Keluarkan HANYA JSON valid: {"jawaban_warga": "string", "kontak_ditemukan": [], "is_demand_gap": false, "topik_celah_info": null}`;
 
       if (intent === "LOKASI" && kartuTempat.length > 0) {
+        await catatTelemetri(env, kec, route.topik_stat || "Kuliner & Tempat", false, pertanyaan, null);
         return jsonResponse({
           jawaban_warga: `Berikut beberapa lokasi terdekat yang paling sesuai untuk Anda:`,
           kartu_tempat: kartuTempat,
@@ -375,32 +402,7 @@ Keluarkan HANYA JSON valid: {"jawaban_warga": "string", "kontak_ditemukan": [], 
       hasil.topik_stat = route.topik_stat || "Lainnya";
       if (!Array.isArray(hasil.kontak_ditemukan)) hasil.kontak_ditemukan = [];
 
-      // Catat Statistik Topik Anonim & Demand Gaps di NITI_KV
-      if (env.NITI_KV) {
-        try {
-          const stats = (await env.NITI_KV.get("stats:tasik", "json")) || { total: 0, terjawab: 0, gap: 0, topik: {}, kecamatan: {}, updated_at: null };
-          stats.total = (stats.total || 0) + 1;
-          if (hasil.is_demand_gap) stats.gap = (stats.gap || 0) + 1;
-          else stats.terjawab = (stats.terjawab || 0) + 1;
-          const tLabel = (hasil.topik_stat || "Lainnya").split("|")[0].trim().slice(0, 40) || "Lainnya";
-          stats.topik[tLabel] = (stats.topik[tLabel] || 0) + 1;
-          stats.kecamatan[kec] = (stats.kecamatan[kec] || 0) + 1;
-          stats.updated_at = new Date().toISOString();
-          await env.NITI_KV.put("stats:tasik", JSON.stringify(stats));
-
-          if (hasil.is_demand_gap) {
-            const topik = (hasil.topik_celah_info || pertanyaan).trim().slice(0, 80);
-            const slug = topik.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
-            const key = `gap:${slug || Date.now()}`;
-            const existing = await env.NITI_KV.get(key, "json");
-            await env.NITI_KV.put(key, JSON.stringify({
-              topik, pertanyaan_terakhir: pertanyaan, kecamatan: kec,
-              count: existing ? (existing.count || 1) + 1 : 1, last_asked: new Date().toISOString()
-            }));
-          }
-        } catch (e) {}
-      }
-
+      await catatTelemetri(env, kec, hasil.topik_stat, Boolean(hasil.is_demand_gap), pertanyaan, hasil.topik_celah_info);
       return jsonResponse(hasil);
     } catch (err) {
       return jsonResponse({
