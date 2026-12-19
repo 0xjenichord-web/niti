@@ -1,26 +1,74 @@
 [
   {
-    "id": 1797557791278,
+    "id": 1797643645591,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
     "sifatInfo": "sesaat",
     "kategori": "Harga Pangan",
     "kecamatan": "Semua",
-    "judul": "Harga Cabai Merah Melonjak Tembus Rp100.000/kg Jelang Nataru",
-    "ringkasan": "Harga cabai merah di Kota Tasikmalaya sedang naik drastis jelang Natal dan Tahun Baru, bahkan ada yang tembus Rp100.000 per kg. Warga disarankan membeli secukupnya atau mencari alternatif bumbu lain untuk menghemat pengeluaran.",
-    "batasWaktu": "2026-12-18",
-    "expires_at": "2026-12-18T23:59:00+07:00",
-    "cocokUntuk": "Ibu rumah tangga & pedagang pasar",
+    "judul": "Harga Cabai Merah Melonjak Tajam Jelang Nataru, Tembus Rp100-120 Ribu/Kg",
+    "ringkasan": "Harga cabai merah di Kota Tasikmalaya sedang naik drastis menjelang Natal dan Tahun Baru, dengan kisaran harga mencapai Rp100.000 hingga Rp120.000 per kilogram. Warga disarankan untuk mengatur stok kebutuhan dapur agar tidak terbebani biaya belanja yang membengkak.",
+    "batasWaktu": "2026-12-19",
+    "expires_at": "2026-12-19T23:59:00+07:00",
+    "cocokUntuk": "Ibu rumah tangga, pedagang, dan warga yang rutin belanja kebutuhan pokok",
     "panduanAI": [
-      "Cek harga di pasar tradisional terdekat sebelum belanja besar",
-      "Siapkan stok bumbu dasar untuk mengurangi kebutuhan cabai segar"
+      "Cek harga cabai di pasar tradisional terdekat sebelum belanja besar-besaran",
+      "Pertimbangkan stok bahan pengganti atau kurangi porsi penggunaan cabai sementara waktu"
     ],
     "catatanWarga": [],
     "linkResmi": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPOUxEaXl6bThlUUR3UGMwU2ZMamZNbXN1ZTBfS2s2NDg0OUxuaV85bURPd1RYemdnam02NFVONkg2Nk9aREVhdHI0alB5dGw2YTZ6U0dRMTFkcFRva3BwTDlzWnZQVlhwbnZGZmhmVjctU3VTNVFZMG1RMExoT3BBNmk2aENQNDI4RjlrWUZFQ05ob19vbGkyZlg2OXJkcGxjYVp5bnFUNWZrNmFSdExCcHMtazZJaW83NVc0bWJuZHZSU3hJWEUtVWtlUDNuUQ?oc=5",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 8,
-    "created_at": "2026-12-18T08:36:31.270092+07:00"
+    "created_at": "2026-12-19T08:27:25.584851+07:00"
+  },
+  {
+    "id": 1797643645590,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Diskominfo Tasik (Skor 95)",
+    "sifatInfo": "tetap",
+    "kategori": "Layanan Publik",
+    "kecamatan": "Semua",
+    "judul": "Portal Penerimaan Magang Pemkot Tasikmalaya",
+    "ringkasan": "Diskominfo menyediakan portal resmi untuk pendaftaran magang di lingkungan Pemerintah Kota Tasikmalaya. Cocok bagi pelajar dan mahasiswa yang ingin pengalaman kerja di instansi pemerintah.",
+    "batasWaktu": "2027-02-17",
+    "expires_at": "2027-02-17T08:27:25+07:00",
+    "cocokUntuk": "Mahasiswa/Pelajar yang mencari magang di Pemda",
+    "panduanAI": [
+      "Cek pengumuman terbaru di Portal Tasikmalaya Kota",
+      "Siapkan berkas persyaratan magang",
+      "Lakukan pendaftaran melalui tautan resmi Digital Gateway"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
+    "image_url": "https://diskominfo.tasikmalayakota.go.id/images/tasikhub/dashboard-layanan.jpg",
+    "waKontak": "",
+    "urgency_score": 4,
+    "created_at": "2026-12-19T08:27:25.584851+07:00"
+  },
+  {
+    "id": 1797643645589,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Hujan Ringan-Sedang Siang Ini di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siang ini (12:00) diprediksi hujan ringan di 9 kecamatan dan hujan sedang di Indihiang. Suhu turun jadi 25-26°C sore hari. Siapkan payung atau jas hujan sebelum keluar rumah.",
+    "batasWaktu": "2026-12-19",
+    "expires_at": "2026-12-19T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, ojek online, dan pedagang kaki lima",
+    "panduanAI": [
+      "Bawa payung atau jas hujan saat keluar rumah",
+      "Hati-hati jalan licin, terutama di area Indihiang",
+      "Cek kondisi jalan jika harus berkendara sore hari"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 6,
+    "created_at": "2026-12-19T08:27:25.584851+07:00"
   },
   {
     "id": 1797557791277,
@@ -30,15 +78,17 @@
     "kategori": "Layanan Publik",
     "kecamatan": "Semua",
     "judul": "Akses Super App & Layanan Digital Diskominfo Tasikmalaya",
-    "ringkasan": "Pemerintah Kota Tasikmalaya menyediakan portal terintegrasi untuk urus SKCK, bayar PBB/QRIS, dan akses darurat 112. Layanan ini tersedia 24/7 melalui aplikasi resmi, sementara kantor Diskominfo buka Senin-Jumat.",
-    "batasWaktu": "2027-02-16",
-    "expires_at": "2027-02-16T08:36:31+07:00",
+    "ringkasan": "Pemerintah Kota Tasikmalaya menyediakan portal terintegrasi melalui aplikasi resmi 'Tasikhub' untuk mengurus SKCK, membayar PBB/QRIS, dan mengakses layanan darurat 112. Layanan ini tersedia 24/7, sementara kantor Diskominfo buka Senin-Jumat. Selain itu, warga dapat menggunakan SP4N-LAPOR atau SIPENTAS yang terintegrasi untuk melaporkan aduan layanan publik.",
+    "batasWaktu": "2027-02-17",
+    "expires_at": "2027-02-17T08:27:25+07:00",
     "cocokUntuk": "Warga yang perlu mengurus dokumen, bayar pajak, atau akses layanan darurat",
     "panduanAI": [
-      "Unduh aplikasi Super App resmi Kota Tasikmalaya",
+      "Unduh aplikasi Tasikhub di Play Store/App Store",
+      "Daftar akun dan verifikasi identitas",
       "Gunakan fitur QRIS untuk pembayaran retribusi pasar",
       "Cek tagihan PBB secara real-time di menu Info Pajak",
-      "Simpan nomor 112 untuk panggilan darurat"
+      "Gunakan fitur 'Panggilan Darurat 112' jika ada keadaan darurat",
+      "Gunakan SP4N-LAPOR atau SIPENTAS untuk aduan layanan publik"
     ],
     "catatanWarga": [],
     "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
@@ -46,53 +96,6 @@
     "waKontak": "",
     "urgency_score": 5,
     "created_at": "2026-12-18T08:36:31.270092+07:00"
-  },
-  {
-    "id": 1797557791276,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
-    "sifatInfo": "sesaat",
-    "kategori": "Cuaca & Jalan",
-    "kecamatan": "Semua",
-    "judul": "Hujan Ringan Siang Ini di Seluruh Kota Tasikmalaya",
-    "ringkasan": "Siang ini (12:00-15:00) diprediksi hujan ringan di semua kecamatan dengan suhu 25-26°C. Pagi hari masih berawan dan hangat (28-29°C).",
-    "batasWaktu": "2026-12-18",
-    "expires_at": "2026-12-18T23:59:00+07:00",
-    "cocokUntuk": "Warga yang beraktivitas di luar rumah, pedagang, dan pengemudi",
-    "panduanAI": [
-      "Siapkan payung atau jas hujan sebelum berangkat siang",
-      "Hati-hati jalan licin saat melintasi area terbuka",
-      "Cek kondisi atap rumah atau teras dari kebocoran"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://www.bmkg.go.id/",
-    "image_url": "",
-    "waKontak": "",
-    "urgency_score": 6,
-    "created_at": "2026-12-18T08:36:31.270092+07:00"
-  },
-  {
-    "id": 1797170956769,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
-    "sifatInfo": "berjangka",
-    "kategori": "Harga Pangan",
-    "kecamatan": "Cikurubuk",
-    "judul": "Harga Tahu Tempe Naik, Ukuran Menyusut di Pasar Cikurubuk",
-    "ringkasan": "Produk tahu dan tempe kembali tersedia di Pasar Cikurubuk setelah sempat langka. Harga mengalami kenaikan dan ukuran produk cenderung menyusut dibanding biasanya, yang merupakan dampak dari fluktuasi harga bahan baku kedelai.",
-    "batasWaktu": "2026-12-18",
-    "expires_at": "2026-12-18T23:59:00+07:00",
-    "cocokUntuk": "Ibu rumah tangga dan pembeli bahan pokok",
-    "panduanAI": [
-      "Beli di pagi hari untuk mendapatkan ukuran lebih besar",
-      "Bandingkan harga di beberapa lapak/antar pedagang sebelum membeli",
-      "Perhatikan ukuran produk agar tidak merasa dirugikan"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mb29UOHBxazQtZXN2eEZ4cFdfTUpaOGc2RDRmSlBKTlJUSFNVRkpLdE1HNHBLVURJeHhlTWltbkU4ZW5qT3Naa0tXUGFwV2M0MmpaQWJBV1ZQT3B6Wmd5SUh5aGR4VHN0ZEhZekRaelIyVnJkWmc?oc=5",
-    "waKontak": "",
-    "urgency_score": 5,
-    "created_at": "2026-12-13T21:09:16.759116+07:00"
   },
   {
     "id": 1797170956767,
@@ -158,26 +161,6 @@
     "linkResmi": "https://lpse.tasikmalayakota.go.id/",
     "waKontak": "0813-3334-4850",
     "urgency_score": 8
-  },
-  {
-    "id": 1796989146628,
-    "sumberTipe": "warga",
-    "sumberLabel": "🟠 Laporan Warga • Warga Tasik (Skor 55)",
-    "kategori": "UMKM",
-    "kecamatan": "Semua",
-    "judul": "Rekomendasi Bakso Urat Murah dari Warga",
-    "ringkasan": "Ada rekomendasi dari warga untuk Bakso Mas Budi yang menyediakan bakso urat seharga 15 ribu. Cocok buat yang lagi laper dan cari makan yang affordable.",
-    "batasWaktu": "2026-12-18",
-    "expires_at": "2026-12-18T18:39:06+07:00",
-    "cocokUntuk": "Warga yang mencari makan malam atau camilan",
-    "panduanAI": [
-      "Hubungi via WhatsApp 0851-8826-3429 untuk konfirmasi lokasi atau jam buka",
-      "Tanyakan apakah tersedia opsi pesan antar atau harus datang langsung"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "",
-    "waKontak": "85188263429",
-    "urgency_score": 4
   },
   {
     "id": 1796948597026,
