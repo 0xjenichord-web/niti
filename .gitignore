@@ -6,3 +6,5 @@ data_olap/
 *.duckdb
 *.parquet
 *.db
+*.sql
+niti_taksonomi_v2.json
