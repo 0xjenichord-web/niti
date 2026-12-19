@@ -18,8 +18,13 @@
     "linkResmi": "",
     "waKontak": "85188263429",
     "urgency_score": 4,
+<<<<<<< HEAD
     "archived_at": "2026-12-19T08:27:25.584851+07:00",
     "alasan_arsip": "Kedaluwarsa otomatis"
+=======
+    "archived_at": "2026-12-19T18:33:40.318375+07:00",
+    "alasan_arsip": "Kedaluwarsa (Auto-Fix)"
+>>>>>>> f8ffaf4 (Admin: Pindahkan 4 kartu basi ke arsip)
   },
   {
     "id": 1797170956769,
@@ -43,8 +48,13 @@
     "waKontak": "",
     "urgency_score": 5,
     "created_at": "2026-12-13T21:09:16.759116+07:00",
+<<<<<<< HEAD
     "archived_at": "2026-12-19T08:27:25.584851+07:00",
     "alasan_arsip": "Kedaluwarsa otomatis"
+=======
+    "archived_at": "2026-12-19T18:33:40.318375+07:00",
+    "alasan_arsip": "Kedaluwarsa (Auto-Fix)"
+>>>>>>> f8ffaf4 (Admin: Pindahkan 4 kartu basi ke arsip)
   },
   {
     "id": 1797557791276,
@@ -69,8 +79,13 @@
     "waKontak": "",
     "urgency_score": 6,
     "created_at": "2026-12-18T08:36:31.270092+07:00",
+<<<<<<< HEAD
     "archived_at": "2026-12-19T08:27:25.584851+07:00",
     "alasan_arsip": "Kedaluwarsa otomatis"
+=======
+    "archived_at": "2026-12-19T18:33:40.318375+07:00",
+    "alasan_arsip": "Kedaluwarsa (Auto-Fix)"
+>>>>>>> f8ffaf4 (Admin: Pindahkan 4 kartu basi ke arsip)
   },
   {
     "id": 1797557791278,
@@ -94,8 +109,13 @@
     "waKontak": "",
     "urgency_score": 8,
     "created_at": "2026-12-18T08:36:31.270092+07:00",
+<<<<<<< HEAD
     "archived_at": "2026-12-19T08:27:25.584851+07:00",
     "alasan_arsip": "Kedaluwarsa otomatis"
+=======
+    "archived_at": "2026-12-19T18:33:40.318375+07:00",
+    "alasan_arsip": "Kedaluwarsa (Auto-Fix)"
+>>>>>>> f8ffaf4 (Admin: Pindahkan 4 kartu basi ke arsip)
   },
   {
     "id": 1796948597025,
