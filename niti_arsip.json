@@ -1,5 +1,56 @@
 [
   {
+    "id": 1797816283806,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Hujan Lebat Siang Ini di Seluruh Kota Tasikmalaya",
+    "ringkasan": "BMKG memprediksi hujan lebat akan mengguyur seluruh 10 kecamatan pada pukul 12:00 siang. Suhu udara berkisar 24-25°C. Waspada genangan air dan potensi licin di jalan saat jam makan siang.",
+    "batasWaktu": "2026-12-21",
+    "expires_at": "2026-12-21T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, pengendara, dan pedagang",
+    "panduanAI": [
+      "Siapkan payung atau jas hujan sebelum keluar rumah",
+      "Hindari berkendara di area rawan banjir saat jam 12:00",
+      "Pastikan atap rumah dan selokan tidak tersumbat"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 8,
+    "created_at": "2026-12-21T08:24:43.806123+07:00",
+    "archived_at": "2026-12-22T10:24:10.853776+07:00",
+    "alasan_arsip": "Kedaluwarsa otomatis"
+  },
+  {
+    "id": 1797816283807,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Harga Pangan",
+    "kecamatan": "Cikurubuk",
+    "judul": "Harga Cabai di Pasar Cikurubuk Tembus Rp100-120 Ribu",
+    "ringkasan": "Waspada, harga cabai merah di Pasar Cikurubuk melonjak drastis jelang Nataru, bahkan ada yang tembus Rp120.000 per kg. Ini jadi momen tepat untuk stok kebutuhan dapur sebelum harga naik lebih tinggi lagi.",
+    "batasWaktu": "2026-12-21",
+    "expires_at": "2026-12-21T23:59:00+07:00",
+    "cocokUntuk": "Ibu rumah tangga & pedagang kecil",
+    "panduanAI": [
+      "Cek harga cabai di pasar tradisional terdekat sebelum belanja besar.",
+      "Pertimbangkan stok bahan pokok lain yang juga berpotensi naik jelang libur akhir tahun."
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPOUxEaXl6bThlUUR3UGMwU2ZMamZNbXN1ZTBfS2s2NDg0OUxuaV85bURPd1RYemdnam02NFVONkg2Nk9aREVhdHI0alB5dGw2YTZ6U0dRMTFkcFRva3BwTDlzWnZQVlhwbnZGZmhmVjctU3VTNVFZMG1RMExoT3BBNmk2aENQNDI4RjlrWUZFQ05ob19vbGkyZlg2OXJkcGxjYVp5bnFUNWZrNmFSdExCcHMtazZJaW83NVc0bWJuZHZSU3hJWEUtVWtlUDNuUQ?oc=5",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 8,
+    "created_at": "2026-12-21T08:24:43.806123+07:00",
+    "archived_at": "2026-12-22T10:24:10.853776+07:00",
+    "alasan_arsip": "Kedaluwarsa otomatis"
+  },
+  {
     "id": 1797729214357,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
