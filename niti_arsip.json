@@ -1,5 +1,31 @@
 [
   {
+    "id": 1797909850853,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Hujan Sedang Melanda Seluruh Kota Tasikmalaya Sore Ini",
+    "ringkasan": "Siapkan payung atau jas hujan, karena hujan sedang diprediksi turun di seluruh 10 kecamatan mulai pukul 14:00 hingga sore hari. Suhu udara akan turun dari 32°C menjadi sekitar 28°C, sehingga jalanan bisa licin.",
+    "batasWaktu": "2026-12-22",
+    "expires_at": "2026-12-22T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, pengendara, dan pedagang",
+    "panduanAI": [
+      "Bawa payung atau jas hujan saat keluar rumah",
+      "Hati-hati saat berkendara karena jalanan berpotensi licin",
+      "Pastikan atap rumah atau tempat usaha aman dari kebocoran"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 8,
+    "created_at": "2026-12-22T10:24:10.853776+07:00",
+    "archived_at": "2026-12-23T09:40:07.553910+07:00",
+    "alasan_arsip": "Kedaluwarsa otomatis"
+  },
+  {
     "id": 1797816283806,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
