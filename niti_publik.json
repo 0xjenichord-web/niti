@@ -1,50 +1,50 @@
 [
   {
-    "id": 1798080635976,
+    "id": 1798166429087,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
     "sifatInfo": "sesaat",
     "kategori": "Harga Pangan",
     "kecamatan": "Cikurubuk",
-    "judul": "Harga Cabai Tembus Rp100.000, DKP3 Sidak Pasar Cikurubuk Jelang Nataru",
-    "ringkasan": "Harga cabai di Kota Tasikmalaya melonjak hingga Rp100.000 per kg menjelang Natal dan Tahun Baru. Dinas Ketahanan Pangan (DKP3) baru saja melakukan inspeksi mendadak di Pasar Cikurubuk untuk menjaga stabilitas harga dan pasokan.",
-    "batasWaktu": "2026-12-24",
-    "expires_at": "2026-12-24T23:59:00+07:00",
-    "cocokUntuk": "Warga yang berbelanja kebutuhan pokok dan pedagang kuliner",
+    "judul": "Harga Cabai, Telur & Ayam Naik di Pasar Cikurubuk",
+    "ringkasan": "Warga Cikurubuk perlu waspada karena harga cabai melonjak tajam, diikuti kenaikan harga telur dan daging ayam di Pasar Cikurubuk. Kondisi ini terjadi di tengah upaya DKP3 menjaga stabilitas pangan.",
+    "batasWaktu": "2026-12-25",
+    "expires_at": "2026-12-25T23:59:00+07:00",
+    "cocokUntuk": "Ibu rumah tangga & pedagang kecil",
     "panduanAI": [
-      "Cek harga cabai dan bahan pokok lain sebelum belanja besar-besaran.",
-      "Laporkan jika ada penimbunan atau kenaikan harga tidak wajar ke DKP3."
+      "Cek harga cabai dan protein hewani sebelum belanja besar",
+      "Pertimbangkan stok kebutuhan pokok jika harga terus naik"
     ],
     "catatanWarga": [],
-    "linkResmi": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPOUxEaXl6bThlUUR3UGMwU2ZMamZNbXN1ZTBfS2s2NDg0OUxuaV85bURPd1RYemdnam02NFVONkg2Nk9aREVhdHI0alB5dGw2YTZ6U0dRMTFkcFRva3BwTDlzWnZQVlhwbnZGZmhmVjctU3VTNVFZMG1RMExoT3BBNmk2aENQNDI4RjlrWUZFQ05ob19vbGkyZlg2OXJkcGxjYVp5bnFUNWZrNmFSdExCcHMtazZJaW83NVc0bWJuZHZSU3hJWEUtVWtlUDNuUQ?oc=5",
+    "linkResmi": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSHFKcWpKTUw3QktQZno0Wk5TdEZDLWRacnFOVkFyNjNXUFN5SzJLSkhfdllKbnkyWXpnSktqb0sxSXFuNjJlS0JoUDVIVTdtZ2M5NUZSa2lnUWRKMlNCSk9sSzBueWk0OHd2clhsZTF6QzgySXJSQkdLTFlLbDdzdkFYR1NHRTBLblVYSDNpS1A3TmlGZVEtTG1PYUxaZVJ0eWN3SW1MdlNCZDVNUWc?oc=5",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 8,
-    "created_at": "2026-12-24T09:50:35.973150+07:00"
+    "created_at": "2026-12-25T09:40:29.084731+07:00"
   },
   {
-    "id": 1798080635975,
+    "id": 1798166429086,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
     "sifatInfo": "sesaat",
     "kategori": "Cuaca & Jalan",
     "kecamatan": "Semua",
-    "judul": "Hujan Sedang Siang Hari di Seluruh Kota Tasikmalaya",
-    "ringkasan": "Siapkan payung atau jas hujan, karena prakiraan BMKG menunjukkan hujan sedang akan turun di seluruh 10 kecamatan sekitar pukul 13:00 WIB. Suhu udara berkisar antara 24-30°C dengan kondisi berawan hingga hujan ringan di pagi dan sore hari.",
-    "batasWaktu": "2026-12-24",
-    "expires_at": "2026-12-24T23:59:00+07:00",
-    "cocokUntuk": "Warga yang beraktivitas di luar rumah, pengendara, dan petani",
+    "judul": "Hujan Ringan Siang Ini di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siapkan payung atau jas hujan ya, karena hujan ringan diprediksi turun di semua kecamatan dari jam 10 pagi sampai sore. Suhu cukup sejuk (24-28°C) dan cuaca akan berawan kembali setelah jam 4 sore.",
+    "batasWaktu": "2026-12-25",
+    "expires_at": "2026-12-25T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar ruangan, pengendara, dan petani",
     "panduanAI": [
-      "Bawa perlengkapan hujan saat keluar rumah",
-      "Hati-hati saat berkendara di jam makan siang (13:00) karena visibilitas mungkin berkurang",
-      "Pastikan saluran air di sekitar rumah tidak tersumbat"
+      "Bawa payung atau jas hujan saat keluar rumah",
+      "Hati-hati jalan licin saat berkendara",
+      "Cek kondisi atap rumah jika ada kebocoran"
     ],
     "catatanWarga": [],
     "linkResmi": "https://www.bmkg.go.id/",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 6,
-    "created_at": "2026-12-24T09:50:35.973150+07:00"
+    "created_at": "2026-12-25T09:40:29.084731+07:00"
   },
   {
     "id": 1797993607555,
