@@ -1,5 +1,56 @@
 [
   {
+    "id": 1798166429086,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Hujan Ringan Siang Ini di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siapkan payung atau jas hujan ya, karena hujan ringan diprediksi turun di semua kecamatan dari jam 10 pagi sampai sore. Suhu cukup sejuk (24-28°C) dan cuaca akan berawan kembali setelah jam 4 sore.",
+    "batasWaktu": "2026-12-25",
+    "expires_at": "2026-12-25T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar ruangan, pengendara, dan petani",
+    "panduanAI": [
+      "Bawa payung atau jas hujan saat keluar rumah",
+      "Hati-hati jalan licin saat berkendara",
+      "Cek kondisi atap rumah jika ada kebocoran"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 6,
+    "created_at": "2026-12-25T09:40:29.084731+07:00",
+    "archived_at": "2026-12-26T09:28:42.108646+07:00",
+    "alasan_arsip": "Kedaluwarsa otomatis"
+  },
+  {
+    "id": 1798166429087,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Harga Pangan",
+    "kecamatan": "Cikurubuk",
+    "judul": "Harga Cabai, Telur & Ayam Naik di Pasar Cikurubuk",
+    "ringkasan": "Warga Cikurubuk perlu waspada karena harga cabai melonjak tajam, diikuti kenaikan harga telur dan daging ayam di Pasar Cikurubuk. Kondisi ini terjadi di tengah upaya DKP3 menjaga stabilitas pangan.",
+    "batasWaktu": "2026-12-25",
+    "expires_at": "2026-12-25T23:59:00+07:00",
+    "cocokUntuk": "Ibu rumah tangga & pedagang kecil",
+    "panduanAI": [
+      "Cek harga cabai dan protein hewani sebelum belanja besar",
+      "Pertimbangkan stok kebutuhan pokok jika harga terus naik"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSHFKcWpKTUw3QktQZno0Wk5TdEZDLWRacnFOVkFyNjNXUFN5SzJLSkhfdllKbnkyWXpnSktqb0sxSXFuNjJlS0JoUDVIVTdtZ2M5NUZSa2lnUWRKMlNCSk9sSzBueWk0OHd2clhsZTF6QzgySXJSQkdLTFlLbDdzdkFYR1NHRTBLblVYSDNpS1A3TmlGZVEtTG1PYUxaZVJ0eWN3SW1MdlNCZDVNUWc?oc=5",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 8,
+    "created_at": "2026-12-25T09:40:29.084731+07:00",
+    "archived_at": "2026-12-26T09:28:42.108646+07:00",
+    "alasan_arsip": "Kedaluwarsa otomatis"
+  },
+  {
     "id": 1798080635975,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
