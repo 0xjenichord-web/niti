@@ -1,5 +1,57 @@
 [
   {
+    "id": 1798335891377,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Hujan Ringan Siang-Sore di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siang ini (12:00) hujan ringan diperkirakan turun di hampir semua kecamatan dengan suhu 29-30°C. Sore hari (15:00) hujan masih berlanjut dengan suhu turun ke 25-28°C. Tamansari relatif lebih cerah di siang hari.",
+    "batasWaktu": "2026-12-27",
+    "expires_at": "2026-12-27T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, ojol, dan pedagang kaki lima",
+    "panduanAI": [
+      "Siapkan payung atau jas hujan sebelum berangkat kerja/sekolah",
+      "Hati-hati jalan licin saat melintasi area perkotaan",
+      "Perhatikan genangan air di jalur-jalur utama"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 6,
+    "created_at": "2026-12-27T08:44:51.375190+07:00",
+    "archived_at": "2026-12-28T09:15:15.171280+07:00",
+    "alasan_arsip": "Kedaluwarsa otomatis"
+  },
+  {
+    "id": 1798335891378,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Harga Pangan",
+    "kecamatan": "Cikurubuk",
+    "judul": "Harga Cabai Merah Tembus Rp160.000/kg Jelang Nataru",
+    "ringkasan": "Harga cabai merah di Kota Tasikmalaya melonjak drastis hingga Rp160.000 per kg menjelang Natal dan Tahun Baru. Kondisi ini membuat biaya belanja dapur melonjak signifikan. Warga disarankan untuk mengatur porsi penggunaan cabai atau mencari alternatif bumbu lain.",
+    "batasWaktu": "2026-12-27",
+    "expires_at": "2026-12-27T23:59:00+07:00",
+    "cocokUntuk": "Ibu rumah tangga, pedagang, dan pelaku UMKM kuliner",
+    "panduanAI": [
+      "Cek stok cabai di rumah dan kurangi penggunaan harian",
+      "Pertimbangkan penggunaan bawang putih atau jahe sebagai pengganti aroma pedas",
+      "Pantau harga di pasar tradisional lain jika memungkinkan"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSHFKcWpKTUw3QktQZno0Wk5TdEZDLWRacnFOVkFyNjNXUFN5SzJLSkhfdllKbnkyWXpnSktqb0sxSXFuNjJlS0JoUDVIVTdtZ2M5NUZSa2lnUWRKMlNCSk9sSzBueWk0OHd2clhsZTF6QzgySXJSQkdLTFlLbDdzdkFYR1NHRTBLblVYSDNpS1A3TmlGZVEtTG1PYUxaZVJ0eWN3SW1MdlNCZDVNUWc?oc=5",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 8,
+    "created_at": "2026-12-27T08:44:51.375190+07:00",
+    "archived_at": "2026-12-28T09:15:15.171280+07:00",
+    "alasan_arsip": "Kedaluwarsa otomatis"
+  },
+  {
     "id": 1798252122110,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
