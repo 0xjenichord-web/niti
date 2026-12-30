@@ -1,73 +1,75 @@
 [
   {
-    "id": 1798517828189,
+    "id": 1798599098876,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
     "sifatInfo": "sesaat",
     "kategori": "Harga Pangan",
     "kecamatan": "Semua",
-    "judul": "Harga Cabai Merah Tembus Rp160rb/kg Jelang Nataru",
-    "ringkasan": "Harga cabai merah besar di Kota Tasikmalaya melonjak drastis hingga Rp160.000 per kg menjelang Natal dan Tahun Baru. Kenaikan ini juga berdampak pada biaya bahan baku bagi pedagang kuliner. Warga disarankan membeli secukupnya atau mencari alternatif bumbu lain.",
-    "batasWaktu": "2026-12-29",
-    "expires_at": "2026-12-29T23:59:00+07:00",
+    "judul": "Harga Cabai Merah Melonjak Tembus Rp160 Ribu/kg Jelang Nataru",
+    "ringkasan": "Waspada, harga cabai merah di Kota Tasikmalaya sedang melonjak drastis hingga Rp160.000 per kg menjelang Natal dan Tahun Baru. Kenaikan ini berdampak langsung pada biaya bahan baku bagi pedagang kuliner dan pengeluaran dapur rumah tangga.",
+    "batasWaktu": "2026-12-30",
+    "expires_at": "2026-12-30T23:59:00+07:00",
     "cocokUntuk": "Ibu rumah tangga, pedagang, dan pelaku UMKM kuliner",
     "panduanAI": [
-      "Cek harga di pasar tradisional terdekat sebelum belanja besar",
-      "Siapkan stok bumbu dasar untuk menghemat biaya masak harian",
-      "Pertimbangkan penggunaan cabai kering atau bubuk sebagai pengganti sementara"
+      "Cek harga di pasar tradisional terdekat sebelum belanja besar-besaran",
+      "Sesuaikan porsi masakan atau cari alternatif bumbu lain untuk menekan biaya",
+      "Bagi pelaku UMKM, hitung ulang margin keuntungan menu berbasis cabai"
     ],
     "catatanWarga": [],
     "linkResmi": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUktPQmNqR3JwR0VRajdwV1d2MFRCdWcyaTV6SzNQZVNhRnVZaEtSWjRGU3VjWnpkOC1jZWZmakdVQTVNWHQwTlNuRHlkYXQzbGRFUGtTa29GSzRmaE1GeExiWTQtb0lDdEptNVdNVDJKZmlrdks4Vm9JVFBKOHQ4ekNTcE1RQ3FPa1k0YzktVWdQOU9zZExJeXBNOF9iNE9lR2ZsRXhfMmtUNGVTcnJmUndIemNhVnpVMUpNbF9WZ0dPWVJEbHc?oc=5",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 8,
-    "created_at": "2026-12-29T11:17:08.185759+07:00"
+    "created_at": "2026-12-30T09:51:38.872408+07:00"
   },
   {
-    "id": 1798517828188,
+    "id": 1798599098875,
     "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • Info SIM Keliling Tasik (Skor 95)",
-    "sifatInfo": "sesaat",
-    "kategori": "Cuaca & Jalan",
+    "sumberLabel": "🔵 Data Resmi • JDIH Aturan Kota Tasik (Skor 95)",
+    "sifatInfo": "tetap",
+    "kategori": "Layanan Publik",
     "kecamatan": "Semua",
-    "judul": "Waspada Hujan Petir & Angin Kencang di Tasikmalaya Hari Ini",
-    "ringkasan": "BMKG memperingatkan potensi hujan lebat disertai petir dan angin kencang di Jawa Barat, termasuk Kota Tasikmalaya, pada hari ini (29 Des). Warga diimbau waspada saat berkendara atau beraktivitas di luar ruangan.",
-    "batasWaktu": "2026-12-29",
-    "expires_at": "2026-12-29T23:59:00+07:00",
-    "cocokUntuk": "Warga yang beraktivitas di luar ruangan",
+    "judul": "Akses Dokumen Hukum Resmi Kota Tasikmalaya via JDIH",
+    "ringkasan": "Portal JDIH Kota Tasikmalaya kini menyediakan akses mudah ke Peraturan Daerah, Perwali, dan Putusan Pengadilan terbaru. Warga bisa mengecek aturan terbaru seperti Perwali No. 8/2026 tentang Koperasi Kelurahan Merah Putih atau anggaran 2026 secara gratis.",
+    "batasWaktu": "2027-02-28",
+    "expires_at": "2027-02-28T23:59:00+07:00",
+    "cocokUntuk": "Warga yang membutuhkan akses dokumen hukum, peraturan daerah, atau putusan pengadilan",
     "panduanAI": [
-      "Hindari berteduh di bawah pohon besar atau tiang listrik saat hujan petir.",
-      "Perhatikan kondisi jalan yang licin dan genangan air saat berkendara."
+      "Kunjungi website JDIH Kota Tasikmalaya",
+      "Pilih kategori 'Peraturan Wali Kota' atau 'Putusan Pengadilan' sesuai kebutuhan",
+      "Unduh atau baca dokumen PDF yang tersedia"
     ],
     "catatanWarga": [],
-    "linkResmi": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdmp6UGxHck4wbFZVbmVabU81MHNkdmRnM0IxQWtFTGl2M2JOY2VxcE0yaVNxZlVHRkFqUnR5SXRuOEVqYUY1ZUxXalV6bEp3ckFYTkk0X2VadUFERUNTUFAwZ2sxU1p1YkFpdVRjOElQWHIwUzlibU5TcW9EUlhydlNlUzZSWlB0QnpvU1VRVkRyRDExaVZpdXBCMExDOXV6ajV2UUpBTVBnb2tGWHRubEFNWGt4dkVn?oc=5",
-    "image_url": "",
+    "linkResmi": "https://jdih.tasikmalayakota.go.id/",
+    "image_url": "https://jdih.tasikmalayakota.go.id/assets/jdihn.png",
     "waKontak": "",
-    "urgency_score": 8,
-    "created_at": "2026-12-29T11:17:08.185759+07:00"
+    "urgency_score": 4,
+    "created_at": "2026-12-30T09:51:38.872408+07:00"
   },
   {
-    "id": 1798517828187,
+    "id": 1798599098874,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
     "sifatInfo": "sesaat",
     "kategori": "Cuaca & Jalan",
     "kecamatan": "Semua",
-    "judul": "Hujan Sedang Siang-Sore di Seluruh Kota Tasikmalaya",
-    "ringkasan": "Siang ini (29 Des) cuaca cerah berawan di 10 kecamatan, tapi mulai jam 14.00-15.00 nanti bakal turun hujan sedang. Suhu turun jadi 24-27°C, jadi siapin payung atau jas hujan ya.",
-    "batasWaktu": "2026-12-29",
-    "expires_at": "2026-12-29T23:59:00+07:00",
+    "judul": "Hujan Ringan-Sedang Siang-Sore di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siang ini (13:00) hujan ringan turun di hampir semua kecamatan, dengan intensitas sedang di Tamansari. Suhu turun drastis jadi 24-25°C saat sore (16:00). Siapkan payung atau jas hujan sebelum keluar rumah.",
+    "batasWaktu": "2026-12-30",
+    "expires_at": "2026-12-30T23:59:00+07:00",
     "cocokUntuk": "Warga yang beraktivitas di luar rumah, ojek online, dan pedagang kaki lima",
     "panduanAI": [
-      "Siapkan payung/jas hujan sebelum jam 14.00",
-      "Hati-hati jalan licin saat hujan turun sore hari"
+      "Bawa payung atau jas hujan saat keluar rumah",
+      "Hati-hati jalan licin saat berkendara sore hari",
+      "Periksa kondisi atap rumah dari kebocoran"
     ],
     "catatanWarga": [],
     "linkResmi": "https://www.bmkg.go.id/",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 8,
-    "created_at": "2026-12-29T11:17:08.185759+07:00"
+    "created_at": "2026-12-30T09:51:38.872408+07:00"
   },
   {
     "id": 1797993607555,
