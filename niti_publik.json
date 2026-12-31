@@ -1,27 +1,73 @@
 [
   {
-    "id": 1798599098876,
+    "id": 1798685519558,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
     "sifatInfo": "sesaat",
     "kategori": "Harga Pangan",
     "kecamatan": "Semua",
-    "judul": "Harga Cabai Merah Melonjak Tembus Rp160 Ribu/kg Jelang Nataru",
-    "ringkasan": "Waspada, harga cabai merah di Kota Tasikmalaya sedang melonjak drastis hingga Rp160.000 per kg menjelang Natal dan Tahun Baru. Kenaikan ini berdampak langsung pada biaya bahan baku bagi pedagang kuliner dan pengeluaran dapur rumah tangga.",
-    "batasWaktu": "2026-12-30",
-    "expires_at": "2026-12-30T23:59:00+07:00",
-    "cocokUntuk": "Ibu rumah tangga, pedagang, dan pelaku UMKM kuliner",
+    "judul": "Waspada: Cabai Merah Tembus Rp100rb/Kg",
+    "ringkasan": "Harga cabai merah di wilayah Tasikmalaya (termasuk area Singaparna) tembus Rp100.000 per kg jelang Nataru. Warga disarankan membeli secukupnya atau mencari alternatif bumbu lain.",
+    "batasWaktu": "2026-12-31",
+    "expires_at": "2026-12-31T23:59:00+07:00",
+    "cocokUntuk": "Ibu Rumah Tangga & Pedagang",
     "panduanAI": [
-      "Cek harga di pasar tradisional terdekat sebelum belanja besar-besaran",
-      "Sesuaikan porsi masakan atau cari alternatif bumbu lain untuk menekan biaya",
-      "Bagi pelaku UMKM, hitung ulang margin keuntungan menu berbasis cabai"
+      "Beli cabai secukupnya untuk stok 2-3 hari",
+      "Pertimbangkan penggunaan bawang putih/merah sebagai pengganti pedas"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUktPQmNqR3JwR0VRajdwV1d2MFRCdWcyaTV6SzNQZVNhRnVZaEtSWjRGU3VjWnpkOC1jZWZmakdVQTVNWHQwTlNuRHlkYXQzbGRFUGtTa29GSzRmaE1GeExiWTQtb0lDdEptNVdNVDJKZmlrdks4Vm9JVFBKOHQ4ekNTcE1RQ3FPa1k0YzktVWdQOU9zZExJeXBNOF9iNE9lR2ZsRXhfMmtUNGVTcnJmUndIemNhVnpVMUpNbF9WZ0dPWVJEbHc?oc=5",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 7,
+    "created_at": "2026-12-31T09:51:59.553663+07:00"
+  },
+  {
+    "id": 1798685519557,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Harga Pangan",
+    "kecamatan": "Semua",
+    "judul": "Harga Gula Pasir Naik Rp20rb/Kg Jelang Nataru",
+    "ringkasan": "Harga gula pasir di Kota Tasikmalaya melonjak naik sebesar Rp20.000 per kg. Kenaikan ini berdampak langsung pada biaya produksi UMKM kuliner dan kebutuhan pokok rumah tangga.",
+    "batasWaktu": "2026-12-31",
+    "expires_at": "2026-12-31T23:59:00+07:00",
+    "cocokUntuk": "Rumah tangga & UMKM Kuliner",
+    "panduanAI": [
+      "Cek stok gula di rumah untuk kebutuhan akhir tahun",
+      "UMKM: Hitung ulang margin keuntungan menu manis"
     ],
     "catatanWarga": [],
     "linkResmi": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUktPQmNqR3JwR0VRajdwV1d2MFRCdWcyaTV6SzNQZVNhRnVZaEtSWjRGU3VjWnpkOC1jZWZmakdVQTVNWHQwTlNuRHlkYXQzbGRFUGtTa29GSzRmaE1GeExiWTQtb0lDdEptNVdNVDJKZmlrdks4Vm9JVFBKOHQ4ekNTcE1RQ3FPa1k0YzktVWdQOU9zZExJeXBNOF9iNE9lR2ZsRXhfMmtUNGVTcnJmUndIemNhVnpVMUpNbF9WZ0dPWVJEbHc?oc=5",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 8,
-    "created_at": "2026-12-30T09:51:38.872408+07:00"
+    "created_at": "2026-12-31T09:51:59.553663+07:00"
+  },
+  {
+    "id": 1798685519556,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Hujan Ringan Siang Ini di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siapkan payung atau jas hujan ya, karena hujan ringan diprediksi turun di semua kecamatan dari jam 10 pagi sampai sore. Suhu cukup hangat (28-32°C) di siang hari, tapi akan turun drastis jadi 24°C saat sore hari.",
+    "batasWaktu": "2026-12-31",
+    "expires_at": "2026-12-31T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, ojol, dan pedagang",
+    "panduanAI": [
+      "Bawa payung saat keluar rumah",
+      "Hati-hati jalan licin saat berkendara",
+      "Siapkan jaket tipis untuk sore hari"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 6,
+    "created_at": "2026-12-31T09:51:59.553663+07:00"
   },
   {
     "id": 1798599098875,
@@ -45,30 +91,6 @@
     "image_url": "https://jdih.tasikmalayakota.go.id/assets/jdihn.png",
     "waKontak": "",
     "urgency_score": 4,
-    "created_at": "2026-12-30T09:51:38.872408+07:00"
-  },
-  {
-    "id": 1798599098874,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
-    "sifatInfo": "sesaat",
-    "kategori": "Cuaca & Jalan",
-    "kecamatan": "Semua",
-    "judul": "Hujan Ringan-Sedang Siang-Sore di Seluruh Kota Tasikmalaya",
-    "ringkasan": "Siang ini (13:00) hujan ringan turun di hampir semua kecamatan, dengan intensitas sedang di Tamansari. Suhu turun drastis jadi 24-25°C saat sore (16:00). Siapkan payung atau jas hujan sebelum keluar rumah.",
-    "batasWaktu": "2026-12-30",
-    "expires_at": "2026-12-30T23:59:00+07:00",
-    "cocokUntuk": "Warga yang beraktivitas di luar rumah, ojek online, dan pedagang kaki lima",
-    "panduanAI": [
-      "Bawa payung atau jas hujan saat keluar rumah",
-      "Hati-hati jalan licin saat berkendara sore hari",
-      "Periksa kondisi atap rumah dari kebocoran"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://www.bmkg.go.id/",
-    "image_url": "",
-    "waKontak": "",
-    "urgency_score": 8,
     "created_at": "2026-12-30T09:51:38.872408+07:00"
   },
   {
