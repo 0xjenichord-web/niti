@@ -1,73 +1,50 @@
 [
   {
-    "id": 1798685519558,
+    "id": 1798772325837,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
-    "sifatInfo": "sesaat",
+    "sifatInfo": "berjangka",
     "kategori": "Harga Pangan",
     "kecamatan": "Semua",
-    "judul": "Waspada: Cabai Merah Tembus Rp100rb/Kg",
-    "ringkasan": "Harga cabai merah di wilayah Tasikmalaya (termasuk area Singaparna) tembus Rp100.000 per kg jelang Nataru. Warga disarankan membeli secukupnya atau mencari alternatif bumbu lain.",
-    "batasWaktu": "2026-12-31",
-    "expires_at": "2026-12-31T23:59:00+07:00",
-    "cocokUntuk": "Ibu Rumah Tangga & Pedagang",
+    "judul": "Harga Gula Pasir Naik Rp20rb/kg, UMKM Tasikmalaya Terimbas",
+    "ringkasan": "Harga gula pasir di Kota Tasikmalaya melonjak hingga Rp20.000 per kg, membuat banyak pelaku UMKM kuliner mengeluh karena biaya bahan baku membengkak. Kenaikan ini terjadi menjelang akhir tahun 2026 dan diperkirakan masih berdampak pada harga jual makanan/minuman di awal 2027.",
+    "batasWaktu": "2027-01-08",
+    "expires_at": "2027-01-08T23:59:00+07:00",
+    "cocokUntuk": "UMKM Kuliner & Warga",
     "panduanAI": [
-      "Beli cabai secukupnya untuk stok 2-3 hari",
-      "Pertimbangkan penggunaan bawang putih/merah sebagai pengganti pedas"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUktPQmNqR3JwR0VRajdwV1d2MFRCdWcyaTV6SzNQZVNhRnVZaEtSWjRGU3VjWnpkOC1jZWZmakdVQTVNWHQwTlNuRHlkYXQzbGRFUGtTa29GSzRmaE1GeExiWTQtb0lDdEptNVdNVDJKZmlrdks4Vm9JVFBKOHQ4ekNTcE1RQ3FPa1k0YzktVWdQOU9zZExJeXBNOF9iNE9lR2ZsRXhfMmtUNGVTcnJmUndIemNhVnpVMUpNbF9WZ0dPWVJEbHc?oc=5",
-    "image_url": "",
-    "waKontak": "",
-    "urgency_score": 7,
-    "created_at": "2026-12-31T09:51:59.553663+07:00"
-  },
-  {
-    "id": 1798685519557,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
-    "sifatInfo": "sesaat",
-    "kategori": "Harga Pangan",
-    "kecamatan": "Semua",
-    "judul": "Harga Gula Pasir Naik Rp20rb/Kg Jelang Nataru",
-    "ringkasan": "Harga gula pasir di Kota Tasikmalaya melonjak naik sebesar Rp20.000 per kg. Kenaikan ini berdampak langsung pada biaya produksi UMKM kuliner dan kebutuhan pokok rumah tangga.",
-    "batasWaktu": "2026-12-31",
-    "expires_at": "2026-12-31T23:59:00+07:00",
-    "cocokUntuk": "Rumah tangga & UMKM Kuliner",
-    "panduanAI": [
-      "Cek stok gula di rumah untuk kebutuhan akhir tahun",
-      "UMKM: Hitung ulang margin keuntungan menu manis"
+      "Cek stok gula di rumah, beli secukupnya jika harga masih tinggi",
+      "Siapkan dana tambahan jika Anda pelaku UMKM yang bergantung pada gula"
     ],
     "catatanWarga": [],
     "linkResmi": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUktPQmNqR3JwR0VRajdwV1d2MFRCdWcyaTV6SzNQZVNhRnVZaEtSWjRGU3VjWnpkOC1jZWZmakdVQTVNWHQwTlNuRHlkYXQzbGRFUGtTa29GSzRmaE1GeExiWTQtb0lDdEptNVdNVDJKZmlrdks4Vm9JVFBKOHQ4ekNTcE1RQ3FPa1k0YzktVWdQOU9zZExJeXBNOF9iNE9lR2ZsRXhfMmtUNGVTcnJmUndIemNhVnpVMUpNbF9WZ0dPWVJEbHc?oc=5",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 8,
-    "created_at": "2026-12-31T09:51:59.553663+07:00"
+    "created_at": "2027-01-01T09:58:45.834686+07:00"
   },
   {
-    "id": 1798685519556,
+    "id": 1798772325836,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
     "sifatInfo": "sesaat",
     "kategori": "Cuaca & Jalan",
     "kecamatan": "Semua",
-    "judul": "Hujan Ringan Siang Ini di Seluruh Kota Tasikmalaya",
-    "ringkasan": "Siapkan payung atau jas hujan ya, karena hujan ringan diprediksi turun di semua kecamatan dari jam 10 pagi sampai sore. Suhu cukup hangat (28-32°C) di siang hari, tapi akan turun drastis jadi 24°C saat sore hari.",
-    "batasWaktu": "2026-12-31",
-    "expires_at": "2026-12-31T23:59:00+07:00",
-    "cocokUntuk": "Warga yang beraktivitas di luar rumah, ojol, dan pedagang",
+    "judul": "Hujan Ringan Siang-Sore di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Siang ini (13:00) hujan ringan mulai turun di hampir semua kecamatan, berlanjut hingga sore (16:00). Suhu berkisar 23-29°C. Siapkan payung atau jas hujan jika keluar rumah.",
+    "batasWaktu": "2027-01-01",
+    "expires_at": "2027-01-01T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, pedagang, dan pengendara",
     "panduanAI": [
-      "Bawa payung saat keluar rumah",
+      "Bawa payung atau jas hujan saat bepergian siang-sore",
       "Hati-hati jalan licin saat berkendara",
-      "Siapkan jaket tipis untuk sore hari"
+      "Pastikan barang elektronik aman dari percikan air"
     ],
     "catatanWarga": [],
     "linkResmi": "https://www.bmkg.go.id/",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 6,
-    "created_at": "2026-12-31T09:51:59.553663+07:00"
+    "created_at": "2027-01-01T09:58:45.834686+07:00"
   },
   {
     "id": 1798599098875,
@@ -101,43 +78,21 @@
     "kategori": "Layanan Publik",
     "kecamatan": "Semua",
     "judul": "Layanan Digital Resmi: SP4N-LAPOR, PPID, & Call Center 112",
-    "ringkasan": "Diskominfo Tasikmalaya menegaskan komitmen penguatan layanan digital publik. Warga bisa gunakan SP4N-LAPOR untuk pengaduan, PPID untuk akses informasi resmi, dan Call Center 112 untuk keadaan darurat. Layanan ini terus ditingkatkan kualitasnya melalui koordinasi dengan Komisi Informasi Jabar.",
-    "batasWaktu": "2027-02-21",
-    "expires_at": "2027-02-21T09:40:07+07:00",
+    "ringkasan": "Diskominfo Tasikmalaya mengaktifkan layanan digital terintegrasi untuk memudahkan akses informasi dan pengaduan. Warga dapat menggunakan SP4N-LAPOR! untuk melapor masalah infrastruktur atau layanan publik, PPID untuk meminta data atau informasi resmi pemerintah, dan Tasikhub untuk informasi resmi. Layanan ini terus ditingkatkan kualitasnya melalui koordinasi dengan Komisi Informasi Jabar. Pastikan verifikasi akun atau akses melalui kanal resmi Diskominfo.",
+    "batasWaktu": "2027-03-02",
+    "expires_at": "2027-03-02T09:58:45+07:00",
     "cocokUntuk": "Warga yang ingin mengajukan pengaduan, laporan, atau meminta informasi resmi ke Pemkot",
     "panduanAI": [
-      "Gunakan aplikasi SP4N-LAPOR untuk melapor masalah infrastruktur atau layanan publik",
-      "Kunjungi kanal PPID Diskominfo untuk meminta data atau informasi resmi pemerintah",
-      "Simpan nomor 112 untuk panggilan darurat"
+      "Akses aplikasi/website Tasikhub atau SP4N-LAPOR! untuk melapor masalah infrastruktur atau layanan publik",
+      "Gunakan kanal PPID untuk permintaan informasi publik atau data resmi pemerintah",
+      "Simpan nomor Call Center 112 untuk keadaan darurat",
+      "Pastikan verifikasi akun atau akses melalui kanal resmi Diskominfo"
     ],
     "catatanWarga": [],
     "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
     "image_url": "https://s3.tasikmalayakota.go.id/diskominfo/images/1796284794_ki.jpg",
     "waKontak": "",
     "urgency_score": 5,
-    "created_at": "2026-12-23T09:40:07.553910+07:00"
-  },
-  {
-    "id": 1797993607554,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • Pengumuman Pemkot Tasik (Skor 95)",
-    "sifatInfo": "berjangka",
-    "kategori": "Aturan & Umum",
-    "kecamatan": "Semua",
-    "judul": "Pemkot Pastikan Kesiapan Layanan Jelang Libur Nataru",
-    "ringkasan": "Pemerintah Kota Tasikmalaya sedang memastikan kesiapan berbagai layanan publik dan infrastruktur menjelang libur Natal dan Tahun Baru. Warga disarankan memantau informasi resmi terkait jam operasional layanan atau potensi penutupan jalan.",
-    "batasWaktu": "2026-12-31",
-    "expires_at": "2026-12-31T23:59:00+07:00",
-    "cocokUntuk": "Warga yang akan bepergian atau beraktivitas selama libur Natal dan Tahun Baru",
-    "panduanAI": [
-      "Cek jadwal operasional layanan publik (rumah sakit, pasar, terminal) selama libur.",
-      "Siapkan dokumen penting untuk perjalanan."
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://portal.tasikmalayakota.go.id/index.php/q/pengumuman",
-    "image_url": "",
-    "waKontak": "",
-    "urgency_score": 8,
     "created_at": "2026-12-23T09:40:07.553910+07:00"
   }
 ]
