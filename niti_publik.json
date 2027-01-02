@@ -1,5 +1,52 @@
 [
   {
+    "id": 1798857981298,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • Diskominfo Tasik (Skor 95)",
+    "sifatInfo": "tetap",
+    "kategori": "Layanan Publik",
+    "kecamatan": "Semua",
+    "judul": "Akses Layanan Publik Digital: PPID, SP4N-LAPOR, & Call Center 112",
+    "ringkasan": "Diskominfo Tasikmalaya menegaskan komitmen penguatan layanan digital untuk transparansi informasi. Warga dapat memanfaatkan kanal resmi seperti PPID untuk hak atas informasi publik, SP4N-LAPOR! untuk pengaduan, dan Call Center 112 untuk keadaan darurat. Layanan ini dirancang agar mudah, cepat, dan tepat sesuai regulasi.",
+    "batasWaktu": "2027-03-03",
+    "expires_at": "2027-03-03T09:46:21+07:00",
+    "cocokUntuk": "Warga yang membutuhkan akses informasi resmi atau ingin mengajukan pengaduan",
+    "panduanAI": [
+      "Gunakan kanal SP4N-LAPOR! untuk melaporkan masalah infrastruktur atau layanan publik",
+      "Hubungi Call Center 112 jika terjadi keadaan darurat",
+      "Ajukan permohonan informasi resmi melalui layanan PPID Diskominfo"
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://diskominfo.tasikmalayakota.go.id/",
+    "image_url": "https://s3.tasikmalayakota.go.id/diskominfo/images/1796284794_ki.jpg",
+    "waKontak": "",
+    "urgency_score": 5,
+    "created_at": "2027-01-02T09:46:21.294583+07:00"
+  },
+  {
+    "id": 1798857981297,
+    "sumberTipe": "resmi",
+    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
+    "sifatInfo": "sesaat",
+    "kategori": "Cuaca & Jalan",
+    "kecamatan": "Semua",
+    "judul": "Siap-siap Hujan: Siang-Sore Gerimis di Seluruh Kota Tasikmalaya",
+    "ringkasan": "Pagi ini cerah, tapi mulai jam 13:00 hujan ringan turun di semua kecamatan. Suhu turun jadi 25-26°C sore hari. Waspada genangan di area rendah.",
+    "batasWaktu": "2027-01-02",
+    "expires_at": "2027-01-02T23:59:00+07:00",
+    "cocokUntuk": "Warga yang beraktivitas di luar rumah, ojol, dan pedagang",
+    "panduanAI": [
+      "Bawa payung atau jas hujan saat keluar rumah setelah jam 12 siang.",
+      "Perhatikan kondisi jalan saat berkendara sore hari karena licin."
+    ],
+    "catatanWarga": [],
+    "linkResmi": "https://www.bmkg.go.id/",
+    "image_url": "",
+    "waKontak": "",
+    "urgency_score": 6,
+    "created_at": "2027-01-02T09:46:21.294583+07:00"
+  },
+  {
     "id": 1798772325837,
     "sumberTipe": "resmi",
     "sumberLabel": "🔵 Data Resmi • Harga Pangan Cikurubuk (Skor 95)",
@@ -7,43 +54,21 @@
     "kategori": "Harga Pangan",
     "kecamatan": "Semua",
     "judul": "Harga Gula Pasir Naik Rp20rb/kg, UMKM Tasikmalaya Terimbas",
-    "ringkasan": "Harga gula pasir di Kota Tasikmalaya melonjak hingga Rp20.000 per kg, membuat banyak pelaku UMKM kuliner mengeluh karena biaya bahan baku membengkak. Kenaikan ini terjadi menjelang akhir tahun 2026 dan diperkirakan masih berdampak pada harga jual makanan/minuman di awal 2027.",
-    "batasWaktu": "2027-01-08",
-    "expires_at": "2027-01-08T23:59:00+07:00",
+    "ringkasan": "Harga gula pasir di Kota Tasikmalaya melonjak hingga Rp20.000 per kg, membebani biaya bahan baku UMKM kuliner. Kenaikan ini terjadi menjelang akhir 2026 dan berdampak hingga awal 2027. Meskipun pemerintah memastikan stok aman, harga cabai juga masih tinggi di awal 2027. Warga disarankan memantau harga di pasar tradisional sebelum melakukan belanja besar.",
+    "batasWaktu": "2027-01-09",
+    "expires_at": "2027-01-09T23:59:00+07:00",
     "cocokUntuk": "UMKM Kuliner & Warga",
     "panduanAI": [
       "Cek stok gula di rumah, beli secukupnya jika harga masih tinggi",
-      "Siapkan dana tambahan jika Anda pelaku UMKM yang bergantung pada gula"
+      "Siapkan dana tambahan jika Anda pelaku UMKM yang bergantung pada gula",
+      "Cek harga gula dan cabai di pasar terdekat sebelum belanja mingguan",
+      "Sesuaikan porsi belanja bahan baku bagi pelaku UMKM"
     ],
     "catatanWarga": [],
     "linkResmi": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUktPQmNqR3JwR0VRajdwV1d2MFRCdWcyaTV6SzNQZVNhRnVZaEtSWjRGU3VjWnpkOC1jZWZmakdVQTVNWHQwTlNuRHlkYXQzbGRFUGtTa29GSzRmaE1GeExiWTQtb0lDdEptNVdNVDJKZmlrdks4Vm9JVFBKOHQ4ekNTcE1RQ3FPa1k0YzktVWdQOU9zZExJeXBNOF9iNE9lR2ZsRXhfMmtUNGVTcnJmUndIemNhVnpVMUpNbF9WZ0dPWVJEbHc?oc=5",
     "image_url": "",
     "waKontak": "",
     "urgency_score": 8,
-    "created_at": "2027-01-01T09:58:45.834686+07:00"
-  },
-  {
-    "id": 1798772325836,
-    "sumberTipe": "resmi",
-    "sumberLabel": "🔵 Data Resmi • BMKG (10 Kec) (Skor 95)",
-    "sifatInfo": "sesaat",
-    "kategori": "Cuaca & Jalan",
-    "kecamatan": "Semua",
-    "judul": "Hujan Ringan Siang-Sore di Seluruh Kota Tasikmalaya",
-    "ringkasan": "Siang ini (13:00) hujan ringan mulai turun di hampir semua kecamatan, berlanjut hingga sore (16:00). Suhu berkisar 23-29°C. Siapkan payung atau jas hujan jika keluar rumah.",
-    "batasWaktu": "2027-01-01",
-    "expires_at": "2027-01-01T23:59:00+07:00",
-    "cocokUntuk": "Warga yang beraktivitas di luar rumah, pedagang, dan pengendara",
-    "panduanAI": [
-      "Bawa payung atau jas hujan saat bepergian siang-sore",
-      "Hati-hati jalan licin saat berkendara",
-      "Pastikan barang elektronik aman dari percikan air"
-    ],
-    "catatanWarga": [],
-    "linkResmi": "https://www.bmkg.go.id/",
-    "image_url": "",
-    "waKontak": "",
-    "urgency_score": 6,
     "created_at": "2027-01-01T09:58:45.834686+07:00"
   },
   {
